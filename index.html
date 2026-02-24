@@ -2009,15 +2009,20 @@
 
       document.getElementById('content').innerHTML = `
 <!-- HERO -->
-<div class="hero" id="top">
-  <h1>Roadbook Qualiopi — ${d.of.nom}</h1>
-  <p class="subtitle">Accompagnement à la certification par Argalis</p>
-  <div class="hero-chips">
-    <span class="chip">Version 1.0 — ${d.meta.date_generation}</span>
-    <a href="documents/guide_de_lecture_qualiopi_v9.pdf" target="_blank" class="chip" style="text-decoration:none; color:white; display:inline-flex; align-items:center; gap:6px; cursor:pointer; transition:background 0.2s" onmouseover="this.style.background='rgba(255,255,255,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'" title="Ouvrir le guide">Guide de lecture ${d.meta.referentiel} <i class="fa-solid fa-download"></i></a>
-    <div style="flex-basis: 100%; height: 0"></div>
-    <span class="chip">Accompagnateur: Julien SANTERRE</span>
-    <span class="chip">Audit prévu : 19 et 20 mars 2026</span>
+<div class="hero" id="top" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px">
+  <div style="flex:1 1 600px">
+    <h1>Roadbook Qualiopi — ${d.of.nom}</h1>
+    <p class="subtitle">Accompagnement à la certification par Argalis</p>
+    <div class="hero-chips" style="margin-top:20px">
+      <span class="chip">Version 1.0 — ${d.meta.date_generation}</span>
+      <span class="chip">Accompagnateur: Julien SANTERRE</span>
+      <span class="chip">Audit prévu : 19 et 20 mars 2026</span>
+    </div>
+  </div>
+  <div style="flex-shrink:0">
+    <a href="documents/guide_de_lecture_qualiopi_v9.pdf" target="_blank" style="display:inline-flex; align-items:center; gap:10px; padding:14px 24px; background:white; color:var(--c-primary); border-radius:30px; font-weight:700; text-decoration:none; font-size:14px; box-shadow:0 8px 20px rgba(0,0,0,0.15); transition:all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); cursor:pointer" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 12px 25px rgba(0,0,0,0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.15)'" title="Ouvrir le guide officiel">
+      <i class="fa-solid fa-book" style="font-size:16px"></i> Guide de lecture RNQ V9 <i class="fa-solid fa-download" style="margin-left:4px"></i>
+    </a>
   </div>
 </div>
 
