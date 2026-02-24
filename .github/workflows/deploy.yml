@@ -19,7 +19,7 @@ jobs:
         with:
           server: app-92d3669e-a5f0-4434-92f1-032e80ba9733-fsbucket.services.clever-cloud.com
           username: user92d3669e
-          password: p2os6RmBKMt9BmkP
+          password: ${{ secrets.FTP_PASSWORD }}
           server-dir: /qualiopi/eneart/
           local-dir: ./
           exclude: |
