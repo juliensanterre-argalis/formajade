@@ -654,23 +654,6 @@
       color: var(--c-text-muted)
     }
 
-    .notes-area {
-      width: 100%;
-      min-height: 60px;
-      padding: 8px 12px;
-      border: 1px solid var(--c-border);
-      border-radius: var(--r-sm);
-      font-size: 13px;
-      font-family: var(--font);
-      resize: vertical;
-      outline: none;
-      transition: border-color .2s
-    }
-
-    .notes-area:focus {
-      border-color: var(--c-primary)
-    }
-
     /* PROGRESS */
     .progress-bar {
       height: 8px;
@@ -1807,14 +1790,10 @@
       return `<span class="badge ${STATUT_CLASSES[statut] || 'badge-a_preparer'}">${STATUT_ICONS[statut] || ''} ${STATUT_LABELS[statut] || statut}</span>`;
     }
 
-    function lsKey(id, type) { return `roadbook_${id}_${type}`; }
-    function saveState(id, type, val) { try { localStorage.setItem(lsKey(id, type), JSON.stringify(val)); } catch (e) { } }
-    function loadState(id, type, def) { try { const v = localStorage.getItem(lsKey(id, type)); return v !== null ? JSON.parse(v) : def; } catch (e) { return def; } }
-
     // ─── RENDER INDICATEUR ───────────────────────────────────────────────────────
     function renderIndicateur(ind) {
-      const savedNotes1 = loadState(ind.id, 'notes', ind.notes || '');
-      const savedNotes2 = loadState(ind.id, 'notes_nouvel_audit', '');
+      const savedNotes1 = ind.notes || '<span style="color:var(--c-text-muted);font-style:italic;">Aucune note</span>';
+      const savedNotes2 = ind.notes_nouvel_audit || '<span style="color:var(--c-text-muted);font-style:italic;">À compléter</span>';
 
       const preuvesList = ind.preuves_attendues.length
         ? ind.preuves_attendues.map(p => `<li>${p}</li>`).join('')
@@ -1884,7 +1863,7 @@
 
     <div class="ind-section" style="margin-bottom:0">
       <div class="ind-section-label" style="font-size:10px">Notes internes</div>
-      <textarea class="notes-area" data-ind="${ind.id}" data-type="notes" placeholder="Notes de l'audit précédent…">${savedNotes1}</textarea>
+      <p style="font-size:13px;color:var(--c-text);background:#fafafa;padding:12px;border-radius:var(--r-sm);border:1px solid var(--c-border)">${savedNotes1}</p>
     </div>
   </div>
 
@@ -1915,7 +1894,7 @@
 
     <div class="ind-section" style="margin-bottom:0">
       <div class="ind-section-label" style="font-size:10px">Notes internes</div>
-      <textarea class="notes-area" data-ind="${ind.id}" data-type="notes_nouvel_audit" placeholder="Notes de préparation / points de vigilance…">${savedNotes2}</textarea>
+      <p style="font-size:13px;color:var(--c-text);background:#fafafa;padding:12px;border-radius:var(--r-sm);border:1px solid var(--c-border)">${savedNotes2}</p>
     </div>
   </div>
 
@@ -2369,14 +2348,6 @@ ${criteresSections}
     document.getElementById('btn-collapse-all').addEventListener('click', () => {
       document.querySelectorAll('.nav-group').forEach(g => g.classList.add('collapsed'));
       document.querySelectorAll('.chevron').forEach(c => c.classList.remove('open'));
-    });
-
-    // ─── CHECKBOXES & NOTES (localStorage) ───────────────────────────────────────
-    document.addEventListener('input', function (e) {
-      const el = e.target;
-      if (el.classList.contains('notes-area') && el.dataset.ind && el.dataset.type) {
-        saveState(el.dataset.ind, el.dataset.type, el.value);
-      }
     });
 
     // ─── MOBILE ───────────────────────────────────────────────────────────────────
