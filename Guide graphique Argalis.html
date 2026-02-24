@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guide graphique – Argalis</title>
+
+    <!-- Polices Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lexend:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES --- */
+        :root {
+            /* Couleurs de marque */
+            --c-primary: #006A63;
+            /* Teal Argalis */
+            --c-primary-dark: #004d47;
+            /* Teal Dark */
+            --c-secondary: #E7F5E9;
+            /* Menthe claire (Fonds) */
+            --c-secondary-strong: #CBE9E4;
+            /* Menthe accent (Bordures) */
+
+            /* Surfaces */
+            --c-bg: #F9FAFB;
+            --c-surface: #FFFFFF;
+            --c-border: #E6E8EA;
+            --c-bg-app: #F4F6F8;
+            /* Fond grisé interne aux mockups */
+
+            /* Texte */
+            --c-text: #1F2A2E;
+            --c-text-light: #5B6770;
+            --c-inverse: #FFFFFF;
+
+            /* États */
+            --c-success-bg: #f0fdfa;
+            --c-success-text: #006A63;
+            --c-success-border: #006A63;
+            --c-gray-bg: #f3f4f6;
+            --c-gray-text: #4b5563;
+            --c-gray-border: #d1d5db;
+
+            /* Typo */
+            --font-body: 'Inter', sans-serif;
+            --font-head: 'Lexend', sans-serif;
+
+            /* Rayons */
+            --r-xl: 24px;
+            /* Cartes Bento */
+            --r-lg: 16px;
+            /* Sections / Cartes standards */
+            --r-md: 8px;
+            /* Boutons / Inputs */
+            --r-sm: 4px;
+            --r-pill: 50px;
+
+            /* Ombres */
+            --shadow-card: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 20px 40px -5px rgba(0, 106, 99, 0.15);
+            --shadow-soft: 0 6px 18px rgba(0, 0, 0, .04);
+
+            /* Espacements */
+            --max: 1200px;
+        }
+
+        /* --- RESET & BASE --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--c-text);
+            background-color: var(--c-bg);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            margin: 0;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: var(--font-head);
+            font-weight: 700;
+            color: var(--c-text);
+            margin-top: 0;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* --- LAYOUT --- */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr);
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* --- HEADER (COVER) --- */
+        .cover {
+            background-color: var(--c-primary);
+            background-image: radial-gradient(circle at top right, #00857c, var(--c-primary));
+            color: var(--c-inverse);
+            border-radius: var(--r-xl);
+            padding: 60px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-hover);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover h1 {
+            color: #fff;
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .cover p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            max-width: 800px;
+        }
+
+        .brand-header {
+            margin-bottom: 30px;
+        }
+
+        .logo-img {
+            height: auto;
+            width: auto;
+            max-width: 200px;
+            max-height: 80px;
+            display: block;
+        }
+
+        /* Meta Chips (Header) */
+        .meta {
+            margin-top: 30px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(4px);
+            font-size: 0.9rem;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .chip i {
+            opacity: 0.8;
+        }
+
+        /* --- SIDEBAR NAV --- */
+        .nav {
+            position: sticky;
+            top: 20px;
+            background: #fff;
+            border: 1px solid var(--c-border);
+            border-radius: var(--r-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-soft);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .nav h2 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--c-text-light);
+            margin-bottom: 15px;
+        }
+
+        .nav a {
+            display: block;
+            padding: 10px 12px;
+            margin: 4px 0;
+            border-radius: 6px;
+            color: var(--c-text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all .2s;
+        }
+
+        .nav a:hover {
+            background: var(--c-secondary);
+            color: var(--c-primary);
+        }
+
+        /* --- SECTIONS --- */
+        .section {
+            background: var(--c-surface);
+            border: 1px solid var(--c-border);
+            border-radius: var(--r-lg);
+            padding: 40px;
+            margin-bottom: 40px;
+            scroll-margin-top: 20px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--c-primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--c-text-light);
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--c-secondary);
+            padding-bottom: 20px;
+        }
+
+        /* --- LOGOS --- */
+        .logo-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .logo-box {
+            padding: 50px;
+            border-radius: var(--r-lg);
+            border: 1px solid var(--c-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            text-align: center;
+            max-width: 100%;
+            overflow: hidden;
+        }
+
+        .logo-box.light {
+            background: #fff;
+        }
+
+        .logo-box.dark {
+            background: var(--c-text);
+            color: #fff;
+        }
+
+        .logo-box img {
+            height: 80px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .url-block {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            background: #f1f3f5;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+            max-width: 100%;
+        }
+
+        .url-text {
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #555;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex: 1;
+            text-align: left;
+            min-width: 0;
+        }
+
+        .copy-btn {
+            background: none;
+            border: none;
+            color: var(--c-primary);
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: transform 0.2s;
+            flex-shrink: 0;
+        }
+
+        /* --- COULEURS --- */
+        .swatches {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .swatch {
+            border-radius: var(--r-lg);
+            overflow: hidden;
+            border: 1px solid var(--c-border);
+        }
+
+        .swatch-color {
+            height: 100px;
+            padding: 15px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+
+        .swatch-info {
+            padding: 15px;
+            background: #fff;
+        }
+
+        .swatch-name {
+            font-weight: 700;
+            color: var(--c-text);
+            display: block;
+        }
+
+        .swatch-hex {
+            font-family: monospace;
+            color: var(--c-text-light);
+            font-size: 0.9rem;
+        }
+
+        .swatch-use {
+            font-size: 0.8rem;
+            color: var(--c-text-light);
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* --- TYPO --- */
+        .typo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .highlight-demo {
+            position: relative;
+            display: inline-block;
+            z-index: 1;
+            font-weight: 700;
+            color: var(--c-primary);
+        }
+
+        .highlight-demo::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: -5px;
+            width: calc(100% + 10px);
+            height: 30%;
+            background: var(--c-secondary-strong);
+            z-index: -1;
+            transform: skewX(-10deg) rotate(-1deg);
+            opacity: 0.8;
+            border-radius: 4px;
+        }
+
+        /* --- FORMES --- */
+        .radius-showcase {
+            display: flex;
+            gap: 30px;
+            align-items: flex-end;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .radius-box {
+            background: var(--c-secondary);
+            border: 1px solid var(--c-border);
+            display: grid;
+            place-items: center;
+            font-weight: 600;
+            color: var(--c-primary);
+            box-shadow: var(--shadow-card);
+        }
+
+        .card-liseret {
+            background: #fff;
+            border-radius: var(--r-lg);
+            border: 1px solid var(--c-border);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            max-width: 300px;
+            transition: transform 0.3s;
+        }
+
+        .card-liseret:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .cl-top {
+            height: 6px;
+            background: var(--c-primary);
+        }
+
+        .cl-body {
+            padding: 20px;
+        }
+
+        /* --- ICONES --- */
+        .icon-rules {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .rule-box {
+            flex: 1;
+            padding: 20px;
+            border-radius: var(--r-lg);
+            border: 1px solid;
+        }
+
+        .rule-box.do {
+            background: var(--c-success-bg);
+            border-color: #bbf7d0;
+            color: #166534;
+        }
+
+        .rule-box.dont {
+            background: var(--c-error-bg);
+            border-color: #fecaca;
+            color: #991b1b;
+        }
+
+        .wireframe-icons {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .wf-icon {
+            width: 48px;
+            height: 48px;
+            fill: none;
+            stroke: var(--c-primary);
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* --- BENTO SYSTEM --- */
+        .bento-preview {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            background: #fdfdfd;
+            padding: 30px;
+            border: 1px dashed #ccc;
+            border-radius: var(--r-lg);
+        }
+
+        .bento-card {
+            background: #fff;
+            border-radius: var(--r-xl);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 32px 32px 0 32px;
+            box-shadow: var(--shadow-card);
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--c-secondary-strong);
+        }
+
+        .bento-card.span-2 {
+            grid-column: span 2;
+        }
+
+        .bento-card.dark {
+            background: var(--c-primary);
+            color: #fff;
+        }
+
+        .bento-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #999;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Styles internes Bento (Backgrounds Gris) */
+        .bento-visual {
+            flex-grow: 1;
+            width: calc(100% + 64px);
+            margin-left: -32px;
+            background: var(--c-bg-app);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            margin-top: 20px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Correction Mockup Centré */
+        .mock-window-center {
+            width: 60%;
+            height: 140px;
+            background: #fff;
+            border-radius: 8px 8px 0 0;
+            border: 1px solid #e5e5e5;
+            border-bottom: none;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.05);
+            margin: 0 auto;
+            /* Centrage */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mock-header {
+            height: 20px;
+            background: #f9f9f9;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding-left: 8px;
+        }
+
+        .mock-dot {
+            width: 6px;
+            height: 6px;
+            background: #ddd;
+            border-radius: 50%;
+        }
+
+        .mock-doc {
+            width: 80px;
+            height: 100px;
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            position: relative;
+            bottom: 20px;
+            margin: 0 auto;
+        }
+
+        /* --- FEATURE LAYOUT --- */
+        .feature-layout {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+            align-items: flex-start;
+            border: 1px solid var(--c-border);
+            border-radius: var(--r-xl);
+            padding: 30px;
+            background: #fff;
+        }
+
+        .feature-layout.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .fl-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .fl-title {
+            color: var(--c-primary);
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .fl-text {
+            color: var(--c-text-light);
+        }
+
+        .fl-note {
+            background: var(--c-secondary);
+            border-left: 4px solid var(--c-primary);
+            padding: 15px;
+            border-radius: 0 4px 4px 0;
+            color: var(--c-primary-dark);
+            font-size: 0.9rem;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .fl-visual {
+            flex: 1.2;
+            background: var(--c-bg-app);
+            border-radius: var(--r-lg);
+            border: 1px solid var(--c-border);
+            min-height: 250px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fl-mockup-header {
+            height: 32px;
+            background: var(--c-primary);
+            width: 100%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            gap: 8px;
+        }
+
+        .fl-dot {
+            width: 8px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+        }
+
+        .fl-screen {
+            flex-grow: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .fl-screen i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            opacity: 0.3;
+        }
+
+        /* --- UI COMPONENTS --- */
+        .ui-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            align-items: center;
+        }
+
+        .glass-demo-container {
+            background: linear-gradient(135deg, var(--c-secondary), #81c784);
+            padding: 30px;
+            border-radius: var(--r-lg);
+            display: grid;
+            place-items: center;
+        }
+
+        .glass-element {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            padding: 12px 24px;
+            border-radius: var(--r-pill);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            color: var(--c-primary-dark);
+            font-weight: 600;
+        }
+
+        /* Badges Pill (Correction Hauteur Fixe & Flex) */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 16px;
+            /* Padding latéral seulement */
+            height: 26px;
+            /* Hauteur fixe */
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: 1px solid transparent;
+            white-space: nowrap;
+            box-sizing: border-box;
+        }
+
+        .status-pill.success {
+            border-color: var(--c-success-border);
+            color: var(--c-success-text);
+            background: #fff;
+        }
+
+        .status-pill.gray {
+            border-color: var(--c-gray-border);
+            color: var(--c-gray-text);
+            background: var(--c-gray-bg);
+        }
+
+        /* --- TABLEAUX (CORRIGÉS) --- */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: var(--r-lg);
+            overflow: hidden;
+            border: 1px solid var(--c-border);
+        }
+
+        .data-table th {
+            background: var(--c-primary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .data-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            color: var(--c-text);
+            font-size: 0.95rem;
+            vertical-align: middle;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tr:nth-child(even) {
+            background: #f9fafb;
+        }
+
+        @media (max-width: 1024px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .nav {
+                position: static;
+                margin-bottom: 40px;
+                max-height: none;
+            }
+
+            .bento-preview {
+                grid-template-columns: 1fr;
+            }
+
+            .bento-card.span-2 {
+                grid-column: span 1;
+            }
+
+            .logo-showcase {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-layout {
+                flex-direction: column;
+            }
+
+            .typo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- HEADER -->
+        <header class="cover" id="top">
+            <div class="brand-header">
+                <img class="logo-img"
+                    src="https://github.com/danyvarlet/argalis_assets/blob/d5f767e8967b95605861ecf236c9405cf6b0041e/logo_argalis_blanc.png?raw=true"
+                    alt="Logo Argalis Blanc" />
+            </div>
+
+            <h1>Guide Graphique Argalis</h1>
+            <p>
+                Référence de l'identité visuelle d'Argalis. Ce document centralise les règles de design,
+                le système Bento, la typographie et les composants UI pour garantir une cohérence parfaite sur tous les
+                supports.
+            </p>
+
+            <div class="meta">
+                <div class="chip"><i class="fas fa-palette"></i> Couleurs : Teal & Menthe</div>
+                <div class="chip"><i class="fas fa-vector-square"></i> Radius : 24px / 16px / 8px</div>
+                <div class="chip"><i class="fas fa-pen-nib"></i> Icônes : Wireframe (1.5px)</div>
+                <div class="chip"><i class="fas fa-font"></i> Typo : Lexend + Inter</div>
+            </div>
+        </header>
+
+        <div class="grid-layout">
+
+            <!-- NAVIGATION -->
+            <aside class="nav">
+                <h2>SOMMAIRE</h2>
+                <a href="#logos">Logos & Identité</a>
+                <a href="#palette">Palette de Couleurs</a>
+                <a href="#typo">Typographie</a>
+                <a href="#formes">Formes & Ombres</a>
+                <a href="#iconographie">Iconographie</a>
+                <a href="#bento">Système Bento</a>
+                <a href="#layout">Mise en page Produit</a>
+                <a href="#ui">Composants UI</a>
+                <a href="#tableaux">Tableaux</a>
+                <a href="#bonnes-pratiques">Bonnes Pratiques</a>
+            </aside>
+
+            <main>
+
+                <!-- 1. LOGOS -->
+                <section class="section" id="logos">
+                    <div class="section-title"><i class="fas fa-image"></i> Logos Officiels</div>
+                    <p class="section-desc">
+                        Utilisez exclusivement ces deux versions. Aucune modification de couleur ou de ratio n'est
+                        autorisée.
+                    </p>
+
+                    <div class="logo-showcase">
+                        <!-- Logo Vert -->
+                        <div class="logo-box light">
+                            <img src="https://github.com/danyvarlet/argalis_assets/blob/d5f767e8967b95605861ecf236c9405cf6b0041e/Argalis%20carre.svg?raw=true"
+                                alt="Logo Vert">
+                            <div style="margin-top:15px">
+                                <strong>Logo Principal (Vert)</strong><br>
+                                <small style="color:#666">Pour fonds clairs / blancs</small>
+                            </div>
+                            <div class="url-block">
+                                <div class="url-text">
+                                    https://github.com/danyvarlet/argalis_assets/blob/d5f767e8967b95605861ecf236c9405cf6b0041e/Argalis%20carre.svg?raw=true
+                                </div>
+                                <button class="copy-btn" onclick="copyToClipboard(this)" title="Copier"><i
+                                        class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Logo Blanc -->
+                        <div class="logo-box dark">
+                            <img src="https://github.com/danyvarlet/argalis_assets/blob/d5f767e8967b95605861ecf236c9405cf6b0041e/logo_argalis_blanc.png?raw=true"
+                                alt="Logo Blanc">
+                            <div style="margin-top:15px">
+                                <strong>Logo Secondaire (Blanc)</strong><br>
+                                <small style="opacity:0.8">Pour fonds sombres</small>
+                            </div>
+                            <div class="url-block" style="background:rgba(255,255,255,0.1); color:#fff;">
+                                <div class="url-text" style="color:#fff;">
+                                    https://github.com/danyvarlet/argalis_assets/blob/d5f767e8967b95605861ecf236c9405cf6b0041e/logo_argalis_blanc.png?raw=true
+                                </div>
+                                <button class="copy-btn" onclick="copyToClipboard(this)" style="color:#fff"><i
+                                        class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. PALETTE -->
+                <section class="section" id="palette">
+                    <div class="section-title"><i class="fas fa-palette"></i> Palette de Couleurs</div>
+                    <div class="swatches">
+                        <div class="swatch">
+                            <div class="swatch-color" style="background:var(--c-primary);">Teal Argalis</div>
+                            <div class="swatch-info">
+                                <span class="swatch-name">Primary</span>
+                                <span class="swatch-hex">#006A63</span>
+                            </div>
+                        </div>
+                        <div class="swatch">
+                            <div class="swatch-color" style="background:var(--c-primary-dark);">Teal Dark</div>
+                            <div class="swatch-info">
+                                <span class="swatch-name">Primary Dark</span>
+                                <span class="swatch-hex">#004a45</span>
+                            </div>
+                        </div>
+                        <div class="swatch">
+                            <div class="swatch-color"
+                                style="background:var(--c-secondary); color:var(--c-primary); border-bottom:1px solid #ddd;">
+                                Menthe Claire</div>
+                            <div class="swatch-info">
+                                <span class="swatch-name">Secondary</span>
+                                <span class="swatch-hex">#E7F5E9</span>
+                            </div>
+                        </div>
+                        <div class="swatch">
+                            <div class="swatch-color"
+                                style="background:var(--c-secondary-strong); color:var(--c-primary);">Menthe Accent
+                            </div>
+                            <div class="swatch-info">
+                                <span class="swatch-name">Accent</span>
+                                <span class="swatch-hex">#CBE9E4</span>
+                            </div>
+                        </div>
+                        <div class="swatch">
+                            <div class="swatch-color" style="background:var(--c-text); color:white;">Anthracite</div>
+                            <div class="swatch-info">
+                                <span class="swatch-name">Text Dark</span>
+                                <span class="swatch-hex">#1F2A2E</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. TYPOGRAPHIE -->
+                <section class="section" id="typo">
+                    <div class="section-title"><i class="fas fa-font"></i> Typographie</div>
+                    <div class="typo-grid">
+                        <div>
+                            <h1 style="font-family:'Lexend';">Titre H1</h1>
+                            <h2 style="font-family:'Lexend';">Titre H2</h2>
+                            <h3 style="font-family:'Lexend';">Titre H3</h3>
+                        </div>
+                        <div>
+                            <p style="font-family:'Inter'; margin-bottom:10px;"><strong>Corps de texte (Inter)
+                                    :</strong></p>
+                            <p style="font-family:'Inter'; color:var(--c-text-light);">
+                                La solution tout-en-un pour dématérialiser votre administratif.
+                            </p>
+                            <div
+                                style="margin-top:20px; padding:15px; background:#fff; border:1px solid #eee; border-radius:8px;">
+                                <span
+                                    style="font-size:0.9rem; font-weight:600; color:#999; text-transform:uppercase;">Effet
+                                    Highlight :</span><br><br>
+                                <span class="highlight-demo">Pilote Automatique</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. FORMES & OMBRES -->
+                <section class="section" id="formes">
+                    <div class="section-title"><i class="fas fa-shapes"></i> Formes & Profondeur</div>
+                    <h4 style="margin-bottom:15px">Border Radius</h4>
+                    <div class="radius-showcase">
+                        <div class="radius-box" style="width:100px; height:100px; border-radius:var(--r-xl);">24px</div>
+                        <div class="radius-box" style="width:80px; height:80px; border-radius:var(--r-lg);">16px</div>
+                        <div class="radius-box" style="width:60px; height:60px; border-radius:var(--r-md);">8px</div>
+                    </div>
+                    <h4 style="margin-bottom:15px">Carte avec Liseré & Ombre</h4>
+                    <div class="card-liseret">
+                        <div class="cl-top"></div>
+                        <div class="cl-body">
+                            <h4>Carte Standard</h4>
+                            <p style="font-size:0.9rem; color:#666;">Ombre douce et liseré supérieur.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. ICONOGRAPHIE -->
+                <section class="section" id="iconographie">
+                    <div class="section-title"><i class="fas fa-icons"></i> Iconographie</div>
+                    <p class="section-desc">
+                        Utilisation privilégiée du style <strong>Wireframe</strong> (contour), fin et élégant.
+                    </p>
+                    <div class="icon-rules">
+                        <div class="rule-box do">
+                            <strong style="display:block; margin-bottom:10px;"><i class="fas fa-check"></i> À
+                                FAIRE</strong>
+                            <ul style="padding-left:20px; font-size:0.9rem;">
+                                <li>Style "Line" / "Outline"</li>
+                                <li>Épaisseur de trait : 1.5px</li>
+                                <li>Couleur : Primary (#006A63)</li>
+                            </ul>
+                        </div>
+                        <div class="rule-box dont">
+                            <strong style="display:block; margin-bottom:10px;"><i class="fas fa-times"></i> NE PAS
+                                FAIRE</strong>
+                            <ul style="padding-left:20px; font-size:0.9rem;">
+                                <li>Icônes pleines (Solid) massives</li>
+                                <li>Emojis colorés (🚫)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <h4 style="margin-bottom:15px">Exemples Wireframe SVG</h4>
+                    <div class="wireframe-icons">
+                        <svg class="wf-icon" viewBox="0 0 24 24">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <svg class="wf-icon" viewBox="0 0 24 24">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                        <svg class="wf-icon" viewBox="0 0 24 24">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                </section>
+
+                <!-- 6. SYSTEME BENTO -->
+                <section class="section" id="bento">
+                    <div class="section-title"><i class="fas fa-th-large"></i> Système Bento</div>
+                    <div class="bento-preview">
+                        <div class="bento-card span-2">
+                            <div>
+                                <h3>Carte Double (span-2)</h3>
+                                <p style="color:#666; font-size:0.9rem">Fonctionnalité principale.</p>
+                            </div>
+                            <div class="bento-visual">
+                                <div class="mock-window-center">
+                                    <div class="mock-header">
+                                        <div class="mock-dot"></div>
+                                        <div class="mock-dot"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bento-card">
+                            <div>
+                                <h4>Carte Simple</h4>
+                                <p style="color:#666; font-size:0.8rem">Info secondaire.</p>
+                            </div>
+                            <div class="bento-visual">
+                                <div class="mock-doc"></div>
+                            </div>
+                        </div>
+                        <div class="bento-card">
+                            <div>
+                                <h4>Carte Simple</h4>
+                                <p style="color:#666; font-size:0.8rem">Autre info.</p>
+                            </div>
+                            <div class="bento-visual"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. LAYOUT PRODUIT (REFAIT) -->
+                <section class="section" id="layout">
+                    <div class="section-title"><i class="fas fa-columns"></i> Mise en page : Présentation Produit</div>
+                    <p class="section-desc">Alternative au Bento pour détailler une fonctionnalité (Layout Zig-Zag).</p>
+
+                    <div class="feature-layout">
+                        <div class="fl-content">
+                            <h3 class="fl-title">Présentation Standard</h3>
+                            <p class="fl-text">
+                                Idéale pour décrire un processus étape par étape. Met en valeur le texte tout en
+                                illustrant le propos.
+                            </p>
+                            <ul style="padding-left:20px; font-size:0.9rem; color:var(--c-text-light);">
+                                <li>Titre H5 : Couleur primaire</li>
+                                <li>Liste : Bénéfices clés</li>
+                            </ul>
+                            <div class="fl-note">
+                                <i class="fas fa-info-circle"></i>
+                                <span><strong>Astuce :</strong> Utilisez cet encart pour les précisions
+                                    réglementaires.</span>
+                            </div>
+                        </div>
+                        <div class="fl-visual">
+                            <div class="fl-mockup-header">
+                                <div class="fl-dot"></div>
+                                <div class="fl-dot"></div>
+                                <div class="fl-dot"></div>
+                            </div>
+                            <div class="fl-screen">
+                                <div>
+                                    <i class="fas fa-image"></i><br>Capture d'écran
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feature-layout reverse">
+                        <div class="fl-content">
+                            <h3 class="fl-title">Présentation Inversée</h3>
+                            <p class="fl-text">
+                                Pour rompre la monotonie visuelle lors d'une longue présentation.
+                            </p>
+                        </div>
+                        <div class="fl-visual">
+                            <div class="fl-mockup-header">
+                                <div class="fl-dot"></div>
+                                <div class="fl-dot"></div>
+                                <div class="fl-dot"></div>
+                            </div>
+                            <div class="fl-screen">
+                                <div>
+                                    <i class="fas fa-file-alt"></i><br>Illustration
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8. COMPOSANTS UI -->
+                <section class="section" id="ui">
+                    <div class="section-title"><i class="fas fa-toggle-on"></i> Composants UI</div>
+
+                    <h4 style="margin-bottom:15px">Boutons</h4>
+                    <div class="ui-grid">
+                        <button
+                            style="padding:12px 24px; border-radius:50px; background:var(--c-primary); color:white; border:none; font-weight:600; cursor:pointer; box-shadow:0 4px 10px rgba(0,106,99,0.3);">Primaire</button>
+                        <button
+                            style="padding:12px 24px; border-radius:50px; background:white; color:var(--c-primary); border:2px solid var(--c-primary); font-weight:600; cursor:pointer;">Bouton
+                            Outline</button>
+                        <div class="glass-demo-container">
+                            <span class="glass-element">Effet Glassmorphism</span>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-bottom:15px; margin-top:30px;">Badges & Statuts (Pills)</h4>
+                    <div class="ui-grid">
+                        <span class="status-pill gray">PRÉVISIONNEL</span>
+                        <span class="status-pill success"><i class="fas fa-check"></i> TERMINÉ</span>
+                    </div>
+                </section>
+
+                <!-- 9. TABLEAUX -->
+                <section class="section" id="tableaux">
+                    <div class="section-title"><i class="fas fa-table"></i> Tableaux & Données</div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>CLIENT</th>
+                                <th>SESSION</th>
+                                <th>STATUT</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>PROTEX</strong></td>
+                                <td>Sauveteur Secouriste</td>
+                                <td><span class="status-pill success">VALIDÉ</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>CARLIL</strong></td>
+                                <td>Habilitation Électrique</td>
+                                <td><span class="status-pill gray">EN COURS</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- 10. BONNES PRATIQUES -->
+                <section class="section" id="bonnes-pratiques">
+                    <div class="section-title"><i class="fas fa-thumbs-up"></i> Bonnes Pratiques</div>
+                    <div class="icon-rules" style="margin:0;">
+                        <div class="rule-box do">
+                            <strong style="display:block; margin-bottom:10px;"><i class="fas fa-check"></i> À
+                                FAIRE</strong>
+                            <ul style="padding-left:20px; font-size:0.9rem;">
+                                <li>Utiliser des <strong>aplats</strong> de couleurs.</li>
+                                <li>Laisser de l'espace (<strong>whitespace</strong>).</li>
+                                <li>Utiliser des ombres douces et colorées (Teal).</li>
+                            </ul>
+                        </div>
+                        <div class="rule-box dont">
+                            <strong style="display:block; margin-bottom:10px;"><i class="fas fa-times"></i> NE PAS
+                                FAIRE</strong>
+                            <ul style="padding-left:20px; font-size:0.9rem;">
+                                <li>Utiliser des dégradés (sauf exception Hero).</li>
+                                <li>Utiliser des bordures noires épaisses.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Script Copier URL -->
+    <script>
+        function copyToClipboard(btn) {
+            const text = btn.previousElementSibling.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i>';
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+
+</html>
