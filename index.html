@@ -1776,33 +1776,30 @@
 
     // ─── RENDER INDICATEUR ───────────────────────────────────────────────────────
     function renderIndicateur(ind) {
-      const preuvesDone = loadState(ind.id, 'preuves', []);
-      const actionsDone = loadState(ind.id, 'actions', []);
-      const savedNotes = loadState(ind.id, 'notes', ind.notes || '');
+      const savedNotes1 = loadState(ind.id, 'notes', ind.notes || '');
+      const savedNotes2 = loadState(ind.id, 'notes_nouvel_audit', '');
 
-      const preuvesList = ind.preuves_attendues.map((p, i) => {
-        const chk = preuvesDone.includes(i) ? 'checked' : '';
-        return `<label class="checklist-item"><input type="checkbox" data-ind="${ind.id}" data-type="preuves" data-idx="${i}" ${chk}><span>${p}</span></label>`;
-      }).join('');
+      const preuvesList = ind.preuves_attendues.length
+        ? ind.preuves_attendues.map(p => `<li>${p}</li>`).join('')
+        : '<li style="color:var(--c-text-muted)">Aucune preuve définie</li>';
 
-      const actionsList = ind.actions.map((a, i) => {
-        const done = actionsDone.includes(i);
-        return `<div class="todo-item${done ? ' done' : ''}"><input type="checkbox" data-ind="${ind.id}" data-type="actions" data-idx="${i}" ${done ? 'checked' : ''}><label>${a}</label></div>`;
-      }).join('');
+      const actionsList = ind.actions.length
+        ? ind.actions.map(a => `<li>${a}</li>`).join('')
+        : '<li style="color:var(--c-text-muted)">Aucune action définie</li>';
 
       const preuvesFournies = ind.preuves_fournies.length
         ? ind.preuves_fournies.map(p => `<li>${p}</li>`).join('')
         : '<li style="color:var(--c-text-muted)">Aucune preuve fournie — À compléter</li>';
 
       const piecesJointes = ind.pieces_jointes.length
-        ? ind.pieces_jointes.map(f => `<li><a href="#">📎 ${f}</a></li>`).join('')
+        ? ind.pieces_jointes.map(f => `<li><a href="${f}" target="_blank">📎 ${f}</a></li>`).join('')
         : '<li style="color:var(--c-text-muted)">Aucune pièce jointe</li>';
 
       const exigences = ind.exigences.map(e => `<li>${e}</li>`).join('');
-      const refs = ind.references.map(r => `<li>${r}</li>`).join('');
 
       return `
 <div class="indicateur-card" id="${ind.id}">
+  <!-- EN-TETE INDICATEUR -->
   <div class="ind-header">
     <div>
       <div class="ind-numero">Indicateur ${ind.numero}</div>
@@ -1811,49 +1808,84 @@
     ${badge(ind.statut)}
   </div>
 
+  <!-- INFOS GÉNÉRALES -->
   <div class="ind-section">
     <div class="ind-section-label">🎯 Objectif</div>
     <p style="font-size:13px;color:var(--c-text)">${ind.objectif}</p>
   </div>
 
   <div class="ind-section">
-    <div class="ind-section-label">�� Exigences / Points d'attention</div>
-    <ul class="ind-list">${exigences}</ul>
+    <div class="ind-section-label">📌 Exigences / Points d'attention</div>
+    <ul class="ind-list">\n${exigences}\n</ul>
   </div>
 
   <div class="ind-section">
     <div class="ind-section-label">✅ Preuves attendues</div>
-    <div>${preuvesList || '<span style="color:var(--c-text-muted);font-size:13px">Aucune preuve définie</span>'}</div>
+    <ul class="ind-list">\n${preuvesList}\n</ul>
   </div>
 
-  <div class="ind-section">
-    <div class="ind-section-label">📁 Preuves fournies</div>
-    <ul class="ind-list">${preuvesFournies}</ul>
+  <!-- BILAN PRÉCÉDENT AUDIT (Fond gris) -->
+  <div style="background:var(--c-bg-app); border-radius:var(--r-md); padding:16px; margin-bottom:20px; border:1px solid var(--c-border)">
+    <div style="font-size:14px; font-weight:700; color:var(--c-text); margin-bottom:12px; display:flex; align-items:center; gap:8px">
+      🔍 Bilan du précédent audit
+    </div>
+
+    <div class="ind-section" style="margin-bottom:12px">
+      <div class="ind-section-label" style="font-size:10px">📄 Procédures / Modes opératoires</div>
+      <p style="font-size:13px;color:${ind.procedures === 'À compléter' ? 'var(--c-text-muted)' : 'var(--c-text)'}">${ind.procedures}</p>
+    </div>
+
+    <div class="ind-section" style="margin-bottom:12px">
+      <div class="ind-section-label" style="font-size:10px">📁 Preuves fournies</div>
+      <ul class="ind-list">\n${preuvesFournies}\n</ul>
+    </div>
+
+    <div class="ind-section" style="margin-bottom:12px">
+      <div class="ind-section-label" style="font-size:10px">✏️ Actions à mener</div>
+      <ul class="ind-list">\n${actionsList}\n</ul>
+    </div>
+
+    <div class="ind-section" style="margin-bottom:0">
+      <div class="ind-section-label" style="font-size:10px">📝 Notes internes</div>
+      <textarea class="notes-area" data-ind="${ind.id}" data-type="notes" placeholder="Notes de l'audit précédent…">${savedNotes1}</textarea>
+    </div>
   </div>
 
-  <div class="ind-section">
-    <div class="ind-section-label">📄 Procédures / Modes opératoires</div>
-    <p style="font-size:13px;color:${ind.procedures === 'À compléter' ? 'var(--c-text-muted)' : 'var(--c-text)'}">${ind.procedures}</p>
+  <!-- PRÉPARATION NOUVEL AUDIT (Fond vert menthe) -->
+  <div style="background:var(--c-primary-light); border-radius:var(--r-md); padding:16px; margin-bottom:20px; border:1px solid var(--c-accent)">
+    <div style="font-size:14px; font-weight:700; color:var(--c-primary); margin-bottom:12px; display:flex; align-items:center; gap:8px">
+      🚀 Préparation du nouvel audit
+    </div>
+
+    <div class="ind-section" style="margin-bottom:12px">
+      <div class="ind-section-label" style="font-size:10px">📄 Procédures / Modes opératoires</div>
+      <p style="font-size:13px;color:var(--c-text-muted)">À compléter</p>
+    </div>
+
+    <div class="ind-section" style="margin-bottom:12px">
+      <div class="ind-section-label" style="font-size:10px">📁 Preuves fournies</div>
+      <ul class="ind-list">
+        <li style="color:var(--c-text-muted)">À compléter</li>
+      </ul>
+    </div>
+
+    <div class="ind-section" style="margin-bottom:12px">
+      <div class="ind-section-label" style="font-size:10px">✏️ Actions à mener</div>
+      <ul class="ind-list">
+        <li style="color:var(--c-text-muted)">À compléter</li>
+      </ul>
+    </div>
+
+    <div class="ind-section" style="margin-bottom:0">
+      <div class="ind-section-label" style="font-size:10px">📝 Notes internes</div>
+      <textarea class="notes-area" data-ind="${ind.id}" data-type="notes_nouvel_audit" placeholder="Notes de préparation / points de vigilance…">${savedNotes2}</textarea>
+    </div>
   </div>
 
-  <div class="ind-section">
-    <div class="ind-section-label">✏️ Actions à mener</div>
-    <div>${actionsList || '<span style="color:var(--c-text-muted);font-size:13px">Aucune action définie</span>'}</div>
-  </div>
-
-  <div class="ind-section">
-    <div class="ind-section-label">📝 Notes internes</div>
-    <textarea class="notes-area" data-ind="${ind.id}" placeholder="Saisir des notes internes…">${savedNotes}</textarea>
-  </div>
-
-  <div class="ind-section">
-    <div class="ind-section-label">🔗 Références</div>
-    <ul class="ind-list">${refs}</ul>
-  </div>
-
-  <div class="ind-section">
+  <!-- PIÈCES JOINTES -->
+  <div class="ind-section" style="margin-bottom:0">
     <div class="ind-section-label">📎 Pièces jointes</div>
-    <ul class="ind-list">${piecesJointes}</ul>
+    <ul class="ind-list">\n${piecesJointes}\n</ul>
   </div>
 </div>`;
     }
@@ -2194,26 +2226,10 @@ ${criteresSections}
     });
 
     // ─── CHECKBOXES & NOTES (localStorage) ───────────────────────────────────────
-    document.addEventListener('change', function (e) {
-      const el = e.target;
-      if (el.dataset.type === 'preuves' || el.dataset.type === 'actions') {
-        const id = el.dataset.ind;
-        const type = el.dataset.type;
-        const idx = parseInt(el.dataset.idx);
-        let arr = loadState(id, type, []);
-        if (el.checked) { if (!arr.includes(idx)) arr.push(idx); }
-        else { arr = arr.filter(i => i !== idx); }
-        saveState(id, type, arr);
-        if (type === 'actions') {
-          const parent = el.closest('.todo-item');
-          if (parent) parent.classList.toggle('done', el.checked);
-        }
-      }
-    });
     document.addEventListener('input', function (e) {
       const el = e.target;
-      if (el.classList.contains('notes-area') && el.dataset.ind) {
-        saveState(el.dataset.ind, 'notes', el.value);
+      if (el.classList.contains('notes-area') && el.dataset.ind && el.dataset.type) {
+        saveState(el.dataset.ind, el.dataset.type, el.value);
       }
     });
 
