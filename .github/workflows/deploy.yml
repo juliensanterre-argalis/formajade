@@ -1,0 +1,28 @@
+name: Deploy to Clever Cloud FTP
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Synchronize files via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: app-92d3669e-a5f0-4434-92f1-032e80ba9733-fsbucket.services.clever-cloud.com
+          username: user92d3669e
+          password: p2os6RmBKMt9BmkP
+          server-dir: /qualiopi/eneart/
+          local-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
