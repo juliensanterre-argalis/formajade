@@ -808,7 +808,7 @@
       padding: 16px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
       align-items: center;
       text-align: center;
       border: 1px solid var(--c-border);
@@ -820,7 +820,7 @@
       text-transform: uppercase;
       letter-spacing: .8px;
       color: var(--c-text-muted);
-      margin-bottom: 8px
+      margin-bottom: 8px;
     }
 
     .info-item .value {
@@ -828,6 +828,10 @@
       color: var(--c-primary);
       font-weight: 700;
       line-height: 1.4;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     /* ARGALIS BOX */
