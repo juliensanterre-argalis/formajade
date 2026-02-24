@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Roadbook Qualiopi — ENEART</title>
+  <!-- Polices Argalis -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lexend:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <!-- FontAwesome (icônes wireframe) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      /* ── Couleurs de marque Argalis ── */
+      --c-primary: #006A63;
+      /* Teal Argalis */
+      --c-primary-dark: #004d47;
+      /* Teal Dark */
+      --c-primary-light: #E7F5E9;
+      /* Menthe Claire (fonds) */
+      --c-secondary: #E7F5E9;
+      /* Menthe Claire */
+      --c-secondary-strong: #CBE9E4;
+      /* Menthe Accent (bordures) */
+      --c-accent: #CBE9E4;
+      /* Menthe Accent */
+
+      /* ── Surfaces ── */
+      --c-bg: #F9FAFB;
+      --c-bg-app: #F4F6F8;
+      --c-surface: #FFFFFF;
+      --c-border: #E6E8EA;
+
+      /* ── Texte ── */
+      --c-text: #1F2A2E;
+      /* Anthracite */
+      --c-text-muted: #5B6770;
+      /* Gris moyen */
+      --c-inverse: #FFFFFF;
+
+      /* ── États ── */
+      --c-success: #006A63;
+      --c-warning: #F59E0B;
+      --c-danger: #EF4444;
+      --c-info: #3B82F6;
+
+      /* ── Rayons (guide Argalis) ── */
+      --r-sm: 4px;
+      /* inputs, petits éléments */
+      --r-md: 8px;
+      /* boutons */
+      --r-lg: 16px;
+      /* cartes standard */
+      --r-xl: 24px;
+      /* cartes bento / hero */
+      --r-pill: 50px;
+      /* badges pill */
+
+      /* ── Ombres officielles ── */
+      --shadow-card: 0 4px 15px rgba(0, 0, 0, 0.05);
+      --shadow-hover: 0 20px 40px -5px rgba(0, 106, 99, 0.15);
+      --shadow-soft: 0 6px 18px rgba(0, 0, 0, .04);
+      --shadow-lg: 0 8px 32px rgba(0, 106, 99, .12);
+
+      /* ── Typo ── */
+      --font: 'Inter', system-ui, sans-serif;
+      --font-head: 'Lexend', sans-serif;
+
+      --sidebar-w: 280px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--c-bg);
+      color: var(--c-text);
+      display: flex;
+      min-height: 100vh
+    }
+
+    a {
+      color: var(--c-primary);
+      text-decoration: none
+    }
+
+    a:hover {
+      text-decoration: underline
+    }
+
+    /* SIDEBAR */
+    #sidebar {
+      width: var(--sidebar-w);
+      min-width: var(--sidebar-w);
+      background: var(--c-primary);
+      border-right: none;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      transition: transform .3s;
+    }
+
+    #sidebar-header {
+      padding: 20px 16px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, .15)
+    }
+
+    #sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px
+    }
+
+    #sidebar-logo .logo-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--c-primary);
+      border-radius: var(--r-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px
+    }
+
+    #sidebar-logo .logo-text {
+      font-weight: 700;
+      font-size: 15px;
+      color: #fff
+    }
+
+    #sidebar-search {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 255, 255, .3);
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      outline: none;
+      background: rgba(255, 255, 255, .12);
+      color: #fff;
+      transition: border-color .2s, background .2s
+    }
+
+    #sidebar-search::placeholder {
+      color: rgba(255, 255, 255, .6)
+    }
+
+    #sidebar-search:focus {
+      border-color: rgba(255, 255, 255, .7);
+      background: rgba(255, 255, 255, .18)
+    }
+
+    #sidebar-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      border-radius: var(--r-sm);
+      font-size: 11px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, .3);
+      background: rgba(255, 255, 255, .12);
+      color: rgba(255, 255, 255, .85);
+      transition: all .2s
+    }
+
+    .btn-sm:hover {
+      background: rgba(255, 255, 255, .25);
+      color: #fff;
+      border-color: rgba(255, 255, 255, .6)
+    }
+
+    #sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 0
+    }
+
+    .nav-section {
+      padding: 4px 0
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      padding: 8px 16px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, .75);
+      cursor: pointer;
+      transition: all .15s;
+      border-left: 3px solid transparent;
+      gap: 8px
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, .12);
+      color: #fff
+    }
+
+    .nav-item.active {
+      background: rgba(255, 255, 255, .2);
+      color: #fff;
+      border-left-color: #fff;
+      font-weight: 600
+    }
+
+    .nav-item.nav-critere {
+      font-weight: 700;
+      color: rgba(255, 255, 255, .5);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      padding: 10px 16px 4px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .nav-item.nav-critere:hover {
+      background: rgba(255, 255, 255, .1);
+      color: rgba(255, 255, 255, .9)
+    }
+
+    .nav-item.nav-indicateur {
+      padding-left: 28px;
+      font-size: 12px
+    }
+
+    .nav-group {
+      overflow: hidden;
+      transition: max-height .3s
+    }
+
+    .nav-group.collapsed {
+      max-height: 0
+    }
+
+    .chevron {
+      transition: transform .3s;
+      font-size: 10px
+    }
+
+    .chevron.open {
+      transform: rotate(90deg)
+    }
+
+    .nav-label {
+      padding: 6px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .45) !important;
+      letter-spacing: 1px;
+      color: var(--c-text-muted);
+      margin-top: 8px
+    }
+
+    /* MAIN */
+    #main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 32px 40px;
+      max-width: 1100px
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--c-primary);
+      border-radius: var(--r-xl);
+      padding: 40px;
+      color: #fff;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 200px;
+      height: 200px;
+      background: rgba(255, 255, 255, .06);
+      border-radius: 50%
+    }
+
+    .hero h1 {
+      font-family: var(--font-head);
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px
+    }
+
+    .hero .subtitle {
+      font-size: 15px;
+      opacity: .85;
+      margin-bottom: 20px
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(4px);
+      font-size: 0.85rem;
+      color: #fff;
+      font-weight: 500
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--c-surface);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-card);
+      padding: 28px;
+      margin-bottom: 24px;
+      border: 1px solid var(--c-border);
+      transition: transform .3s, box-shadow .3s
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover)
+    }
+
+    .card-title {
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--c-text);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--c-text-muted);
+      margin-bottom: 20px
+    }
+
+    .section-title {
+      font-family: var(--font-head);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--c-primary);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--c-secondary);
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .section-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--c-primary-light);
+      border-radius: var(--r-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px
+    }
+
+    /* KPI BENTO */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px
+    }
+
+    .kpi-card {
+      background: var(--c-secondary);
+      border-radius: var(--r-lg);
+      padding: 20px;
+      text-align: center;
+      border: 1px solid var(--c-secondary-strong);
+      transition: transform .3s, box-shadow .3s
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover)
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--c-primary)
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--c-text-muted);
+      margin-top: 4px
+    }
+
+    /* BADGES — style pills Argalis */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0 14px;
+      height: 24px;
+      border-radius: var(--r-pill);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      border: 1px solid transparent;
+      white-space: nowrap
+    }
+
+    .badge-conforme {
+      background: #fff;
+      color: #006A63;
+      border-color: #006A63
+    }
+
+    .badge-partiel {
+      background: #fef9c3;
+      color: #854d0e;
+      border-color: #fde68a
+    }
+
+    .badge-non_applicable {
+      background: #f1f5f9;
+      color: #64748b;
+      border-color: #cbd5e1
+    }
+
+    .badge-non_conforme {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fecaca
+    }
+
+    .badge-a_preparer {
+      background: var(--c-gray-bg, #f3f4f6);
+      color: #4b5563;
+      border-color: #d1d5db
+    }
+
+    .badge-ok {
+      background: #fff;
+      color: #006A63;
+      border-color: #006A63
+    }
+
+    .badge-warning {
+      background: #fef9c3;
+      color: #854d0e;
+      border-color: #fde68a
+    }
+
+    .badge-danger {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fecaca
+    }
+
+    /* TABLE — style Argalis officiel */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      border: 1px solid var(--c-border);
+      font-size: 13px
+    }
+
+    .data-table th {
+      background: var(--c-primary);
+      color: #fff;
+      padding: 14px 15px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: .5px
+    }
+
+    .data-table td {
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--c-border);
+      color: var(--c-text);
+      vertical-align: middle
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none
+    }
+
+    .data-table tr:nth-child(even) td {
+      background: #f9fafb
+    }
+
+    .data-table tr:hover td {
+      background: var(--c-secondary)
+    }
+
+    /* INDICATEUR CARD */
+    .indicateur-card {
+      background: var(--c-surface);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-card);
+      padding: 24px;
+      margin-bottom: 20px;
+      border-left: 4px solid var(--c-primary);
+      border: 1px solid var(--c-border);
+      border-left: 4px solid var(--c-primary)
+    }
+
+    .ind-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px
+    }
+
+    .ind-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--c-text)
+    }
+
+    .ind-numero {
+      font-size: 11px;
+      color: var(--c-text-muted);
+      margin-bottom: 2px
+    }
+
+    .ind-section {
+      margin-bottom: 14px
+    }
+
+    .ind-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      color: var(--c-text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .ind-section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--c-border)
+    }
+
+    .ind-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .ind-list li {
+      font-size: 13px;
+      color: var(--c-text);
+      padding-left: 14px;
+      position: relative
+    }
+
+    .ind-list li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--c-primary)
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      padding: 4px 0
+    }
+
+    .checklist-item input[type=checkbox] {
+      accent-color: var(--c-primary);
+      width: 15px;
+      height: 15px;
+      cursor: pointer
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      padding: 4px 0
+    }
+
+    .todo-item input[type=checkbox] {
+      accent-color: var(--c-secondary);
+      width: 15px;
+      height: 15px;
+      cursor: pointer
+    }
+
+    .todo-item.done label {
+      text-decoration: line-through;
+      color: var(--c-text-muted)
+    }
+
+    .notes-area {
+      width: 100%;
+      min-height: 60px;
+      padding: 8px 12px;
+      border: 1px solid var(--c-border);
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      font-family: var(--font);
+      resize: vertical;
+      outline: none;
+      transition: border-color .2s
+    }
+
+    .notes-area:focus {
+      border-color: var(--c-primary)
+    }
+
+    /* PROGRESS */
+    .progress-bar {
+      height: 8px;
+      background: var(--c-border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 8px
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--c-primary);
+      border-radius: 4px;
+      transition: width .5s
+    }
+
+    /* CRITERE SECTION */
+    .critere-section {
+      margin-bottom: 40px
+    }
+
+    .critere-header {
+      background: var(--c-secondary);
+      border-radius: var(--r-lg);
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(0, 106, 99, .15)
+    }
+
+    .critere-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--c-primary);
+      margin-bottom: 4px
+    }
+
+    .critere-resume {
+      font-size: 13px;
+      color: var(--c-text-muted)
+    }
+
+    /* PRINT BTN */
+    #print-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--c-primary);
+      color: #fff;
+      border: none;
+      border-radius: var(--r-lg);
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 200;
+      transition: all .2s
+    }
+
+    #print-btn:hover {
+      background: var(--c-primary-dark);
+      transform: translateY(-2px)
+    }
+
+    /* MOBILE TOGGLE */
+    #menu-toggle {
+      display: none;
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 300;
+      background: var(--c-primary);
+      color: #fff;
+      border: none;
+      border-radius: var(--r-sm);
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 18px
+    }
+
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .4);
+      z-index: 99
+    }
+
+    /* OF INFO GRID */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px
+    }
+
+    .info-item {
+      background: var(--c-bg);
+      border-radius: var(--r-sm);
+      padding: 12px 16px
+    }
+
+    .info-item .label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      color: var(--c-text-muted);
+      margin-bottom: 4px
+    }
+
+    .info-item .value {
+      font-size: 14px;
+      color: var(--c-text);
+      font-weight: 500
+    }
+
+    /* ARGALIS BOX */
+    .argalis-box {
+      background: var(--c-primary-light);
+      border-radius: var(--r-md);
+      padding: 20px;
+      border-left: 4px solid var(--c-primary);
+      margin-top: 16px
+    }
+
+    .argalis-box h3 {
+      color: var(--c-primary);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px
+    }
+
+    .argalis-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .argalis-box ul li {
+      font-size: 13px;
+      color: var(--c-text);
+      padding-left: 18px;
+      position: relative
+    }
+
+    .argalis-box ul li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--c-primary);
+      font-weight: 700
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px) {
+      #menu-toggle {
+        display: flex;
+        align-items: center
+      }
+
+      #sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        transform: translateX(-100%)
+      }
+
+      #sidebar.open {
+        transform: translateX(0)
+      }
+
+      #overlay.open {
+        display: block
+      }
+
+      #main {
+        padding: 20px 16px;
+        padding-top: 64px
+      }
+
+      .hero {
+        padding: 24px
+      }
+
+      .hero h1 {
+        font-size: 20px
+      }
+
+      #print-btn {
+        bottom: 16px;
+        right: 16px;
+        padding: 10px 14px;
+        font-size: 13px
+      }
+    }
+
+    /* PRINT */
+    @media print {
+
+      #sidebar,
+      #print-btn,
+      #menu-toggle,
+      #overlay {
+        display: none !important
+      }
+
+      #main {
+        padding: 0;
+        max-width: 100%
+      }
+
+      body {
+        background: #fff
+      }
+
+      .card,
+      .indicateur-card,
+      .critere-header {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        break-inside: avoid
+      }
+
+      .critere-section {
+        break-before: page
+      }
+
+      .hero {
+        background: #006A63 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact
+      }
+
+      .progress-fill {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <button id="menu-toggle" aria-label="Ouvrir le menu">☰</button>
+  <div id="overlay"></div>
+
+  <nav id="sidebar" aria-label="Navigation">
+    <div id="sidebar-header">
+      <div id="sidebar-logo">
+        <div class="logo-mark"
+          style="background:var(--c-primary);padding:5px;display:flex;align-items:center;justify-content:center">
+          <img
+            src="https://github.com/danyvarlet/argalis_assets/blob/d5f767e8967b95605861ecf236c9405cf6b0041e/logo_argalis_blanc.png?raw=true"
+            alt="Argalis" style="width:26px;height:26px;object-fit:contain" onerror="this.parentElement.innerHTML='A'">
+        </div>
+        <div class="logo-text">Roadbook ENEART</div>
+      </div>
+      <input type="search" id="sidebar-search" placeholder="🔍 Rechercher un indicateur…" aria-label="Rechercher">
+      <div id="sidebar-actions">
+        <button class="btn-sm" id="btn-expand-all">Tout déplier</button>
+        <button class="btn-sm" id="btn-collapse-all">Tout replier</button>
+      </div>
+    </div>
+    <div id="sidebar-nav"></div>
+  </nav>
+
+  <main id="main">
+    <div id="content"></div>
+  </main>
+
+  <button id="print-btn" onclick="window.print()">🖨️ Imprimer / PDF</button>
+
+  <script>
+    // ─── DATA (RNQ V9 — Janvier 2024) ──────────────────────────────────────────
+    const ROADBOOK_DATA = {
+      of: {
+        nom: "ENEART SAS", siret: "920 987 898 00029", adresse: "Parc d'activité Quercypôle, Pépinière d'entreprises Calfatach, 46100 CAMBES",
+        telephone: "+33(0)762 700 588", email: "jerome.dupouy@eneart.fr", site_web: "https://eneart.fr",
+        responsable: "Jérôme DUPOUY — Fondateur & Directeur pédagogique", referent_qualite: "Jérôme DUPOUY",
+        referent_handicap: "Jérôme DUPOUY",
+        nda: "76311184531", capital: "3 000 €", rcs: "Cahors B 920 987 898",
+        perimetre: "Actions de Formation (AF)",
+        certifications: ["Qualiopi — Certificat n°FR083329-1 délivré par ICPF"],
+        domaines: ["Industrie musicale", "Développement de projet musical", "Booking / Diffusion de spectacles", "Montage vidéo (DaVinci Resolve)"],
+        modalites: ["100% distanciel — Visio-conférence synchrone + accès e-learning"],
+        publics: ["Intermittents du spectacle", "Artistes", "Chargés de diffusion", "Indépendants de la culture"],
+        financements: ["AFDAS", "OPCO"],
+        sites: []
+      },
+      kpi: {
+        stagiaires: "200+", heures: "Non renseigné", formations: "23+",
+        mentors: "28+", avis_positifs: "170+",
+        taux_satisfaction: "Non renseigné", taux_completion: "Non renseigné", taux_emploi: "Non renseigné"
+      },
+      audit: {
+        date: "2024 (audit de surveillance)", auditeur: "Youssoupha LO / Guillaume Lorcerie (Argalis)", type: "Audit de surveillance",
+        resultat_global: "Avis favorable au maintien de la certification Qualiopi — 1 NCm notifiée (Ind.5), plan d'actions correctives transmis le 09/12/2024",
+        observations: [
+          { indicateur: "Ind. 5", constat: "NCm : Les objectifs pédagogiques ne sont pas rédigés en termes de compétences mesurables et évaluables.", statut: "non_conforme", action: "Rédiger les objectifs opérationnels en termes de compétences pour chaque formation — Plan d'actions correctives transmis le 09/12/2024" },
+          { indicateur: "Ind. 1-4", constat: "Conformes — Information publique complète, indicateurs de résultats diffusés, délais d'accès et tarifs affichés.", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 6-12", constat: "Conformes — Contenus, modalités, évaluation, suivi et engagement des bénéficiaires conformes.", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 17-22", constat: "Conformes — Moyens humains/techniques, coordination, ressources pédagogiques et compétences des personnels conformes.", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 23-27", constat: "Conformes — Veilles légale, sectorielle, pédagogique, handicap et sous-traitance conformes.", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 30-32", constat: "Conformes — Recueil des appréciations, traitement des réclamations et amélioration continue conformes.", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 7, 13-16, 28-29", constat: "Non applicables — ENEART ne dispense pas de formations certifiantes, par apprentissage ni en situation de travail (FEST).", statut: "info", action: "Confirmer la non-applicabilité à chaque audit" }
+        ]
+      },
+      meta: {
+        date_generation: new Date().toLocaleDateString('fr-FR'),
+        version: "1.0", referentiel: "RNQ V9 — Janvier 2024",
+        auditeur_argalis: "Non renseigné", date_audit_prevu: "Non renseigné"
+      },
+      criteres: [
+        // ── CRITÈRE 1 ── 3 indicateurs ──────────────────────────────────────────
+        {
+          id: "c1", titre: "Critère 1",
+          resume: "Les conditions d'information du public sur les prestations proposées, les délais pour y accéder et les résultats obtenus.",
+          avancement: 0,
+          indicateurs: [
+            {
+              id: "i1", numero: "1",
+              titre: "Information accessible au public sur les prestations",
+              statut: "conforme",
+              objectif: "Le prestataire diffuse une information accessible au public, détaillée et vérifiable sur les prestations proposées : prérequis, objectifs, durée, modalités et délais d'accès, tarifs, contacts, méthodes mobilisées, modalités d'évaluation, accessibilité aux personnes handicapées.",
+              exigences: [
+                "Information publique, détaillée et vérifiable",
+                "Prérequis clairement indiqués",
+                "Objectifs, durée, modalités et délais d'accès affichés",
+                "Tarifs et contacts disponibles",
+                "Méthodes pédagogiques et modalités d'évaluation précisées",
+                "Accessibilité aux personnes handicapées mentionnée"
+              ],
+              preuves_attendues: [
+                "Site web / plaquette commerciale à jour",
+                "Catalogue de formations",
+                "Programme détaillé de chaque formation",
+                "Informations sur l'accessibilité handicap"
+              ],
+              preuves_fournies: [
+                "Site internet enaert.fr",
+                "Mail du 14/03 : Envoi du programme Melissa",
+                "Mail du 22/03 : Envoi du programme Éric",
+                "Mail : Envoi du programme Thomas"
+              ], procedures: "Site internet enaert.fr — Mode de formation : inter-entreprise, distanciel synchrone — Domaine : Musique",
+              actions: ["Maintenir la conformité — Tenir à jour les informations sur le site enaert.fr"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024. L'obligation d'affichage et de communication du certificat a été vérifiée. L'organisme affiche le certificat sur le site internet. L'organisme n'a pas de locaux.", references: ["RNQ V9 2024 – Indicateur 1"], pieces_jointes: []
+            },
+
+            {
+              id: "i2", numero: "2",
+              titre: "Indicateurs de résultats adaptés aux prestations",
+              statut: "conforme",
+              objectif: "Le prestataire diffuse des indicateurs de résultats adaptés à la nature des prestations mises en œuvre et des publics accueillis.",
+              exigences: [
+                "Indicateurs de résultats publiés et accessibles",
+                "Indicateurs adaptés à la nature des prestations",
+                "Indicateurs adaptés aux publics accueillis",
+                "Mise à jour régulière des indicateurs"
+              ],
+              preuves_attendues: [
+                "Tableau de bord des indicateurs de résultats publié",
+                "Taux de satisfaction, de complétion, d'insertion",
+                "Historique des résultats"
+              ],
+              preuves_fournies: [
+                "Site internet enaert.fr",
+                "Taux d'atteinte des objectifs",
+                "Taux de recommandation",
+                "Note qualité formation",
+                "Pourcentage stagiaire souhaitant réutiliser la formation"
+              ], procedures: "Diffusion sur site internet enaert.fr",
+              actions: ["Maintenir la conformité — Tenir à jour les indicateurs de résultats sur le site"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 2"], pieces_jointes: []
+            },
+
+            {
+              id: "i3", numero: "3",
+              titre: "Information sur les certifications professionnelles préparées",
+              statut: "non_applicable",
+              objectif: "Lorsque le prestataire met en œuvre des prestations conduisant à une certification professionnelle, il informe sur les taux d'obtention des certifications préparées, les possibilités de valider un ou des blocs de compétences, ainsi que sur les équivalences, passerelles, suites de parcours et les débouchés.",
+              exigences: [
+                "Taux d'obtention des certifications publiés",
+                "Information sur la validation par blocs de compétences",
+                "Équivalences et passerelles mentionnées",
+                "Débouchés professionnels indiqués"
+              ],
+              preuves_attendues: [
+                "Page dédiée aux certifications sur le site web",
+                "Taux de réussite aux certifications",
+                "Fiches RNCP / RS référencées"
+              ],
+              preuves_fournies: [
+                "BPF 2023 — L'organisme démontre qu'il ne dispense pas de formation conduisant à une certification professionnelle"
+              ], procedures: "Non applicable",
+              actions: ["Confirmer la non-applicabilité à chaque audit"],
+              notes: "ℹ️ Non applicable lors de l'audit de surveillance 2024 : ENEART ne dispense pas de formation conduisant à une certification professionnelle (catégorie AF uniquement). Justifié par le BPF 2023.", references: ["RNQ V9 2024 – Indicateur 3"], pieces_jointes: []
+            }
+          ]
+        },
+
+        // ── CRITÈRE 2 ── 5 indicateurs ──────────────────────────────────────────
+        {
+          id: "c2", titre: "Critère 2",
+          resume: "L'identification précise des objectifs des prestations proposées et l'adaptation de ces prestations aux publics bénéficiaires lors de la conception des prestations.",
+          avancement: 0,
+          indicateurs: [
+            {
+              id: "i4", numero: "4",
+              titre: "Analyse du besoin du bénéficiaire",
+              statut: "conforme",
+              objectif: "Le prestataire analyse le besoin du bénéficiaire de la prestation.",
+              exigences: [
+                "Processus d'analyse du besoin formalisé",
+                "Recueil des attentes et besoins du bénéficiaire",
+                "Prise en compte du contexte professionnel"
+              ],
+              preuves_attendues: [
+                "Fiche de recueil des besoins",
+                "Entretien de positionnement documenté",
+                "Questionnaire de diagnostic"
+              ],
+              preuves_fournies: [
+                "Questionnaire entretien initial recueil du besoin : complété le 05/01/2024 / Thomas",
+                "Questionnaire entretien initial recueil du besoin : complété le 07/03/2024 / Éric",
+                "Echanges de mail avec Melissa et Jérôme (dirigeant)"
+              ], procedures: "Questionnaire de recueil du besoin + entretien initial — Accueil PSH : Non",
+              actions: ["Maintenir la conformité — Continuer le recueil du besoin systématique avant chaque formation"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024. L'organisme démontre sa conformité à l'exigence et au niveau attendu. Accueil PSH : Non.", references: ["RNQ V9 2024 – Indicateur 4"], pieces_jointes: []
+            },
+
+            {
+              id: "i5", numero: "5",
+              titre: "Définition des objectifs opérationnels et évaluables",
+              statut: "non_conforme",
+              objectif: "Le prestataire définit les objectifs opérationnels et évaluables de la prestation.",
+              exigences: [
+                "Objectifs pédagogiques rédigés en termes de compétences",
+                "Objectifs mesurables et évaluables",
+                "Objectifs communiqués aux bénéficiaires"
+              ],
+              preuves_attendues: [
+                "Programme de formation avec objectifs opérationnels rédigés en termes de compétences",
+                "Exemples d'objectifs évaluables pour chaque formation"
+              ],
+              preuves_fournies: [], procedures: "À compléter",
+              actions: [
+                "⚠️ NCm audit 2024 : Rédiger les objectifs opérationnels en termes de compétences mesurables pour chaque formation",
+                "Vérifier que les objectifs sont évaluables et communiqués aux bénéficiaires",
+                "Plan d'actions correctives transmis le 09/12/2024 — vérification à l'audit suivant"
+              ],
+              notes: "🔴 NCm notifiée lors de l'audit de surveillance 2024 : les objectifs pédagogiques ne sont pas rédigés en termes de compétences mesurables et évaluables. Plan d'actions correctives transmis le 09/12/2024. Si non levée à l'audit suivant, requalification en NCM.",
+              references: ["RNQ V9 2024 – Indicateur 5"], pieces_jointes: []
+            },
+
+            {
+              id: "i6", numero: "6",
+              titre: "Contenus et modalités adaptés aux objectifs et aux publics",
+              statut: "conforme",
+              objectif: "Le prestataire établit les contenus et les modalités de mise en œuvre de la prestation, adaptés aux objectifs définis et aux publics bénéficiaires.",
+              exigences: [
+                "Contenus pédagogiques cohérents avec les objectifs",
+                "Modalités pédagogiques adaptées aux publics",
+                "Progression pédagogique documentée"
+              ],
+              preuves_attendues: [
+                "Séquençage pédagogique",
+                "Supports de formation",
+                "Modalités pédagogiques décrites (présentiel, distanciel, mixte)"
+              ],
+              preuves_fournies: [], procedures: "À compléter",
+              actions: ["Maintenir la conformité — Documenter la progression pédagogique", "Adapter les modalités aux profils des apprenants"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 6"], pieces_jointes: []
+            },
+
+            {
+              id: "i7", numero: "7",
+              titre: "Adéquation des contenus aux exigences de la certification visée",
+              statut: "non_applicable",
+              objectif: "Lorsque le prestataire met en œuvre des prestations conduisant à une certification professionnelle, il s'assure de l'adéquation du ou des contenus de la prestation aux exigences de la certification visée.",
+              exigences: [
+                "Contenus alignés sur le référentiel de certification",
+                "Vérification régulière de l'adéquation",
+                "Lien avec le certificateur documenté"
+              ],
+              preuves_attendues: [
+                "Tableau de correspondance contenus / référentiel de certification",
+                "Échanges avec le certificateur",
+                "Fiche RNCP / RS de la certification visée"
+              ],
+              preuves_fournies: [], procedures: "À compléter",
+              actions: ["Vérifier si applicable à l'OF — ENEART ne dispense pas de formations certifiantes"],
+              notes: "ℹ️ Non applicable lors de l'audit de surveillance 2024 : ENEART ne prépare pas à une certification professionnelle (catégorie AF uniquement).",
+              references: ["RNQ V9 2024 – Indicateur 7"], pieces_jointes: []
+            },
+
+            {
+              id: "i8", numero: "8",
+              titre: "Modalités d'évaluation des acquis des bénéficiaires",
+              statut: "conforme",
+              objectif: "Le prestataire détermine les modalités d'évaluation des acquis des bénéficiaires.",
+              exigences: [
+                "Modalités d'évaluation définies et formalisées",
+                "Évaluation en cours et en fin de formation",
+                "Résultats d'évaluation tracés"
+              ],
+              preuves_attendues: [
+                "Grilles d'évaluation",
+                "Tests de positionnement et d'évaluation finale",
+                "Attestations de fin de formation"
+              ],
+              preuves_fournies: [], procedures: "À compléter",
+              actions: ["Maintenir la conformité — Systématiser l'évaluation finale", "Mettre en place une évaluation à chaud et à froid"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 8"], pieces_jointes: []
+            }
+          ]
+        },
+
+        // ── CRITÈRE 3 ── 8 indicateurs ──────────────────────────────────────────
+        {
+          id: "c3", titre: "Critère 3",
+          resume: "L'adaptation aux publics bénéficiaires des prestations et des modalités d'accueil, d'accompagnement, de suivi et d'évaluation mises en œuvre.",
+          avancement: 0,
+          indicateurs: [
+            {
+              id: "i9", numero: "9",
+              titre: "Information des bénéficiaires sur les conditions de déroulement",
+              statut: "conforme",
+              objectif: "Le prestataire informe les publics bénéficiaires des conditions de déroulement de la prestation.",
+              exigences: [
+                "Information transmise avant le démarrage de la prestation",
+                "Règlement intérieur communiqué",
+                "Modalités pratiques précisées (horaires, lieu, matériel)"
+              ],
+              preuves_attendues: [
+                "Livret d'accueil stagiaire",
+                "Règlement intérieur",
+                "Convention de formation signée"
+              ],
+              preuves_fournies: [
+                "Règlement intérieur disponible sur le site eneart.fr (footer)",
+                "CGV disponibles sur le site eneart.fr (footer)",
+                "Page traitement des aléas, difficultés et réclamations sur le site",
+                "Formations 100% distanciel : conditions de déroulement précisées sur chaque page de formation"
+              ], procedures: "Information transmise avant le démarrage via mail + accès aux documents (Règlement intérieur, CGV) sur eneart.fr. Modalités : 100% distanciel, visio-conférence synchrone.",
+              actions: ["Maintenir la conformité — Mettre à jour le livret d'accueil stagiaire"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 9"], pieces_jointes: []
+            },
+
+            {
+              id: "i10", numero: "10",
+              titre: "Modalités d'accueil, d'accompagnement et de suivi adaptées",
+              statut: "conforme",
+              objectif: "Le prestataire met en œuvre des modalités d'accueil, d'accompagnement et de suivi adaptées aux publics bénéficiaires.",
+              exigences: [
+                "Accueil individualisé des bénéficiaires",
+                "Suivi pédagogique tout au long de la formation",
+                "Adaptation aux besoins spécifiques"
+              ],
+              preuves_attendues: [
+                "Feuilles d'émargement",
+                "Fiches de suivi individuel",
+                "Compte-rendus d'entretiens de suivi"
+              ],
+              preuves_fournies: [], procedures: "À compléter",
+              actions: ["Maintenir la conformité — Continuer les entretiens de suivi individuels"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 10"], pieces_jointes: []
+            },
+
+            {
+              id: "i11", numero: "11",
+              titre: "Évaluation de l'atteinte des objectifs par les bénéficiaires",
+              statut: "conforme",
+              objectif: "Le prestataire évalue l'atteinte par les publics bénéficiaires des objectifs de la prestation.",
+              exigences: [
+                "Évaluation des acquis réalisée",
+                "Résultats communiqués aux bénéficiaires",
+                "Attestation de fin de formation délivrée"
+              ],
+              preuves_attendues: [
+                "Résultats des évaluations",
+                "Attestations de fin de formation",
+                "Bilans de compétences si applicable"
+              ],
+              preuves_fournies: [], procedures: "À compléter",
+              actions: ["Maintenir la conformité — Systématiser l'évaluation finale et les attestations"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 11"], pieces_jointes: []
+            },
+
+            {
+              id: "i12", numero: "12",
+              titre: "Engagement des bénéficiaires dans leur parcours",
+              statut: "conforme",
+              objectif: "Le prestataire s'assure de l'engagement des bénéficiaires dans leur parcours.",
+              exigences: [
+                "Suivi de l'assiduité et de la participation",
+                "Actions correctives en cas de décrochage",
+                "Motivation et engagement évalués"
+              ],
+              preuves_attendues: [
+                "Feuilles d'émargement",
+                "Procédure de gestion des absences",
+                "Compte-rendus d'entretiens de remobilisation"
+              ],
+              preuves_fournies: [], procedures: "À compléter",
+              actions: ["Maintenir la conformité — Procédure de gestion des absences en place"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 12"], pieces_jointes: []
+            },
+
+            {
+              id: "i13", numero: "13",
+              titre: "[Apprentissage] Coopération avec le CFA",
+              statut: "non_applicable",
+              objectif: "Pour les actions de formation par apprentissage, le prestataire organise la coopération avec le CFA.",
+              exigences: [
+                "Convention de coopération avec le CFA",
+                "Coordination pédagogique documentée",
+                "Réunions de coordination organisées"
+              ],
+              preuves_attendues: [
+                "Convention de coopération CFA",
+                "Compte-rendus de réunions de coordination",
+                "Planning de coordination"
+              ],
+              preuves_fournies: [], procedures: "Non applicable",
+              actions: ["Confirmer la non-applicabilité à chaque audit"],
+              notes: "ℹ️ Non applicable lors de l'audit de surveillance 2024 : ENEART ne dispense pas de formations par apprentissage (catégorie AF uniquement).",
+              references: ["RNQ V9 2024 – Indicateur 13"], pieces_jointes: []
+            },
+
+            {
+              id: "i14", numero: "14",
+              titre: "[Apprentissage] Accompagnement de l'apprenti dans son projet d'insertion",
+              statut: "non_applicable",
+              objectif: "Pour les actions de formation par apprentissage, le prestataire accompagne l'apprenti dans son projet d'insertion professionnelle.",
+              exigences: [
+                "Suivi du projet professionnel de l'apprenti",
+                "Actions d'accompagnement à l'insertion documentées",
+                "Coordination avec l'entreprise d'accueil"
+              ],
+              preuves_attendues: [
+                "Fiches de suivi du projet professionnel",
+                "Compte-rendus d'entretiens avec l'apprenti",
+                "Bilan d'insertion"
+              ],
+              preuves_fournies: [], procedures: "Non applicable",
+              actions: ["Confirmer la non-applicabilité à chaque audit"],
+              notes: "ℹ️ Non applicable lors de l'audit de surveillance 2024 : ENEART ne dispense pas de formations par apprentissage.",
+              references: ["RNQ V9 2024 – Indicateur 14"], pieces_jointes: []
+            },
+
+            {
+              id: "i15", numero: "15",
+              titre: "[Apprentissage] Information de l'apprenti sur ses droits et devoirs",
+              statut: "non_applicable",
+              objectif: "Pour les actions de formation par apprentissage, le prestataire informe l'apprenti sur ses droits et devoirs.",
+              exigences: [
+                "Information sur les droits et devoirs transmise",
+                "Règlement intérieur spécifique apprentissage",
+                "Livret d'accueil apprenti"
+              ],
+              preuves_attendues: [
+                "Livret d'accueil apprenti",
+                "Règlement intérieur apprentissage",
+                "Preuve de remise des documents"
+              ],
+              preuves_fournies: [], procedures: "Non applicable",
+              actions: ["Confirmer la non-applicabilité à chaque audit"],
+              notes: "ℹ️ Non applicable lors de l'audit de surveillance 2024 : ENEART ne dispense pas de formations par apprentissage.",
+              references: ["RNQ V9 2024 – Indicateur 15"], pieces_jointes: []
+            },
+
+            {
+              id: "i16", numero: "16",
+              titre: "Conditions de présentation à la certification professionnelle",
+              statut: "non_applicable",
+              objectif: "Lorsque le prestataire met en œuvre des formations conduisant à une certification professionnelle, il s'assure que les conditions de présentation des bénéficiaires à la certification respectent les exigences formelles de l'autorité de certification.",
+              exigences: [
+                "Conditions de présentation vérifiées",
+                "Dossiers de candidature conformes",
+                "Coordination avec l'autorité de certification"
+              ],
+              preuves_attendues: [
+                "Procédure de présentation à la certification",
+                "Dossiers de candidature",
+                "Échanges avec le certificateur"
+              ],
+              preuves_fournies: [], procedures: "Non applicable",
+              actions: ["Confirmer la non-applicabilité à chaque audit"],
+              notes: "ℹ️ Non applicable lors de l'audit de surveillance 2024 : ENEART ne prépare pas à une certification professionnelle.",
+              references: ["RNQ V9 2024 – Indicateur 16"], pieces_jointes: []
+            }
+          ]
+        },
+
+        // ── CRITÈRE 4 ── 4 indicateurs ──────────────────────────────────────────
+        {
+          id: "c4", titre: "Critère 4",
+          resume: "L'adéquation des moyens pédagogiques, techniques et d'encadrement aux prestations mises en œuvre.",
+          avancement: 0,
+          indicateurs: [
+            {
+              id: "i17", numero: "17",
+              titre: "Moyens humains et techniques adaptés aux prestations",
+              statut: "conforme",
+              objectif: "Le prestataire met à disposition des moyens humains et techniques adaptés aux prestations.",
+              exigences: [
+                "Formateurs qualifiés et en nombre suffisant",
+                "Équipements techniques fonctionnels et adaptés",
+                "Locaux adaptés aux formations dispensées"
+              ],
+              preuves_attendues: [
+                "Liste des formateurs avec qualifications",
+                "Inventaire des équipements",
+                "Descriptif des locaux / plateaux techniques"
+              ],
+              preuves_fournies: [
+                "Page 'Savoir-faire' eneart.fr : profils des formateurs et experts",
+                "Jérôme DUPOUY — Fondateur, directeur pédagogique, formateur principal (management d'artistes, label mobile)",
+                "Ugo FREZAL — Responsable, formateur et consultant",
+                "Frédéric TORT et Cynthia BITAR — Spécialistes audiovisuels (réalisation/montage)",
+                "28+ mentors experts (directeurs de labels, agents artistiques, juristes, distributeurs)",
+                "Formations 100% distanciel via visio-conférence synchrone + plateforme e-learning"
+              ], procedures: "Formateurs sélectionnés pour leur expertise sectorielle (industrie musicale, audiovisuel). Pas de locaux physiques — 100% distanciel.",
+              actions: ["Maintenir la conformité — Tenir à jour la liste des formateurs et experts intervenants"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 17"], pieces_jointes: []
+            },
+
+            {
+              id: "i18", numero: "18",
+              titre: "Coordination des acteurs intervenant dans la prestation",
+              statut: "conforme",
+              objectif: "Le prestataire coordonne les différents acteurs intervenant dans la prestation.",
+              exigences: [
+                "Rôles et responsabilités définis",
+                "Communication entre intervenants organisée",
+                "Coordination documentée"
+              ],
+              preuves_attendues: [
+                "Organigramme / fiches de poste",
+                "Compte-rendus de réunions d'équipe",
+                "Procédure de coordination des intervenants"
+              ],
+              preuves_fournies: [], procedures: "À compléter",
+              actions: ["Maintenir la conformité — Continuer les réunions d'équipe régulières"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 18"], pieces_jointes: []
+            },
+
+            {
+              id: "i19", numero: "19",
+              titre: "Ressources pédagogiques mises à disposition des bénéficiaires",
+              statut: "conforme",
+              objectif: "Le prestataire met à disposition du bénéficiaire des ressources pédagogiques et permet à celui-ci de se les approprier.",
+              exigences: [
+                "Ressources pédagogiques disponibles et accessibles",
+                "Ressources adaptées aux objectifs de la formation",
+                "Modalités d'accès aux ressources définies"
+              ],
+              preuves_attendues: [
+                "Supports de cours",
+                "Bibliographie / ressources numériques",
+                "Plateforme LMS si applicable"
+              ],
+              preuves_fournies: [
+                "Plateforme e-learning avec accès aux modules vidéo des experts",
+                "Modules vidéo de 15+ professionnels de l'industrie musicale (directeurs de labels, agents, juristes, distributeurs)",
+                "Supports de cours et ressources numériques accessibles en ligne",
+                "Accès distanciel via visio-conférence synchrone (Teach Easy)"
+              ], procedures: "Accès aux ressources via plateforme e-learning + sessions synchrones en visio. Ressources disponibles pendant et après la formation.",
+              actions: ["Maintenir la conformité — Tenir à jour les ressources pédagogiques disponibles"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 19"], pieces_jointes: []
+            },
+
+            {
+              id: "i20", numero: "20",
+              titre: "Personnels dédiés à l'appui et à l'accompagnement des bénéficiaires",
+              statut: "conforme",
+              objectif: "Le prestataire dispose de personnels dédiés à l'appui et à l'accompagnement des bénéficiaires.",
+              exigences: [
+                "Référent pédagogique identifié",
+                "Référent handicap désigné",
+                "Disponibilité et accessibilité des référents"
+              ],
+              preuves_attendues: [
+                "Fiche de poste du référent pédagogique",
+                "Désignation du référent handicap",
+                "Coordonnées des référents communiquées aux apprenants"
+              ],
+              preuves_fournies: [
+                "Référent pédagogique : Jérôme DUPOUY (jerome.dupouy@eneart.fr)",
+                "Référent handicap : Jérôme DUPOUY — Page dédiée eneart.fr/accessibilite-handicap/ (mise à jour 29/11/2024)",
+                "Coordonnées disponibles sur le site et communiquées aux apprenants"
+              ], procedures: "Référent pédagogique et référent handicap : Jérôme DUPOUY. Contact : jerome.dupouy@eneart.fr / +33(0)762 700 588",
+              actions: ["Maintenir la conformité — Référents pédagogique et handicap désignés et accessibles"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 20"], pieces_jointes: []
+            }
+          ]
+        },
+
+        // ── CRITÈRE 5 ── 2 indicateurs ──────────────────────────────────────────
+        {
+          id: "c5", titre: "Critère 5",
+          resume: "La qualification et le développement des connaissances et compétences des personnels chargés de mettre en œuvre les prestations.",
+          avancement: 0,
+          indicateurs: [
+            {
+              id: "i21", numero: "21",
+              titre: "Qualification et développement des compétences des personnels",
+              statut: "conforme",
+              objectif: "Le prestataire s'assure de la qualification et du développement des compétences de ses personnels.",
+              exigences: [
+                "Qualifications des personnels vérifiées et documentées",
+                "Plan de développement des compétences établi",
+                "Adéquation qualification / missions vérifiée"
+              ],
+              preuves_attendues: [
+                "CV et diplômes des formateurs",
+                "Plan de développement des compétences",
+                "Entretiens professionnels réalisés"
+              ],
+              preuves_fournies: [
+                "Jérôme DUPOUY — Expertise : Management d'artistes, label mobile, industrie musicale",
+                "Ugo FREZAL — Expertise : Booking, diffusion de spectacles",
+                "Frédéric TORT — Expertise : Réalisation audiovisuelle",
+                "Cynthia BITAR — Expertise : Montage vidéo (DaVinci Resolve)",
+                "Page 'Savoir-faire' eneart.fr : profils détaillés des formateurs"
+              ], procedures: "Formateurs sélectionnés sur la base de leur expertise professionnelle sectorielle. Profils disponibles sur eneart.fr/savoir-faire-experts-formation-intermittents/",
+              actions: ["Maintenir la conformité — Tenir à jour les CV et qualifications des formateurs"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 21"], pieces_jointes: []
+            },
+
+            {
+              id: "i22", numero: "22",
+              titre: "Entretien et développement des compétences des personnels",
+              statut: "conforme",
+              objectif: "Le prestataire entretient et développe les compétences de ses personnels.",
+              exigences: [
+                "Actions de formation des personnels réalisées",
+                "Entretiens professionnels conduits",
+                "Bilan des actions de développement des compétences"
+              ],
+              preuves_attendues: [
+                "Attestations de formation des formateurs",
+                "Compte-rendus d'entretiens professionnels",
+                "Bilan annuel des formations suivies"
+              ],
+              preuves_fournies: [], procedures: "À compléter",
+              actions: ["Maintenir la conformité — Continuer les entretiens professionnels et formations des formateurs"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 22"], pieces_jointes: []
+            }
+          ]
+        },
+
+        // ── CRITÈRE 6 ── 7 indicateurs ──────────────────────────────────────────
+        {
+          id: "c6", titre: "Critère 6",
+          resume: "L'inscription et l'investissement du prestataire dans son environnement professionnel.",
+          avancement: 0,
+          indicateurs: [
+            {
+              id: "i23", numero: "23",
+              titre: "Veille légale et réglementaire sur la formation professionnelle",
+              statut: "conforme",
+              objectif: "Le prestataire réalise une veille légale et réglementaire sur le champ de la formation professionnelle.",
+              exigences: [
+                "Veille légale et réglementaire organisée",
+                "Sources de veille identifiées",
+                "Diffusion interne des évolutions réglementaires"
+              ],
+              preuves_attendues: [
+                "Tableau de veille réglementaire",
+                "Abonnements à des sources officielles (Légifrance, DREETS…)",
+                "Compte-rendus de diffusion interne"
+              ],
+              preuves_fournies: [], procedures: "À compléter",
+              actions: ["Maintenir la conformité — Tenir à jour le tableau de veille réglementaire"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 23"], pieces_jointes: []
+            },
+
+            {
+              id: "i24", numero: "24",
+              titre: "Veille sur les évolutions des compétences, métiers et emplois",
+              statut: "conforme",
+              objectif: "Le prestataire réalise une veille sur les évolutions des compétences, des métiers et des emplois.",
+              exigences: [
+                "Veille sectorielle organisée",
+                "Sources de veille métier identifiées",
+                "Intégration des évolutions dans les formations"
+              ],
+              preuves_attendues: [
+                "Tableau de veille sectorielle",
+                "Rapports sectoriels consultés",
+                "Exemples d'adaptation des formations suite à la veille"
+              ],
+              preuves_fournies: [], procedures: "À compléter",
+              actions: ["Maintenir la conformité — Continuer la veille sectorielle et documenter les adaptations"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 24"], pieces_jointes: []
+            },
+
+            {
+              id: "i25", numero: "25",
+              titre: "Veille pédagogique et technologique",
+              statut: "conforme",
+              objectif: "Le prestataire réalise une veille pédagogique et technologique.",
+              exigences: [
+                "Veille sur les innovations pédagogiques",
+                "Veille sur les outils numériques et technologiques",
+                "Intégration des innovations dans les pratiques"
+              ],
+              preuves_attendues: [
+                "Tableau de veille pédagogique",
+                "Exemples d'innovations intégrées",
+                "Participations à des événements professionnels"
+              ],
+              preuves_fournies: [], procedures: "À compléter",
+              actions: ["Maintenir la conformité — Continuer la veille pédagogique et technologique"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 25"], pieces_jointes: []
+            },
+
+            {
+              id: "i26", numero: "26",
+              titre: "Mobilisation de compétences pour les personnes en situation de handicap",
+              statut: "conforme",
+              objectif: "Le prestataire mobilise des compétences pour accompagner les personnes en situation de handicap.",
+              exigences: [
+                "Référent handicap désigné et formé",
+                "Partenariats avec des structures spécialisées",
+                "Adaptations pédagogiques pour le handicap documentées"
+              ],
+              preuves_attendues: [
+                "Désignation du référent handicap",
+                "Formation du référent handicap",
+                "Conventions avec des partenaires handicap (AGEFIPH, Cap Emploi…)"
+              ],
+              preuves_fournies: [
+                "Référent handicap désigné : Jérôme DUPOUY (jerome.dupouy@eneart.fr)",
+                "Page dédiée : eneart.fr/accessibilite-handicap/ (mise à jour le 29/11/2024)",
+                "Charte d'inclusion en vigueur",
+                "Protocole d'accueil PSH disponible sur demande",
+                "Formations 100% distanciel facilitant l'accès aux PSH"
+              ], procedures: "Référent handicap : Jérôme DUPOUY. Protocole d'accueil PSH sur demande. Formations 100% distanciel accessibles. Charte d'inclusion disponible sur eneart.fr/accessibilite-handicap/",
+              actions: ["Maintenir la conformité — Référent handicap formé et page accessibilité à jour"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 26"], pieces_jointes: []
+            },
+
+            {
+              id: "i27", numero: "27",
+              titre: "Sous-traitance et portage salarial : conformité au référentiel",
+              statut: "conforme",
+              objectif: "Lorsque le prestataire fait appel à la sous-traitance ou au portage salarial, il s'assure du respect de la conformité au présent référentiel. (V9 : les sous-traitants doivent être certifiés Qualiopi dans certains cas.)",
+              exigences: [
+                "Sous-traitants identifiés et évalués",
+                "Sous-traitants certifiés Qualiopi si requis (V9)",
+                "Conventions de sous-traitance formalisées",
+                "Suivi de la qualité des sous-traitants"
+              ],
+              preuves_attendues: [
+                "Liste des sous-traitants",
+                "Certificats Qualiopi des sous-traitants",
+                "Conventions de sous-traitance",
+                "Évaluations des sous-traitants"
+              ],
+              preuves_fournies: [], procedures: "À compléter",
+              actions: ["Maintenir la conformité — Vérifier régulièrement la certification Qualiopi des sous-traitants"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024. ⚠️ Point de vigilance V9 2024 : exigence renforcée sur la certification des sous-traitants.",
+              references: ["RNQ V9 2024 – Indicateur 27"], pieces_jointes: []
+            },
+
+            {
+              id: "i28", numero: "28",
+              titre: "[FEST] Formation en situation de travail : attendus spécifiques",
+              statut: "non_applicable",
+              objectif: "Pour les actions de formation en situation de travail (FEST), le prestataire met en œuvre les attendus spécifiques de cette modalité.",
+              exigences: [
+                "Situation de travail apprenante identifiée",
+                "Accompagnateur FEST désigné",
+                "Évaluation des acquis en situation de travail"
+              ],
+              preuves_attendues: [
+                "Protocole FEST",
+                "Désignation de l'accompagnateur",
+                "Grilles d'évaluation en situation de travail"
+              ],
+              preuves_fournies: [], procedures: "Non applicable",
+              actions: ["Confirmer la non-applicabilité à chaque audit"],
+              notes: "ℹ️ Non applicable lors de l'audit de surveillance 2024 : ENEART ne dispense pas de formations en situation de travail (FEST). Catégorie AF uniquement.",
+              references: ["RNQ V9 2024 – Indicateur 28"], pieces_jointes: []
+            },
+
+            {
+              id: "i29", numero: "29",
+              titre: "[Apprentissage] Inscription et investissement dans l'environnement professionnel",
+              statut: "non_applicable",
+              objectif: "Pour les actions de formation par apprentissage, le prestataire s'inscrit et investit son environnement professionnel.",
+              exigences: [
+                "Partenariats avec des entreprises du secteur",
+                "Participation à des instances professionnelles",
+                "Actions de promotion de l'apprentissage"
+              ],
+              preuves_attendues: [
+                "Conventions de partenariat avec des entreprises",
+                "Participations à des forums / salons",
+                "Compte-rendus de participation à des instances"
+              ],
+              preuves_fournies: [], procedures: "Non applicable",
+              actions: ["Confirmer la non-applicabilité à chaque audit"],
+              notes: "ℹ️ Non applicable lors de l'audit de surveillance 2024 : ENEART ne dispense pas de formations par apprentissage.",
+              references: ["RNQ V9 2024 – Indicateur 29"], pieces_jointes: []
+            }
+          ]
+        },
+
+        // ── CRITÈRE 7 ── 3 indicateurs ──────────────────────────────────────────
+        {
+          id: "c7", titre: "Critère 7",
+          resume: "Le recueil et la prise en compte des appréciations et des réclamations formulées par les parties prenantes aux prestations délivrées.",
+          avancement: 0,
+          indicateurs: [
+            {
+              id: "i30", numero: "30",
+              titre: "Recueil des appréciations des parties prenantes",
+              statut: "conforme",
+              objectif: "Le prestataire recueille les appréciations des parties prenantes.",
+              exigences: [
+                "Enquêtes de satisfaction réalisées auprès des apprenants",
+                "Recueil des appréciations des financeurs et employeurs",
+                "Fréquence et modalités de recueil définies"
+              ],
+              preuves_attendues: [
+                "Questionnaires de satisfaction apprenants",
+                "Questionnaires employeurs / financeurs",
+                "Résultats des enquêtes de satisfaction"
+              ],
+              preuves_fournies: [
+                "Mail d'envoi Questionnaire d'évaluation : complété / Eric / Thomas",
+                "Mail d'envoi questionnaire à Froid et mail de relance / Mélanie",
+                "Mail d'envoi Questionnaire Bilan formation : complété par tous les formateurs",
+                "Mail recueil satisfaction AFDAS"
+              ], procedures: "À compléter",
+              actions: ["Maintenir la conformité — Continuer le recueil auprès des bénéficiaires, équipe pédagogique et financeurs"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024. Parties prenantes identifiées : Bénéficiaires, Équipe pédagogique, Financeurs. L'organisme n'a pas contractualisé avec les entreprises.", references: ["RNQ V9 2024 – Indicateur 30"], pieces_jointes: []
+            },
+
+            {
+              id: "i31", numero: "31",
+              titre: "Traitement des réclamations",
+              statut: "conforme",
+              objectif: "Le prestataire traite les réclamations.",
+              exigences: [
+                "Procédure de traitement des réclamations formalisée",
+                "Réclamations enregistrées et tracées",
+                "Réponses apportées dans des délais définis"
+              ],
+              preuves_attendues: [
+                "Procédure de traitement des réclamations",
+                "Registre des réclamations",
+                "Exemples de réclamations traitées"
+              ],
+              preuves_fournies: [
+                "Circuit réclamation, aléas, difficultés dans Annexe Règlement intérieur",
+                "Page traitement des aléas, difficultés et réclamations sur le site internet"
+              ], procedures: "À compléter",
+              actions: ["Maintenir la conformité — Tenir à jour le circuit de réclamation"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 31"], pieces_jointes: []
+            },
+
+            {
+              id: "i32", numero: "32",
+              titre: "Mesures d'amélioration issues des appréciations et réclamations",
+              statut: "conforme",
+              objectif: "Le prestataire met en œuvre des mesures d'amélioration à partir de l'analyse des appréciations et des réclamations.",
+              exigences: [
+                "Analyse des appréciations et réclamations réalisée",
+                "Plan d'amélioration continue établi",
+                "Actions d'amélioration tracées et évaluées"
+              ],
+              preuves_attendues: [
+                "Tableau de bord qualité",
+                "Plan d'amélioration continue",
+                "Compte-rendus de revue de direction"
+              ],
+              preuves_fournies: [
+                "Questionnaire centralisé sur tableau",
+                "Prévision Modules Bonus sur teach easy",
+                "Tableau automatisé de suivi des formateurs",
+                "Intégration questionnaire ludique / formations"
+              ], procedures: "À compléter",
+              actions: ["Maintenir la conformité — Continuer la démarche d'amélioration continue"],
+              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 32"], pieces_jointes: []
+            }
+          ]
+        }
+      ]
+    };
+
+    // ─── HELPERS ─────────────────────────────────────────────────────────────────
+    const STATUT_LABELS = { conforme: "Conforme", partiel: "Partiellement conforme", non_conforme: "Non conforme", a_preparer: "À préparer", non_applicable: "Non applicable" };
+    const STATUT_CLASSES = { conforme: "badge-conforme", partiel: "badge-partiel", non_conforme: "badge-non_conforme", a_preparer: "badge-a_preparer", non_applicable: "badge-non_applicable" };
+    const STATUT_ICONS = { conforme: "✅", partiel: "⚠️", non_conforme: "❌", a_preparer: "🔵", non_applicable: "⊘" };
+
+    function badge(statut) {
+      return `<span class="badge ${STATUT_CLASSES[statut] || 'badge-a_preparer'}">${STATUT_ICONS[statut] || ''} ${STATUT_LABELS[statut] || statut}</span>`;
+    }
+
+    function lsKey(id, type) { return `roadbook_${id}_${type}`; }
+    function saveState(id, type, val) { try { localStorage.setItem(lsKey(id, type), JSON.stringify(val)); } catch (e) { } }
+    function loadState(id, type, def) { try { const v = localStorage.getItem(lsKey(id, type)); return v !== null ? JSON.parse(v) : def; } catch (e) { return def; } }
+
+    // ─── RENDER INDICATEUR ───────────────────────────────────────────────────────
+    function renderIndicateur(ind) {
+      const preuvesDone = loadState(ind.id, 'preuves', []);
+      const actionsDone = loadState(ind.id, 'actions', []);
+      const savedNotes = loadState(ind.id, 'notes', ind.notes || '');
+
+      const preuvesList = ind.preuves_attendues.map((p, i) => {
+        const chk = preuvesDone.includes(i) ? 'checked' : '';
+        return `<label class="checklist-item"><input type="checkbox" data-ind="${ind.id}" data-type="preuves" data-idx="${i}" ${chk}><span>${p}</span></label>`;
+      }).join('');
+
+      const actionsList = ind.actions.map((a, i) => {
+        const done = actionsDone.includes(i);
+        return `<div class="todo-item${done ? ' done' : ''}"><input type="checkbox" data-ind="${ind.id}" data-type="actions" data-idx="${i}" ${done ? 'checked' : ''}><label>${a}</label></div>`;
+      }).join('');
+
+      const preuvesFournies = ind.preuves_fournies.length
+        ? ind.preuves_fournies.map(p => `<li>${p}</li>`).join('')
+        : '<li style="color:var(--c-text-muted)">Aucune preuve fournie — À compléter</li>';
+
+      const piecesJointes = ind.pieces_jointes.length
+        ? ind.pieces_jointes.map(f => `<li><a href="#">📎 ${f}</a></li>`).join('')
+        : '<li style="color:var(--c-text-muted)">Aucune pièce jointe</li>';
+
+      const exigences = ind.exigences.map(e => `<li>${e}</li>`).join('');
+      const refs = ind.references.map(r => `<li>${r}</li>`).join('');
+
+      return `
+<div class="indicateur-card" id="${ind.id}">
+  <div class="ind-header">
+    <div>
+      <div class="ind-numero">Indicateur ${ind.numero}</div>
+      <div class="ind-title">${ind.titre}</div>
+    </div>
+    ${badge(ind.statut)}
+  </div>
+
+  <div class="ind-section">
+    <div class="ind-section-label">🎯 Objectif</div>
+    <p style="font-size:13px;color:var(--c-text)">${ind.objectif}</p>
+  </div>
+
+  <div class="ind-section">
+    <div class="ind-section-label">�� Exigences / Points d'attention</div>
+    <ul class="ind-list">${exigences}</ul>
+  </div>
+
+  <div class="ind-section">
+    <div class="ind-section-label">✅ Preuves attendues</div>
+    <div>${preuvesList || '<span style="color:var(--c-text-muted);font-size:13px">Aucune preuve définie</span>'}</div>
+  </div>
+
+  <div class="ind-section">
+    <div class="ind-section-label">📁 Preuves fournies</div>
+    <ul class="ind-list">${preuvesFournies}</ul>
+  </div>
+
+  <div class="ind-section">
+    <div class="ind-section-label">📄 Procédures / Modes opératoires</div>
+    <p style="font-size:13px;color:${ind.procedures === 'À compléter' ? 'var(--c-text-muted)' : 'var(--c-text)'}">${ind.procedures}</p>
+  </div>
+
+  <div class="ind-section">
+    <div class="ind-section-label">✏️ Actions à mener</div>
+    <div>${actionsList || '<span style="color:var(--c-text-muted);font-size:13px">Aucune action définie</span>'}</div>
+  </div>
+
+  <div class="ind-section">
+    <div class="ind-section-label">📝 Notes internes</div>
+    <textarea class="notes-area" data-ind="${ind.id}" placeholder="Saisir des notes internes…">${savedNotes}</textarea>
+  </div>
+
+  <div class="ind-section">
+    <div class="ind-section-label">🔗 Références</div>
+    <ul class="ind-list">${refs}</ul>
+  </div>
+
+  <div class="ind-section">
+    <div class="ind-section-label">📎 Pièces jointes</div>
+    <ul class="ind-list">${piecesJointes}</ul>
+  </div>
+</div>`;
+    }
+
+    // ─── RENDER CRITERE ──────────────────────────────────────────────────────────
+    function renderCritere(c) {
+      const inds = c.indicateurs.map(renderIndicateur).join('');
+      const pct = c.avancement || 0;
+      return `
+<section class="critere-section" id="${c.id}">
+  <div class="critere-header">
+    <div class="critere-title">${c.titre}</div>
+    <div class="critere-resume">${c.resume}</div>
+    <div style="margin-top:12px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--c-text-muted)">
+        <span>Avancement global</span><span>${pct}%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    </div>
+  </div>
+  ${inds}
+</section>`;
+    }
+
+    // ─── RENDER AUDIT TABLE ──────────────────────────────────────────────────────
+    function renderAuditTable() {
+      const rows = ROADBOOK_DATA.audit.observations.map(o => {
+        const sc = o.statut === 'ok' ? 'badge-ok' : o.statut === 'warning' ? 'badge-warning' : o.statut === 'danger' ? 'badge-danger' : 'badge-a_preparer';
+        const sl = o.statut === 'ok' ? 'OK' : o.statut === 'warning' ? 'À corriger' : o.statut === 'danger' ? 'Non conforme' : 'Info';
+        return `<tr><td>${o.indicateur}</td><td>${o.constat}</td><td><span class="badge ${sc}">${sl}</span></td><td>${o.action}</td></tr>`;
+      }).join('');
+      return `
+<table class="data-table">
+  <thead><tr><th>Indicateur</th><th>Constat</th><th>Statut</th><th>Action requise</th></tr></thead>
+  <tbody>${rows}</tbody>
+</table>`;
+    }
+
+    // ─── RENDER MAIN CONTENT ─────────────────────────────────────────────────────
+    function renderContent() {
+      const d = ROADBOOK_DATA;
+      const criteresSections = d.criteres.map(renderCritere).join('');
+
+      document.getElementById('content').innerHTML = `
+<!-- HERO -->
+<div class="hero" id="top">
+  <h1>Roadbook Qualiopi — ${d.of.nom}</h1>
+  <p class="subtitle">Accompagnement à la certification par Argalis</p>
+  <div class="hero-chips">
+    <span class="chip">📅 Version 1.0 — ${d.meta.date_generation}</span>
+    <span class="chip">📖 ${d.meta.referentiel}</span>
+    <span class="chip">🔍 Accompagnateur: Julien SANTERRE</span>
+    <span class="chip">📆 Audit prévu : 19 et 20 mars 2026</span>
+  </div>
+</div>
+
+<!-- ARGALIS -->
+<section id="argalis">
+  <div class="section-title"><div class="section-icon">🏢</div>Accompagnement Argalis</div>
+
+  <!-- Intro -->
+  <div class="card" style="border-left:4px solid var(--c-primary);background:var(--c-secondary)">
+    <div class="card-title" style="font-size:20px">Préparation à l'audit Qualiopi</div>
+    <p style="font-size:14px;line-height:1.8;color:var(--c-text);margin-top:10px">
+      Dans le cadre de votre certification Qualiopi, Argalis vous accompagne de manière <strong>structurée, méthodique et opérationnelle</strong> afin de vous préparer dans les meilleures conditions à votre audit.
+    </p>
+    <p style="font-size:14px;line-height:1.8;color:var(--c-text);margin-top:8px">
+      Notre rôle est simple : <strong>sécuriser votre conformité</strong> et vous permettre d'aborder l'audit avec sérénité, maîtrise et cohérence.
+    </p>
+  </div>
+
+  <!-- ACCOMPAGNATEUR -->
+  <div class="card" style="display:flex;align-items:center;gap:28px;flex-wrap:wrap;border:1px solid rgba(0,106,99,.2);background:#fff">
+    <img
+      src="https://github.com/danyvarlet/argalis_assets/blob/main/Julien%20fond%20gris.png?raw=true"
+      alt="Julien SANTERRE"
+      style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--c-primary);flex-shrink:0;box-shadow:0 4px 16px rgba(0,106,99,.18)"
+      onerror="this.style.display='none'"
+    >
+    <div style="flex:1;min-width:200px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px">
+        <div style="font-size:18px;font-weight:800;color:var(--c-primary)">Julien SANTERRE</div>
+        <span class="badge badge-conforme" style="font-size:11px">✅ 100% de réussite</span>
+      </div>
+      <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--c-text-muted);margin-bottom:12px">
+        Directeur des opérations Argalis · Accompagnateur Qualiopi
+      </div>
+      <p style="font-size:13px;line-height:1.75;color:var(--c-text)">
+        Fort d'une expertise terrain reconnue, Julien accompagne les organismes de formation avec rigueur et bienveillance.
+        À ce jour, <strong>100 % des clients accompagnés par Julien ont obtenu leur certification Qualiopi</strong> — qu'il s'agisse d'un audit initial, de surveillance ou de renouvellement — avec <strong>zéro non-conformité</strong>.
+        Son engagement : faire de la certification une <strong>démarche structurée et sans douleur</strong>, en plaçant chaque OF dans les meilleures conditions pour aborder l'audit avec sérénité.
+      </p>
+    </div>
+  </div>
+
+  <!-- 3 services -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-bottom:24px">
+
+    <!-- Audit blanc -->
+    <div class="card" style="border-top:3px solid var(--c-primary);padding:24px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+        <div style="width:40px;height:40px;background:var(--c-primary);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">🔎</div>
+        <div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--c-text-muted)">Service 1</div>
+          <div style="font-size:16px;font-weight:700;color:var(--c-primary)">Un audit blanc complet</div>
+        </div>
+      </div>
+      <p style="font-size:13px;line-height:1.7;color:var(--c-text);margin-bottom:12px">
+        Nous réalisons une revue exhaustive de votre organisation au regard de l'ensemble des indicateurs du Référentiel National Qualité. Chaque critère est analysé, chaque preuve est vérifiée, chaque processus est challengé.
+      </p>
+      <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--c-text-muted);margin-bottom:8px">L'objectif est d'identifier en amont :</div>
+      <ul class="ind-list">
+        <li>Les éventuels écarts</li>
+        <li>Les points de vigilance</li>
+        <li>Les axes d'amélioration</li>
+        <li>Les éléments à consolider</li>
+      </ul>
+      <p style="font-size:13px;line-height:1.7;color:var(--c-text-muted);margin-top:12px;font-style:italic">
+        Cet audit blanc reproduit les conditions d'un audit réel et vous permet de mesurer précisément votre niveau de conformité.
+      </p>
+    </div>
+
+    <!-- Rapport -->
+    <div class="card" style="border-top:3px solid var(--c-secondary);padding:24px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+        <div style="width:40px;height:40px;background:var(--c-secondary);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">📋</div>
+        <div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--c-text-muted)">Service 2</div>
+          <div style="font-size:16px;font-weight:700;color:var(--c-primary)">Un rapport structuré et exploitable</div>
+        </div>
+      </div>
+      <p style="font-size:13px;line-height:1.7;color:var(--c-text);margin-bottom:12px">
+        À l'issue de l'audit blanc, nous vous remettons un document détaillé présentant :
+      </p>
+      <ul class="ind-list">
+        <li>L'analyse par indicateur</li>
+        <li>Les éléments conformes</li>
+        <li>Les non-conformités potentielles</li>
+        <li>Les recommandations correctives</li>
+        <li>Les actions prioritaires à engager</li>
+      </ul>
+      <p style="font-size:13px;line-height:1.7;color:var(--c-text-muted);margin-top:12px;font-style:italic">
+        Ce document devient votre <strong>feuille de route</strong> jusqu'au passage de l'audit.
+      </p>
+    </div>
+
+    <!-- Présence le jour J -->
+    <div class="card" style="border-top:3px solid var(--c-accent);padding:24px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+        <div style="width:40px;height:40px;background:var(--c-accent);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">🤝</div>
+        <div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--c-text-muted)">Service 3</div>
+          <div style="font-size:16px;font-weight:700;color:var(--c-primary)">Une présence le jour de l'audit</div>
+        </div>
+      </div>
+      <p style="font-size:13px;line-height:1.7;color:var(--c-text);margin-bottom:12px">
+        Argalis est à vos côtés lors de l'audit Qualiopi. Nous intervenons pour présenter le travail préparatoire réalisé, structurer les échanges et sécuriser la compréhension des éléments transmis à l'auditeur.
+      </p>
+      <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--c-text-muted);margin-bottom:8px">Notre présence permet :</div>
+      <ul class="ind-list">
+        <li>D'assurer une présentation claire et rigoureuse des preuves</li>
+        <li>De contextualiser votre organisation</li>
+        <li>De répondre de manière factuelle aux observations</li>
+        <li>De fluidifier les échanges</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Conclusion -->
+  <div class="card" style="background:var(--c-primary);color:#fff;border:none">
+    <p style="font-size:14px;line-height:1.8;margin-bottom:8px">
+      Avec Argalis, la préparation ne repose pas sur de l'improvisation.<br>
+      Elle repose sur une <strong>analyse méthodique</strong>, une <strong>anticipation des exigences du référentiel</strong> et une <strong>maîtrise des attendus de l'audit</strong>.
+    </p>
+    <p style="font-size:14px;line-height:1.8;opacity:.9">
+      L'audit ne devient plus une épreuve à subir, mais une <strong>étape structurée dans votre démarche qualité</strong>.
+    </p>
+  </div>
+
+</section>
+
+<!-- OF -->
+<section id="of">
+  <div class="section-title"><div class="section-icon">🏫</div>Présentation de l'organisme</div>
+  <div class="card">
+    <div class="card-title">${d.of.nom}</div>
+    <div class="card-subtitle">Identité et coordonnées</div>
+    <div class="info-grid">
+      <div class="info-item"><div class="label">SIRET</div><div class="value">${d.of.siret}</div></div>
+      <div class="info-item"><div class="label">NDA</div><div class="value">${d.of.nda}</div></div>
+      <div class="info-item"><div class="label">Responsable</div><div class="value">${d.of.responsable}</div></div>
+      <div class="info-item"><div class="label">Référent qualité</div><div class="value">${d.of.referent_qualite}</div></div>
+      <div class="info-item"><div class="label">Adresse</div><div class="value">${d.of.adresse}</div></div>
+      <div class="info-item"><div class="label">Téléphone</div><div class="value">${d.of.telephone}</div></div>
+      <div class="info-item"><div class="label">Email</div><div class="value">${d.of.email}</div></div>
+      <div class="info-item"><div class="label">Site web</div><div class="value">${d.of.site_web}</div></div>
+      <div class="info-item"><div class="label">Effectif</div><div class="value">${d.of.effectif}</div></div>
+      <div class="info-item"><div class="label">CA</div><div class="value">${d.of.ca}</div></div>
+      <div class="info-item"><div class="label">Périmètre</div><div class="value">${d.of.perimetre}</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- KPI -->
+<section id="kpi">
+  <div class="section-title"><div class="section-icon">📊</div>Chiffres clés</div>
+  <div class="card">
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-value">${d.kpi.stagiaires}</div><div class="kpi-label">Stagiaires / an</div></div>
+      <div class="kpi-card"><div class="kpi-value">${d.kpi.heures}</div><div class="kpi-label">Heures de formation</div></div>
+      <div class="kpi-card"><div class="kpi-value">${d.kpi.formations}</div><div class="kpi-label">Formations actives</div></div>
+      <div class="kpi-card"><div class="kpi-value">${d.kpi.taux_satisfaction}</div><div class="kpi-label">Taux de satisfaction</div></div>
+      <div class="kpi-card"><div class="kpi-value">${d.kpi.taux_completion}</div><div class="kpi-label">Taux de complétion</div></div>
+      <div class="kpi-card"><div class="kpi-value">${d.kpi.taux_emploi}</div><div class="kpi-label">Taux d'emploi</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIT -->
+<section id="audit">
+  <div class="section-title"><div class="section-icon">🔍</div>Résultat du précédent audit</div>
+  <div class="card">
+    <div class="info-grid" style="margin-bottom:20px">
+      <div class="info-item"><div class="label">Date</div><div class="value">${d.audit.date}</div></div>
+      <div class="info-item"><div class="label">Auditeur</div><div class="value">${d.audit.auditeur}</div></div>
+      <div class="info-item"><div class="label">Type</div><div class="value">${d.audit.type}</div></div>
+      <div class="info-item"><div class="label">Résultat global</div><div class="value">${d.audit.resultat_global}</div></div>
+    </div>
+    ${renderAuditTable()}
+  </div>
+</section>
+
+<!-- CRITERES -->
+${criteresSections}
+`;
+    }
+
+    // ─── RENDER SIDEBAR ──────────────────────────────────────────────────────────
+    function renderSidebar() {
+      const nav = document.getElementById('sidebar-nav');
+      let html = `
+<div class="nav-section">
+  <div class="nav-label">Navigation</div>
+  <div class="nav-item" data-anchor="top">🏠 Accueil</div>
+  <div class="nav-item" data-anchor="argalis">🏢 Présentation Argalis</div>
+  <div class="nav-item" data-anchor="of">🏫 Organisme de formation</div>
+  <div class="nav-item" data-anchor="kpi">📊 Chiffres clés</div>
+  <div class="nav-item" data-anchor="audit">🔍 Résultat audit précédent</div>
+</div>
+<div class="nav-section">
+  <div class="nav-label">Indicateurs</div>`;
+
+      ROADBOOK_DATA.criteres.forEach((c, ci) => {
+        html += `
+  <div class="nav-item nav-critere" data-group="${c.id}" data-anchor="${c.id}">
+    <span>${c.titre}</span>
+    <span class="chevron open" id="chev-${c.id}">▶</span>
+  </div>
+  <div class="nav-group" id="group-${c.id}">`;
+        c.indicateurs.forEach(ind => {
+          html += `<div class="nav-item nav-indicateur" data-anchor="${ind.id}" data-ind-id="${ind.id}" data-search="${ind.numero} ${ind.titre} ${ind.statut}">
+        Ind. ${ind.numero} ${badge(ind.statut)}
+      </div>`;
+        });
+        html += `</div>`;
+      });
+
+      html += `</div>`;
+      nav.innerHTML = html;
+
+      // Critere toggle
+      nav.querySelectorAll('.nav-critere').forEach(el => {
+        el.addEventListener('click', e => {
+          const gid = el.dataset.group;
+          if (gid) {
+            const grp = document.getElementById('group-' + gid);
+            const chev = document.getElementById('chev-' + gid);
+            if (grp) {
+              const collapsed = grp.classList.toggle('collapsed');
+              if (chev) chev.classList.toggle('open', !collapsed);
+            }
+          }
+          const anchor = el.dataset.anchor;
+          if (anchor) scrollTo(anchor);
+        });
+      });
+
+      // Nav item click
+      nav.querySelectorAll('.nav-item[data-anchor]:not(.nav-critere)').forEach(el => {
+        el.addEventListener('click', () => scrollTo(el.dataset.anchor));
+      });
+    }
+
+    function scrollTo(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      closeMobile();
+    }
+
+    // ─── SCROLL SPY ──────────────────────────────────────────────────────────────
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('[id]');
+      const navItems = document.querySelectorAll('.nav-item[data-anchor]');
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            navItems.forEach(n => n.classList.remove('active'));
+            const active = document.querySelector(`.nav-item[data-anchor="${e.target.id}"]`);
+            if (active) active.classList.add('active');
+          }
+        });
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    // ─── SEARCH ──────────────────────────────────────────────────────────────────
+    document.getElementById('sidebar-search').addEventListener('input', function () {
+      const q = this.value.toLowerCase().trim();
+      document.querySelectorAll('.nav-item.nav-indicateur').forEach(el => {
+        const txt = (el.dataset.search || '').toLowerCase();
+        el.style.display = (!q || txt.includes(q)) ? '' : 'none';
+      });
+      if (!q) {
+        document.querySelectorAll('.nav-group').forEach(g => g.classList.remove('collapsed'));
+        document.querySelectorAll('.chevron').forEach(c => c.classList.add('open'));
+      }
+    });
+
+    // ─── EXPAND / COLLAPSE ALL ───────────────────────────────────────────────────
+    document.getElementById('btn-expand-all').addEventListener('click', () => {
+      document.querySelectorAll('.nav-group').forEach(g => g.classList.remove('collapsed'));
+      document.querySelectorAll('.chevron').forEach(c => c.classList.add('open'));
+    });
+    document.getElementById('btn-collapse-all').addEventListener('click', () => {
+      document.querySelectorAll('.nav-group').forEach(g => g.classList.add('collapsed'));
+      document.querySelectorAll('.chevron').forEach(c => c.classList.remove('open'));
+    });
+
+    // ─── CHECKBOXES & NOTES (localStorage) ───────────────────────────────────────
+    document.addEventListener('change', function (e) {
+      const el = e.target;
+      if (el.dataset.type === 'preuves' || el.dataset.type === 'actions') {
+        const id = el.dataset.ind;
+        const type = el.dataset.type;
+        const idx = parseInt(el.dataset.idx);
+        let arr = loadState(id, type, []);
+        if (el.checked) { if (!arr.includes(idx)) arr.push(idx); }
+        else { arr = arr.filter(i => i !== idx); }
+        saveState(id, type, arr);
+        if (type === 'actions') {
+          const parent = el.closest('.todo-item');
+          if (parent) parent.classList.toggle('done', el.checked);
+        }
+      }
+    });
+    document.addEventListener('input', function (e) {
+      const el = e.target;
+      if (el.classList.contains('notes-area') && el.dataset.ind) {
+        saveState(el.dataset.ind, 'notes', el.value);
+      }
+    });
+
+    // ─── MOBILE ───────────────────────────────────────────────────────────────────
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    document.getElementById('menu-toggle').addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('open');
+    });
+    overlay.addEventListener('click', closeMobile);
+    function closeMobile() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('open');
+    }
+
+    // ─── INIT ─────────────────────────────────────────────────────────────────────
+    renderContent();
+    renderSidebar();
+    initScrollSpy();
+  </script>
+</body>
+
+</html>
