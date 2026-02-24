@@ -455,6 +455,11 @@
       white-space: nowrap
     }
 
+    .badge-auto {
+      width: auto !important;
+      padding: 2px 10px !important;
+    }
+
     .badge-conforme {
       background: rgba(0, 106, 99, 0.08);
       color: var(--c-primary);
@@ -2029,7 +2034,7 @@
     <div style="flex:1;min-width:200px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px">
         <div style="font-size:18px;font-weight:800;color:var(--c-primary)">Julien SANTERRE</div>
-        <span class="badge badge-conforme" style="font-size:11px">${STATUT_ICONS.conforme} 100% de réussite</span>
+        <span class="badge badge-conforme badge-auto" style="font-size:11px">${STATUT_ICONS.conforme} 100% de réussite</span>
       </div>
       <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--c-text-muted);margin-bottom:12px">
         Directeur des opérations Argalis · Accompagnateur Qualiopi
