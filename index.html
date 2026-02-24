@@ -395,6 +395,14 @@
       font-size: 18px
     }
 
+    .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
     /* KPI BENTO */
     .kpi-grid {
       display: grid;
@@ -932,7 +940,7 @@
         </div>
         <div class="logo-text">Roadbook ENEART</div>
       </div>
-      <input type="search" id="sidebar-search" placeholder="🔍 Rechercher un indicateur…" aria-label="Rechercher">
+      <input type="search" id="sidebar-search" placeholder="Rechercher un indicateur…" aria-label="Rechercher">
       <div id="sidebar-actions">
         <button class="btn-sm" id="btn-expand-all">Tout déplier</button>
         <button class="btn-sm" id="btn-collapse-all">Tout replier</button>
@@ -945,7 +953,13 @@
     <div id="content"></div>
   </main>
 
-  <button id="print-btn" onclick="window.print()">🖨️ Imprimer / PDF</button>
+  <button id="print-btn" onclick="window.print()"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" class="icon" style="margin-right:8px">
+      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+      <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+      <rect x="6" y="14" width="12" height="8" rx="1" />
+    </svg> Imprimer / PDF</button>
 
   <script>
     // ─── DATA (RNQ V9 — Janvier 2024) ──────────────────────────────────────────
@@ -1020,7 +1034,7 @@
                 "Mail : Envoi du programme Thomas"
               ], procedures: "Site internet enaert.fr — Mode de formation : inter-entreprise, distanciel synchrone — Domaine : Musique",
               actions: ["Maintenir la conformité — Tenir à jour les informations sur le site enaert.fr"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024. L'obligation d'affichage et de communication du certificat a été vérifiée. L'organisme affiche le certificat sur le site internet. L'organisme n'a pas de locaux.", references: ["RNQ V9 2024 – Indicateur 1"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance 2024. L'obligation d'affichage et de communication du certificat a été vérifiée. L'organisme affiche le certificat sur le site internet. L'organisme n'a pas de locaux.", references: ["RNQ V9 2024 – Indicateur 1"], pieces_jointes: []
             },
 
             {
@@ -1047,7 +1061,7 @@
                 "Pourcentage stagiaire souhaitant réutiliser la formation"
               ], procedures: "Diffusion sur site internet enaert.fr",
               actions: ["Maintenir la conformité — Tenir à jour les indicateurs de résultats sur le site"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 2"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance 2024. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 2"], pieces_jointes: []
             },
 
             {
@@ -1102,7 +1116,7 @@
                 "Echanges de mail avec Melissa et Jérôme (dirigeant)"
               ], procedures: "Questionnaire de recueil du besoin + entretien initial — Accueil PSH : Non",
               actions: ["Maintenir la conformité — Continuer le recueil du besoin systématique avant chaque formation"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024. L'organisme démontre sa conformité à l'exigence et au niveau attendu. Accueil PSH : Non.", references: ["RNQ V9 2024 – Indicateur 4"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance 2024. L'organisme démontre sa conformité à l'exigence et au niveau attendu. Accueil PSH : Non.", references: ["RNQ V9 2024 – Indicateur 4"], pieces_jointes: []
             },
 
             {
@@ -1121,7 +1135,7 @@
               ],
               preuves_fournies: [], procedures: "À compléter",
               actions: [
-                "⚠️ NCm audit 2024 : Rédiger les objectifs opérationnels en termes de compétences mesurables pour chaque formation",
+                "NCm audit 2024 : Rédiger les objectifs opérationnels en termes de compétences mesurables pour chaque formation",
                 "Vérifier que les objectifs sont évaluables et communiqués aux bénéficiaires",
                 "Plan d'actions correctives transmis le 09/12/2024 — vérification à l'audit suivant"
               ],
@@ -1146,7 +1160,7 @@
               ],
               preuves_fournies: [], procedures: "À compléter",
               actions: ["Maintenir la conformité — Documenter la progression pédagogique", "Adapter les modalités aux profils des apprenants"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 6"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 6"], pieces_jointes: []
             },
 
             {
@@ -1187,7 +1201,7 @@
               ],
               preuves_fournies: [], procedures: "À compléter",
               actions: ["Maintenir la conformité — Systématiser l'évaluation finale", "Mettre en place une évaluation à chaud et à froid"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 8"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 8"], pieces_jointes: []
             }
           ]
         },
@@ -1220,7 +1234,7 @@
                 "Formations 100% distanciel : conditions de déroulement précisées sur chaque page de formation"
               ], procedures: "Information transmise avant le démarrage via mail + accès aux documents (Règlement intérieur, CGV) sur eneart.fr. Modalités : 100% distanciel, visio-conférence synchrone.",
               actions: ["Maintenir la conformité — Mettre à jour le livret d'accueil stagiaire"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 9"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 9"], pieces_jointes: []
             },
 
             {
@@ -1240,7 +1254,7 @@
               ],
               preuves_fournies: [], procedures: "À compléter",
               actions: ["Maintenir la conformité — Continuer les entretiens de suivi individuels"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 10"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 10"], pieces_jointes: []
             },
 
             {
@@ -1260,7 +1274,7 @@
               ],
               preuves_fournies: [], procedures: "À compléter",
               actions: ["Maintenir la conformité — Systématiser l'évaluation finale et les attestations"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 11"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 11"], pieces_jointes: []
             },
 
             {
@@ -1280,7 +1294,7 @@
               ],
               preuves_fournies: [], procedures: "À compléter",
               actions: ["Maintenir la conformité — Procédure de gestion des absences en place"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 12"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 12"], pieces_jointes: []
             },
 
             {
@@ -1399,7 +1413,7 @@
                 "Formations 100% distanciel via visio-conférence synchrone + plateforme e-learning"
               ], procedures: "Formateurs sélectionnés pour leur expertise sectorielle (industrie musicale, audiovisuel). Pas de locaux physiques — 100% distanciel.",
               actions: ["Maintenir la conformité — Tenir à jour la liste des formateurs et experts intervenants"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 17"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 17"], pieces_jointes: []
             },
 
             {
@@ -1419,7 +1433,7 @@
               ],
               preuves_fournies: [], procedures: "À compléter",
               actions: ["Maintenir la conformité — Continuer les réunions d'équipe régulières"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 18"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 18"], pieces_jointes: []
             },
 
             {
@@ -1444,7 +1458,7 @@
                 "Accès distanciel via visio-conférence synchrone (Teach Easy)"
               ], procedures: "Accès aux ressources via plateforme e-learning + sessions synchrones en visio. Ressources disponibles pendant et après la formation.",
               actions: ["Maintenir la conformité — Tenir à jour les ressources pédagogiques disponibles"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 19"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 19"], pieces_jointes: []
             },
 
             {
@@ -1468,7 +1482,7 @@
                 "Coordonnées disponibles sur le site et communiquées aux apprenants"
               ], procedures: "Référent pédagogique et référent handicap : Jérôme DUPOUY. Contact : jerome.dupouy@eneart.fr / +33(0)762 700 588",
               actions: ["Maintenir la conformité — Référents pédagogique et handicap désignés et accessibles"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 20"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 20"], pieces_jointes: []
             }
           ]
         },
@@ -1502,7 +1516,7 @@
                 "Page 'Savoir-faire' eneart.fr : profils détaillés des formateurs"
               ], procedures: "Formateurs sélectionnés sur la base de leur expertise professionnelle sectorielle. Profils disponibles sur eneart.fr/savoir-faire-experts-formation-intermittents/",
               actions: ["Maintenir la conformité — Tenir à jour les CV et qualifications des formateurs"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 21"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 21"], pieces_jointes: []
             },
 
             {
@@ -1522,7 +1536,7 @@
               ],
               preuves_fournies: [], procedures: "À compléter",
               actions: ["Maintenir la conformité — Continuer les entretiens professionnels et formations des formateurs"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 22"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 22"], pieces_jointes: []
             }
           ]
         },
@@ -1550,7 +1564,7 @@
               ],
               preuves_fournies: [], procedures: "À compléter",
               actions: ["Maintenir la conformité — Tenir à jour le tableau de veille réglementaire"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 23"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 23"], pieces_jointes: []
             },
 
             {
@@ -1570,7 +1584,7 @@
               ],
               preuves_fournies: [], procedures: "À compléter",
               actions: ["Maintenir la conformité — Continuer la veille sectorielle et documenter les adaptations"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 24"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 24"], pieces_jointes: []
             },
 
             {
@@ -1590,7 +1604,7 @@
               ],
               preuves_fournies: [], procedures: "À compléter",
               actions: ["Maintenir la conformité — Continuer la veille pédagogique et technologique"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 25"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 25"], pieces_jointes: []
             },
 
             {
@@ -1616,7 +1630,7 @@
                 "Formations 100% distanciel facilitant l'accès aux PSH"
               ], procedures: "Référent handicap : Jérôme DUPOUY. Protocole d'accueil PSH sur demande. Formations 100% distanciel accessibles. Charte d'inclusion disponible sur eneart.fr/accessibilite-handicap/",
               actions: ["Maintenir la conformité — Référent handicap formé et page accessibilité à jour"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 26"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 26"], pieces_jointes: []
             },
 
             {
@@ -1638,7 +1652,7 @@
               ],
               preuves_fournies: [], procedures: "À compléter",
               actions: ["Maintenir la conformité — Vérifier régulièrement la certification Qualiopi des sous-traitants"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024. ⚠️ Point de vigilance V9 2024 : exigence renforcée sur la certification des sous-traitants.",
+              notes: "Conforme lors de l'audit de surveillance 2024. Point de vigilance V9 2024 : exigence renforcée sur la certification des sous-traitants.",
               references: ["RNQ V9 2024 – Indicateur 27"], pieces_jointes: []
             },
 
@@ -1714,7 +1728,7 @@
                 "Mail recueil satisfaction AFDAS"
               ], procedures: "À compléter",
               actions: ["Maintenir la conformité — Continuer le recueil auprès des bénéficiaires, équipe pédagogique et financeurs"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024. Parties prenantes identifiées : Bénéficiaires, Équipe pédagogique, Financeurs. L'organisme n'a pas contractualisé avec les entreprises.", references: ["RNQ V9 2024 – Indicateur 30"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance 2024. Parties prenantes identifiées : Bénéficiaires, Équipe pédagogique, Financeurs. L'organisme n'a pas contractualisé avec les entreprises.", references: ["RNQ V9 2024 – Indicateur 30"], pieces_jointes: []
             },
 
             {
@@ -1737,7 +1751,7 @@
                 "Page traitement des aléas, difficultés et réclamations sur le site internet"
               ], procedures: "À compléter",
               actions: ["Maintenir la conformité — Tenir à jour le circuit de réclamation"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 31"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 31"], pieces_jointes: []
             },
 
             {
@@ -1762,7 +1776,7 @@
                 "Intégration questionnaire ludique / formations"
               ], procedures: "À compléter",
               actions: ["Maintenir la conformité — Continuer la démarche d'amélioration continue"],
-              notes: "✅ Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 32"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 32"], pieces_jointes: []
             }
           ]
         }
@@ -1772,7 +1786,22 @@
     // ─── HELPERS ─────────────────────────────────────────────────────────────────
     const STATUT_LABELS = { conforme: "Conforme", partiel: "Partiellement conforme", non_conforme: "Non conforme", a_preparer: "À préparer", non_applicable: "Non applicable" };
     const STATUT_CLASSES = { conforme: "badge-conforme", partiel: "badge-partiel", non_conforme: "badge-non_conforme", a_preparer: "badge-a_preparer", non_applicable: "badge-non_applicable" };
-    const STATUT_ICONS = { conforme: "✅", partiel: "⚠️", non_conforme: "❌", a_preparer: "🔵", non_applicable: "⊘" };
+    const SVG = {
+      home: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+      building: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>',
+      school: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
+      chart: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>',
+      users: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      search: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>'
+    };
+
+    const STATUT_ICONS = {
+      conforme: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="icon"><polyline points="20 6 9 17 4 12"/></svg>',
+      partiel: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
+      non_conforme: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>',
+      a_preparer: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><circle cx="12" cy="12" r="10"/></svg>',
+      non_applicable: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="icon"><circle cx="12" cy="12" r="10"/><line x1="4.93" x2="19.07" y1="4.93" y2="19.07"/></svg>'
+    };
 
     function badge(statut) {
       return `<span class="badge ${STATUT_CLASSES[statut] || 'badge-a_preparer'}">${STATUT_ICONS[statut] || ''} ${STATUT_LABELS[statut] || statut}</span>`;
@@ -1818,81 +1847,81 @@
 
   <!-- INFOS GÉNÉRALES -->
   <div class="ind-section">
-    <div class="ind-section-label">🎯 Objectif</div>
+    <div class="ind-section-label">Objectif</div>
     <p style="font-size:13px;color:var(--c-text)">${ind.objectif}</p>
   </div>
 
   <div class="ind-section">
-    <div class="ind-section-label">📌 Exigences / Points d'attention</div>
+    <div class="ind-section-label">Exigences / Points d'attention</div>
     <ul class="ind-list">\n${exigences}\n</ul>
   </div>
 
   <div class="ind-section">
-    <div class="ind-section-label">✅ Preuves attendues</div>
+    <div class="ind-section-label">Preuves attendues</div>
     <ul class="ind-list">\n${preuvesList}\n</ul>
   </div>
 
   <!-- BILAN PRÉCÉDENT AUDIT (Fond gris) -->
   <div style="background:var(--c-bg-app); border-radius:var(--r-md); padding:16px; margin-bottom:20px; border:1px solid var(--c-border)">
-    <div style="font-size:14px; font-weight:700; color:var(--c-text); margin-bottom:12px; display:flex; align-items:center; gap:8px">
-      🔍 Bilan du précédent audit
+    <div style="font-size:14px; font-weight:800; color:var(--c-text); margin-bottom:12px; display:flex; align-items:center; gap:8px">
+      Bilan du précédent audit
     </div>
 
     <div class="ind-section" style="margin-bottom:12px">
-      <div class="ind-section-label" style="font-size:10px">📄 Procédures / Modes opératoires</div>
+      <div class="ind-section-label" style="font-size:10px">Procédures / Modes opératoires</div>
       <p style="font-size:13px;color:${ind.procedures === 'À compléter' ? 'var(--c-text-muted)' : 'var(--c-text)'}">${ind.procedures}</p>
     </div>
 
     <div class="ind-section" style="margin-bottom:12px">
-      <div class="ind-section-label" style="font-size:10px">📁 Preuves fournies</div>
+      <div class="ind-section-label" style="font-size:10px">Preuves fournies</div>
       <ul class="ind-list">\n${preuvesFournies}\n</ul>
     </div>
 
     <div class="ind-section" style="margin-bottom:12px">
-      <div class="ind-section-label" style="font-size:10px">✏️ Actions à mener</div>
+      <div class="ind-section-label" style="font-size:10px">Actions à mener</div>
       <ul class="ind-list">\n${actionsList}\n</ul>
     </div>
 
     <div class="ind-section" style="margin-bottom:0">
-      <div class="ind-section-label" style="font-size:10px">📝 Notes internes</div>
+      <div class="ind-section-label" style="font-size:10px">Notes internes</div>
       <textarea class="notes-area" data-ind="${ind.id}" data-type="notes" placeholder="Notes de l'audit précédent…">${savedNotes1}</textarea>
     </div>
   </div>
 
   <!-- PRÉPARATION NOUVEL AUDIT (Fond vert menthe) -->
   <div style="background:var(--c-primary-light); border-radius:var(--r-md); padding:16px; margin-bottom:20px; border:1px solid var(--c-accent)">
-    <div style="font-size:14px; font-weight:700; color:var(--c-primary); margin-bottom:12px; display:flex; align-items:center; gap:8px">
-      🚀 Préparation du nouvel audit
+    <div style="font-size:14px; font-weight:800; color:var(--c-primary); margin-bottom:12px; display:flex; align-items:center; gap:8px">
+      Préparation du nouvel audit
     </div>
 
     <div class="ind-section" style="margin-bottom:12px">
-      <div class="ind-section-label" style="font-size:10px">📄 Procédures / Modes opératoires</div>
+      <div class="ind-section-label" style="font-size:10px">Procédures / Modes opératoires</div>
       <p style="font-size:13px;color:var(--c-text-muted)">À compléter</p>
     </div>
 
     <div class="ind-section" style="margin-bottom:12px">
-      <div class="ind-section-label" style="font-size:10px">📁 Preuves fournies</div>
+      <div class="ind-section-label" style="font-size:10px">Preuves fournies</div>
       <ul class="ind-list">
         <li style="color:var(--c-text-muted)">À compléter</li>
       </ul>
     </div>
 
     <div class="ind-section" style="margin-bottom:12px">
-      <div class="ind-section-label" style="font-size:10px">✏️ Actions à mener</div>
+      <div class="ind-section-label" style="font-size:10px">Actions à mener</div>
       <ul class="ind-list">
         <li style="color:var(--c-text-muted)">À compléter</li>
       </ul>
     </div>
 
     <div class="ind-section" style="margin-bottom:0">
-      <div class="ind-section-label" style="font-size:10px">📝 Notes internes</div>
+      <div class="ind-section-label" style="font-size:10px">Notes internes</div>
       <textarea class="notes-area" data-ind="${ind.id}" data-type="notes_nouvel_audit" placeholder="Notes de préparation / points de vigilance…">${savedNotes2}</textarea>
     </div>
   </div>
 
   <!-- PIÈCES JOINTES -->
   <div class="ind-section" style="margin-bottom:0">
-    <div class="ind-section-label">📎 Pièces jointes</div>
+    <div class="ind-section-label">Pièces jointes</div>
     <ul class="ind-list">\n${piecesJointes}\n</ul>
   </div>
 </div>`;
@@ -1943,16 +1972,16 @@
   <h1>Roadbook Qualiopi — ${d.of.nom}</h1>
   <p class="subtitle">Accompagnement à la certification par Argalis</p>
   <div class="hero-chips">
-    <span class="chip">📅 Version 1.0 — ${d.meta.date_generation}</span>
-    <span class="chip">📖 ${d.meta.referentiel}</span>
-    <span class="chip">🔍 Accompagnateur: Julien SANTERRE</span>
-    <span class="chip">📆 Audit prévu : 19 et 20 mars 2026</span>
+    <span class="chip">Version 1.0 — ${d.meta.date_generation}</span>
+    <span class="chip">${d.meta.referentiel}</span>
+    <span class="chip">Accompagnateur: Julien SANTERRE</span>
+    <span class="chip">Audit prévu : 19 et 20 mars 2026</span>
   </div>
 </div>
 
 <!-- ARGALIS -->
 <section id="argalis">
-  <div class="section-title"><div class="section-icon">🏢</div>Accompagnement Argalis</div>
+  <div class="section-title"><div class="section-icon">${SVG.building}</div>Accompagnement Argalis</div>
 
   <!-- Intro -->
   <div class="card" style="border-left:4px solid var(--c-primary);background:var(--c-secondary)">
@@ -1976,7 +2005,7 @@
     <div style="flex:1;min-width:200px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px">
         <div style="font-size:18px;font-weight:800;color:var(--c-primary)">Julien SANTERRE</div>
-        <span class="badge badge-conforme" style="font-size:11px">✅ 100% de réussite</span>
+        <span class="badge badge-conforme" style="font-size:11px">${STATUT_ICONS.conforme} 100% de réussite</span>
       </div>
       <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--c-text-muted);margin-bottom:12px">
         Directeur des opérations Argalis · Accompagnateur Qualiopi
@@ -1995,7 +2024,6 @@
     <!-- Audit blanc -->
     <div class="card" style="border-top:3px solid var(--c-primary);padding:24px">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-        <div style="width:40px;height:40px;background:var(--c-primary);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">🔎</div>
         <div>
           <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--c-text-muted)">Service 1</div>
           <div style="font-size:16px;font-weight:700;color:var(--c-primary)">Un audit blanc complet</div>
@@ -2019,7 +2047,6 @@
     <!-- Rapport -->
     <div class="card" style="border-top:3px solid var(--c-secondary);padding:24px">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-        <div style="width:40px;height:40px;background:var(--c-secondary);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">📋</div>
         <div>
           <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--c-text-muted)">Service 2</div>
           <div style="font-size:16px;font-weight:700;color:var(--c-primary)">Un rapport structuré et exploitable</div>
@@ -2043,7 +2070,6 @@
     <!-- Présence le jour J -->
     <div class="card" style="border-top:3px solid var(--c-accent);padding:24px">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-        <div style="width:40px;height:40px;background:var(--c-accent);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">🤝</div>
         <div>
           <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--c-text-muted)">Service 3</div>
           <div style="font-size:16px;font-weight:700;color:var(--c-primary)">Une présence le jour de l'audit</div>
@@ -2078,7 +2104,7 @@
 
 <!-- OF -->
 <section id="of">
-  <div class="section-title"><div class="section-icon">🏫</div>Présentation de l'organisme</div>
+  <div class="section-title"><div class="section-icon">${SVG.school}</div>Présentation de l'organisme</div>
   <div class="card">
     <div class="card-title">${d.of.nom}</div>
     <div class="card-subtitle">Identité et coordonnées</div>
@@ -2100,7 +2126,7 @@
 
 <!-- KPI -->
 <section id="kpi">
-  <div class="section-title"><div class="section-icon">📊</div>Chiffres clés</div>
+  <div class="section-title"><div class="section-icon">${SVG.chart}</div>Chiffres clés</div>
   <div class="card">
     <div class="kpi-grid">
       <div class="kpi-card"><div class="kpi-value">${d.kpi.stagiaires}</div><div class="kpi-label">Stagiaires / an</div></div>
@@ -2226,7 +2252,7 @@
 
 <!-- AUDIT -->
 <section id="audit">
-  <div class="section-title"><div class="section-icon">🔍</div>Résultat du précédent audit</div>
+  <div class="section-title"><div class="section-icon">${SVG.search}</div>Résultat du précédent audit</div>
   <div class="card">
     <div class="info-grid" style="margin-bottom:20px">
       <div class="info-item"><div class="label">Date</div><div class="value">${d.audit.date}</div></div>
@@ -2249,12 +2275,12 @@ ${criteresSections}
       let html = `
 <div class="nav-section">
   <div class="nav-label">Navigation</div>
-  <div class="nav-item" data-anchor="top">🏠 Accueil</div>
-  <div class="nav-item" data-anchor="argalis">🏢 Présentation Argalis</div>
-  <div class="nav-item" data-anchor="of">🏫 Organisme de formation</div>
-  <div class="nav-item" data-anchor="kpi">📊 Chiffres clés</div>
-  <div class="nav-item" data-anchor="organigramme">👥 Organigramme équipe</div>
-  <div class="nav-item" data-anchor="audit">🔍 Résultat audit précédent</div>
+  <div class="nav-item" data-anchor="top">${SVG.home} Accueil</div>
+  <div class="nav-item" data-anchor="argalis">${SVG.building} Présentation Argalis</div>
+  <div class="nav-item" data-anchor="of">${SVG.school} Organisme de formation</div>
+  <div class="nav-item" data-anchor="kpi">${SVG.chart} Chiffres clés</div>
+  <div class="nav-item" data-anchor="organigramme">${SVG.users} Organigramme équipe</div>
+  <div class="nav-item" data-anchor="audit">${SVG.search} Résultat audit précédent</div>
 </div>
 <div class="nav-section">
   <div class="nav-label">Indicateurs</div>`;
