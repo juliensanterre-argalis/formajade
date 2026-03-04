@@ -1010,11 +1010,12 @@
     // ─── DATA (RNQ V9 — Janvier 2024) ──────────────────────────────────────────
     const ROADBOOK_DATA = {
       of: {
-        nom: "ENEART SAS", siret: "920 987 898 00029", adresse: "Parc d'activité Quercypôle, Pépinière d'entreprises Calfatach, 46100 CAMBES",
+        nom: "ENEART SAS", siret: "920 987 898 00037", adresse: "5 impasse de la colombette, 31000 Toulouse",
         telephone: "+33(0)762 700 588", email: "jerome.dupouy@eneart.fr", site_web: "https://eneart.fr",
         responsable: "Jérôme DUPOUY — Fondateur & Directeur pédagogique", referent_qualite: "Jérôme DUPOUY",
         referent_handicap: "Jérôme DUPOUY",
         nda: "76311184531", capital: "3 000 €", rcs: "Cahors B 920 987 898",
+        effectif: "Interne : 1 / Externe : 30", chiffre_affaires: "605 K€ (2025)",
         perimetre: "Actions de Formation (AF)",
         certifications: ["Qualiopi — Certificat n°FR083329-1 délivré par ICPF"],
         domaines: ["Industrie musicale", "Développement de projet musical", "Booking / Diffusion de spectacles", "Montage vidéo (DaVinci Resolve)"],
@@ -1024,22 +1025,71 @@
         sites: []
       },
       kpi: {
-        stagiaires: "200+", heures: "N/A", formations: "23+",
-        mentors: "28+", avis_positifs: "170+",
-        taux_satisfaction: "N/A", taux_completion: "N/A"
+        stagiaires_2025: "121", stagiaires_lifetime: "210", reinscriptions: "23",
+        taux_fidelisation: "35%", taux_satisfaction: "N/A",
+        taux_reussite: "100%", abandon: "0"
       },
       audit: {
         date: "2024 (audit de surveillance)", auditeur: "Youssoupha LO", type: "Audit de surveillance",
-        resultat_global: "Avis favorable au maintien de la certification Qualiopi<br><br>1 NCm notifiée (Ind.5),<br>plan d'actions correctives transmis le 09/12/2024",
+        resultat_global: "Avis favorable au maintien de la certification Qualiopi<br><br>1 NCm notifiée (Ind.8),<br>plan d'actions correctives transmis le 09/12/2024",
         observations: [
-          { indicateur: "Ind. 5", constat: "NCm : Les objectifs pédagogiques ne sont pas rédigés en termes de compétences mesurables et évaluables.", statut: "non_conforme", action: "Rédiger les objectifs opérationnels en termes de compétences pour chaque formation — Plan d'actions correctives transmis le 09/12/2024" },
-          { indicateur: "Ind. 1-4", constat: "Conformes — Information publique complète, indicateurs de résultats diffusés, délais d'accès et tarifs affichés.", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 6-12", constat: "Conformes — Contenus, modalités, évaluation, suivi et engagement des bénéficiaires conformes.", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 17-22", constat: "Conformes — Moyens humains/techniques, coordination, ressources pédagogiques et compétences des personnels conformes.", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 23-27", constat: "Conformes — Veilles légale, sectorielle, pédagogique, handicap et sous-traitance conformes.", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 30-32", constat: "Conformes — Recueil des appréciations, traitement des réclamations et amélioration continue conformes.", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 7, 13-16, 28-29", constat: "Non applicables — ENEART ne dispense pas de formations certifiantes, par apprentissage ni en situation de travail (FEST).", statut: "info", action: "Confirmer la non-applicabilité à chaque audit" }
-        ]
+          { indicateur: "Ind. 1", constat: "Conforme — Information publique complète sur les prestations.", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 2", constat: "Conforme — Indicateurs de résultats diffusés et accessibles.", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 3", constat: "Non applicable — L'organisme ne dispense pas de formation certifiante.", statut: "non_applicable", action: "Confirmer la non-applicabilité" },
+          { indicateur: "Ind. 4", constat: "Conforme — Délais d'accès et tarifs affichés, analyse des besoins réalisée.", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 5", constat: "Conforme — Objectifs opérationnels définis pour chaque formation.", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 6", constat: "Conforme — Contenus et modalités conformes (Prezi, quizz).", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 7", constat: "Non applicable — L'organisme ne dispense pas de formation certifiante.", statut: "non_applicable", action: "Confirmer la non-applicabilité" },
+          { indicateur: "Ind. 8", constat: "Conforme — NCm traitée 09/12/2024. Prérequis et positionnement vérifiés.", statut: "warning", action: "Vérifier la levée de la NCm à l'audit suivant" },
+          { indicateur: "Ind. 9", constat: "Conforme — Règlement intérieur, livret d'accueil, CGV diffusés.", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 10", constat: "Conforme — Adaptation de la prestation, accompagnement et suivi.", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 11", constat: "Conforme — Évaluation finale et questionnaire à froid réalisés.", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 12", constat: "Conforme — Procédure de gestion en cas de décrochage. 0 abandon.", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 13-16", constat: "Non applicables — Pas de formation en alternance ni certifiante.", statut: "non_applicable", action: "Confirmer la non-applicabilité" },
+          { indicateur: "Ind. 17", constat: "Conforme — Moyens humains (CV formateurs) et techniques (Zoom, Google Workspace, Edusign, LMS).", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 18", constat: "Conforme — Organigramme fonctionnel et tableau de bord de coordination.", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 19", constat: "Conforme — PREZI, Google Drive, supports cours, exercices vidéos. Assistance technique conforme (art. D.6313-3-1).", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 20", constat: "Conforme — Référents pédagogique et handicap désignés.", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 21", constat: "Conforme — Charte éthique, contrats de mission, CV formateurs vérifiés.", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 22", constat: "Conforme — Formations suivies (droit d'auteur, Producteur à succès) et prévue (comptabilité).", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 23", constat: "Conforme — Veille via Digiforma, AFDAS, LEGIFRANCE, Formalert, ICPF.", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 24", constat: "Conforme — Veille sectorielle Instagram, Youtube, Comcom.fr.", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 25", constat: "Conforme — Veille pédagogique Digiforma, Formalert, Edusign, ChatGPT.", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 26", constat: "Conforme — Réseaux handicap (AGEFIPH, AGEFOS PME, OPCALIA, Cap Emploi), process PSH.", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 27", constat: "Conforme — Chartes d'engagement qualité et éthique signées par les formateurs.", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 28-29", constat: "Non applicables — Pas de FEST ni de formation en alternance.", statut: "non_applicable", action: "Confirmer la non-applicabilité" },
+          { indicateur: "Ind. 30", constat: "Conforme — Recueil auprès des bénéficiaires, équipe pédagogique et financeurs (AFDAS).", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 31", constat: "Conforme — Circuit réclamation en annexe du règlement intérieur + page site internet.", statut: "conforme", action: "Maintenir la conformité" },
+          { indicateur: "Ind. 32", constat: "Conforme — Questionnaire centralisé, modules bonus, tableau de suivi, questionnaire ludique.", statut: "conforme", action: "Maintenir la conformité" }
+        ],
+        conditions_deroule: {
+          documents_verifies: "L'ensemble des documents en amont y compris la description de l'activité telle que défini dans l'arrêté du 31/05/2023 ont été bien vérifiés avant le début de l'audit.",
+          categories: [
+            "Catégories d'actions mises en œuvre : AF",
+            "Formations en situation de travail : non",
+            "Formation en Alternance : non",
+            "Formations certifiantes : non",
+            "Formations Présentiel/distanciel : non / oui",
+            "Formation en sous-traitance pour d'autres organismes : non",
+            "Appel à des sous-traitants : oui"
+          ],
+          deroulement: "L'audit s'est déroulé à distance en présence de M. DUPOUY dirigeant ENEART SASU et de Guillaume Lorcerie en tant que superviseur. Les outils suivants : plateforme Noé, Teams ont permis l'atteinte des objectifs de l'audit.",
+          pv: "Le déclenchement du PV d'audit s'est fait après la réunion d'ouverture correspondant à un retard de 30 minutes.",
+          echantillonnage: "L'échantillonnage a été effectué sur les formations \"Développer son projet musical\", \"Etre autonome avec Adobe première Pro\" et \"Composer et mixer avec Logic Pro\" dispensées respectivement le(s) 29/04/2024 au 11/05/2024, 26/02/2024 au 08/03/2024 et du 15/04/2024 au 26/04/2024. L'échantillonnage choisi est représentatif de l'activité de l'organisme. Les 3 types de formations échantillonnés sont les plus vendus par le prestataire depuis l'audit initial.",
+          beneficiaires: [
+            "Composer et mixer avec Logic Pro du 15/04/2024 au 26/04/2024 / Mélanie",
+            "Etre autonome avec Adobe première du Pro 26/02/24 au 08/03/2024 / Thomas E",
+            "Développer son projet musical du 29/04/2024 au 11/05/2024 / Eric Simon"
+          ],
+          cloture: "Les constats d'audit ont été présentés durant l'audit et récapitulés en réunion de clôture. Les 7 gestes pour traiter les non-conformités ont été présentés en réunion de clôture."
+        },
+        conclusion: {
+          ncm: "1 non-conformité mineure a été notifiée lors de l'audit de surveillance.",
+          programme: "Conformément au point 2.7 du programme de certification : Pour la non-conformité mineure détectée et signifiée lors de l'audit, l'organisme dispose d'un délai de 1 mois à compter du jour de l'émission du rapport pour transmettre un plan d'actions correctives et de 6 mois pour la mise en œuvre des actions correctives.",
+          plan_actions: "Un plan d'actions correctives a été transmis le 09/12/2024. Le plan d'actions a été validé puisqu'il prévoit des actions correctives pertinentes pour les non-conformités mineures dans un délai de 6 mois.",
+          verification: "La vérification de la mise en œuvre des actions correctives sera réalisée à l'audit suivant. Si une non-conformité mineure n'est pas levée à l'audit suivant, elle sera requalifiée en non-conformité majeure.",
+          avis: "L'auditeur émet un avis favorable au maintien de la certification Qualiopi sur les catégories d'actions : Actions de formation."
+        }
       },
       meta: {
         date_generation: new Date().toLocaleDateString('fr-FR'),
@@ -1073,13 +1123,13 @@
                 "Informations sur l'accessibilité handicap"
               ],
               preuves_fournies: [
-                "Site internet enaert.fr",
+                "Preuve de diffusion = site internet eneart.fr",
                 "Mail du 14/03 : Envoi du programme Melissa",
-                "Mail du 22/03 : Envoi du programme Éric",
+                "Mail du 22/03 : Envoi du programme Eric",
                 "Mail : Envoi du programme Thomas"
-              ], procedures: "Site internet enaert.fr — Mode de formation : inter-entreprise, distanciel synchrone — Domaine : Musique",
-              actions: ["Maintenir la conformité — Tenir à jour les informations sur le site enaert.fr"],
-              notes: "Conforme lors de l'audit de surveillance 2024. L'obligation d'affichage et de communication du certificat a été vérifiée. L'organisme affiche le certificat sur le site internet. L'organisme n'a pas de locaux.", references: ["RNQ V9 2024 – Indicateur 1"], pieces_jointes: []
+              ], procedures: "Mode de formation : inter-entreprise, distanciel synchrone — Domaines de formation : Musique",
+              actions: ["Maintenir la conformité — Tenir à jour les informations sur le site eneart.fr"],
+              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 1"], pieces_jointes: []
             },
 
             {
@@ -1099,14 +1149,14 @@
                 "Historique des résultats"
               ],
               preuves_fournies: [
-                "Site internet enaert.fr",
-                "Taux d'atteinte des objectifs",
-                "Taux de recommandation",
-                "Note qualité formation",
-                "Pourcentage stagiaire souhaitant réutiliser la formation"
-              ], procedures: "Diffusion sur site internet enaert.fr",
+                "Preuve de diffusion site internet eneart.fr",
+                "Vu : Taux d'atteinte des objectifs",
+                "Vu : Taux de recommandation",
+                "Vu : Note qualité formation",
+                "Vu : Pourcentage stagiaire souhaitant réutiliser la formation"
+              ], procedures: "Diffusion sur site internet eneart.fr",
               actions: ["Maintenir la conformité — Tenir à jour les indicateurs de résultats sur le site"],
-              notes: "Conforme lors de l'audit de surveillance 2024. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 2"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 2"], pieces_jointes: []
             },
 
             {
@@ -1126,10 +1176,10 @@
                 "Fiches RNCP / RS référencées"
               ],
               preuves_fournies: [
-                "BPF 2023 — L'organisme démontre qu'il ne dispense pas de formation conduisant à une certification professionnelle"
+                "BPF 2023"
               ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
-              notes: "Non applicable lors de l'audit de surveillance 2024 : ENEART ne dispense pas de formation conduisant à une certification professionnelle (catégorie AF uniquement). Justifié par le BPF 2023.", references: ["RNQ V9 2024 – Indicateur 3"], pieces_jointes: []
+              notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation conduisant à une certification professionnelle.", references: ["RNQ V9 2024 – Indicateur 3"], pieces_jointes: []
             }
           ]
         },
@@ -1156,18 +1206,18 @@
                 "Questionnaire de diagnostic"
               ],
               preuves_fournies: [
-                "Questionnaire entretien initial recueil du besoin : complété le 05/01/2024 / Thomas",
-                "Questionnaire entretien initial recueil du besoin : complété le 07/03/2024 / Éric",
-                "Echanges de mail avec Melissa et Jérôme (dirigeant)"
-              ], procedures: "Questionnaire de recueil du besoin + entretien initial — Accueil PSH : Non",
+                "Vu : Questionnaire entretien initial recueil du besoin : complété le 05/01/2024 / Thomas",
+                "Vu : Questionnaire entretien initial recueil du besoin : complété le 07/03/2024 / Eric",
+                "Vu : Echanges de mail avec Melissa et Jérôme (dirigeant)"
+              ], procedures: "Questionnaire de recueil du besoin + entretien initial — Accueil de PSH : Non",
               actions: ["Maintenir la conformité — Continuer le recueil du besoin systématique avant chaque formation"],
-              notes: "Conforme lors de l'audit de surveillance 2024. L'organisme démontre sa conformité à l'exigence et au niveau attendu. Accueil PSH : Non.", references: ["RNQ V9 2024 – Indicateur 4"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu. Accueil de PSH : Non.", references: ["RNQ V9 2024 – Indicateur 4"], pieces_jointes: []
             },
 
             {
               id: "i5", numero: "5",
               titre: "Définition des objectifs opérationnels et évaluables",
-              statut: "non_conforme",
+              statut: "conforme",
               objectif: "Le prestataire définit les objectifs opérationnels et évaluables de la prestation.",
               exigences: [
                 "Objectifs pédagogiques rédigés en termes de compétences",
@@ -1178,13 +1228,13 @@
                 "Programme de formation avec objectifs opérationnels rédigés en termes de compétences",
                 "Exemples d'objectifs évaluables pour chaque formation"
               ],
-              preuves_fournies: [], procedures: "À compléter",
+              preuves_fournies: [
+                "Formulation des objectifs (sous forme de verbe d'action) dans programme de formation"
+              ], procedures: "Formulation des objectifs sous forme de verbe d'action dans les programmes de formation",
               actions: [
-                "NCm audit 2024 : Rédiger les objectifs opérationnels en termes de compétences mesurables pour chaque formation",
-                "Vérifier que les objectifs sont évaluables et communiqués aux bénéficiaires",
-                "Plan d'actions correctives transmis le 09/12/2024 — vérification à l'audit suivant"
+                "Maintenir la conformité — Continuer à formuler les objectifs en termes de compétences mesurables"
               ],
-              notes: "NCm notifiée lors de l'audit de surveillance 2024 : les objectifs pédagogiques ne sont pas rédigés en termes de compétences mesurables et évaluables. Plan d'actions correctives transmis le 09/12/2024. Si non levée à l'audit suivant, requalification en NCM.",
+              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.",
               references: ["RNQ V9 2024 – Indicateur 5"], pieces_jointes: []
             },
 
@@ -1203,9 +1253,13 @@
                 "Supports de formation",
                 "Modalités pédagogiques décrites (présentiel, distanciel, mixte)"
               ],
-              preuves_fournies: [], procedures: "À compléter",
+              preuves_fournies: [
+                "Vu : Déroulés pédagogiques avec les modules en cohérence avec les objectifs",
+                "Vu : Logiciel interactif Prezi",
+                "Vu : Quizz d'évaluation final des objectifs / Mélanie / Thomas / Eric"
+              ], procedures: "Déroulés pédagogiques, logiciel interactif Prezi, quizz d'évaluation final",
               actions: ["Maintenir la conformité — Documenter la progression pédagogique", "Adapter les modalités aux profils des apprenants"],
-              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 6"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 6"], pieces_jointes: []
             },
 
             {
@@ -1223,9 +1277,11 @@
                 "Échanges avec le certificateur",
                 "Fiche RNCP / RS de la certification visée"
               ],
-              preuves_fournies: [], procedures: "À compléter",
-              actions: ["Vérifier si applicable à l'OF — ENEART ne dispense pas de formations certifiantes"],
-              notes: "Non applicable lors de l'audit de surveillance 2024 : ENEART ne prépare pas à une certification professionnelle (catégorie AF uniquement).",
+              preuves_fournies: [
+                "BPF 2023"
+              ], procedures: "Non applicable",
+              actions: ["Confirmer la non-applicabilité à chaque audit"],
+              notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation conduisant à une certification professionnelle.",
               references: ["RNQ V9 2024 – Indicateur 7"], pieces_jointes: []
             },
 
@@ -1244,9 +1300,12 @@
                 "Tests de positionnement et d'évaluation finale",
                 "Attestations de fin de formation"
               ],
-              preuves_fournies: [], procedures: "À compléter",
-              actions: ["Maintenir la conformité — Systématiser l'évaluation finale", "Mettre en place une évaluation à chaud et à froid"],
-              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 8"], pieces_jointes: []
+              preuves_fournies: [
+                "Prérequis — Vu : Compte rendu initial d'entretien Eric / Thomas / Mélanie",
+                "Positionnement — Vu : Quizz positionnement d'entrée en formation complété Eric / Thomas"
+              ], procedures: "Prérequis : entretien initial — Positionnement : quizz d'entrée en formation",
+              actions: ["Maintenir la conformité — Systématiser l'évaluation finale"],
+              notes: "Conforme lors de l'audit de surveillance. Traitement des non-conformités le 09/12/2024 : le plan d'actions transmis sous 1 mois démontre que l'organisme prévoit des actions pertinentes pour répondre à la non-conformité mineure dans un délai de 6 mois. ENEART - Plan d'action correctives pour traiter les non-conformités mineures (NCm).docx.pdf. NCm traitée 09/12/2024.", references: ["RNQ V9 2024 – Indicateur 8"], pieces_jointes: []
             }
           ]
         },
@@ -1273,13 +1332,13 @@
                 "Convention de formation signée"
               ],
               preuves_fournies: [
-                "Règlement intérieur disponible sur le site eneart.fr (footer)",
-                "CGV disponibles sur le site eneart.fr (footer)",
-                "Page traitement des aléas, difficultés et réclamations sur le site",
-                "Formations 100% distanciel : conditions de déroulement précisées sur chaque page de formation"
-              ], procedures: "Information transmise avant le démarrage via mail + accès aux documents (Règlement intérieur, CGV) sur eneart.fr. Modalités : 100% distanciel, visio-conférence synchrone.",
+                "Vu : Règlement intérieur",
+                "Vu : Livret d'accueil",
+                "Vu : CGV",
+                "Preuve de diffusion : site internet, mail"
+              ], procedures: "Diffusion via site internet et mail",
               actions: ["Maintenir la conformité — Mettre à jour le livret d'accueil stagiaire"],
-              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 9"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 9"], pieces_jointes: []
             },
 
             {
@@ -1297,9 +1356,19 @@
                 "Fiches de suivi individuel",
                 "Compte-rendus d'entretiens de suivi"
               ],
-              preuves_fournies: [], procedures: "À compléter",
+              preuves_fournies: [
+                "Adaptation de la prestation, accompagnement, suivi :",
+                "Questionnaire initial",
+                "Questionnaire de recueil des besoins spécifiques",
+                "Process de recueil des besoins",
+                "Fichier Accompagnement individuel Eric / Mélanie / Thomas",
+                "Scénario pédagogique DSPM",
+                "Programme de formation : découpage des modules + adaptation sur la durée",
+                "Questionnaire d'évaluation à chaud et à froid / Eric / Thomas",
+                "Questionnaire d'évaluation à froid / Mélanie"
+              ], procedures: "Questionnaires, accompagnement individuel, scénario pédagogique, évaluations à chaud et à froid",
               actions: ["Maintenir la conformité — Continuer les entretiens de suivi individuels"],
-              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 10"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 10"], pieces_jointes: []
             },
 
             {
@@ -1317,9 +1386,12 @@
                 "Attestations de fin de formation",
                 "Bilans de compétences si applicable"
               ],
-              preuves_fournies: [], procedures: "À compléter",
+              preuves_fournies: [
+                "Vu : Quizz d'évaluation finale de l'atteinte des objectifs complété Eric / Thomas",
+                "Vu : Questionnaire d'évaluation à froid de la satisfaction et de l'atteinte des objectifs : complété par Mélanie"
+              ], procedures: "Quizz d'évaluation finale + questionnaire d'évaluation à froid",
               actions: ["Maintenir la conformité — Systématiser l'évaluation finale et les attestations"],
-              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 11"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 11"], pieces_jointes: []
             },
 
             {
@@ -1337,9 +1409,11 @@
                 "Procédure de gestion des absences",
                 "Compte-rendus d'entretiens de remobilisation"
               ],
-              preuves_fournies: [], procedures: "À compléter",
+              preuves_fournies: [
+                "Vu : Procédure de gestion en cas de décrochage"
+              ], procedures: "Procédure de gestion en cas de décrochage",
               actions: ["Maintenir la conformité — Procédure de gestion des absences en place"],
-              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 12"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu. La formation la plus longue dure 105 heures. 0 abandon à ce jour.", references: ["RNQ V9 2024 – Indicateur 12"], pieces_jointes: []
             },
 
             {
@@ -1357,9 +1431,11 @@
                 "Compte-rendus de réunions de coordination",
                 "Planning de coordination"
               ],
-              preuves_fournies: [], procedures: "Non applicable",
+              preuves_fournies: [
+                "BPF 2023"
+              ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
-              notes: "Non applicable lors de l'audit de surveillance 2024 : ENEART ne dispense pas de formations par apprentissage (catégorie AF uniquement).",
+              notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation en alternance.",
               references: ["RNQ V9 2024 – Indicateur 13"], pieces_jointes: []
             },
 
@@ -1378,9 +1454,11 @@
                 "Compte-rendus d'entretiens avec l'apprenti",
                 "Bilan d'insertion"
               ],
-              preuves_fournies: [], procedures: "Non applicable",
+              preuves_fournies: [
+                "BPF 2023"
+              ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
-              notes: "Non applicable lors de l'audit de surveillance 2024 : ENEART ne dispense pas de formations par apprentissage.",
+              notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation en alternance.",
               references: ["RNQ V9 2024 – Indicateur 14"], pieces_jointes: []
             },
 
@@ -1399,9 +1477,11 @@
                 "Règlement intérieur apprentissage",
                 "Preuve de remise des documents"
               ],
-              preuves_fournies: [], procedures: "Non applicable",
+              preuves_fournies: [
+                "BPF 2023"
+              ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
-              notes: "Non applicable lors de l'audit de surveillance 2024 : ENEART ne dispense pas de formations par apprentissage.",
+              notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation en alternance.",
               references: ["RNQ V9 2024 – Indicateur 15"], pieces_jointes: []
             },
 
@@ -1420,9 +1500,11 @@
                 "Dossiers de candidature",
                 "Échanges avec le certificateur"
               ],
-              preuves_fournies: [], procedures: "Non applicable",
+              preuves_fournies: [
+                "BPF 2023"
+              ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
-              notes: "Non applicable lors de l'audit de surveillance 2024 : ENEART ne prépare pas à une certification professionnelle.",
+              notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation conduisant à une certification professionnelle.",
               references: ["RNQ V9 2024 – Indicateur 16"], pieces_jointes: []
             }
           ]
@@ -1450,15 +1532,16 @@
                 "Descriptif des locaux / plateaux techniques"
               ],
               preuves_fournies: [
-                "Page 'Savoir-faire' eneart.fr : profils des formateurs et experts",
-                "Jérôme DUPOUY — Fondateur, directeur pédagogique, formateur principal (management d'artistes, label mobile)",
-                "Ugo FREZAL — Responsable, formateur et consultant",
-                "Frédéric TORT et Cynthia BITAR — Spécialistes audiovisuels (réalisation/montage)",
-                "28+ mentors experts (directeurs de labels, agents artistiques, juristes, distributeurs)",
-                "Formations 100% distanciel via visio-conférence synchrone + plateforme e-learning"
-              ], procedures: "Formateurs sélectionnés pour leur expertise sectorielle (industrie musicale, audiovisuel). Pas de locaux physiques — 100% distanciel.",
+                "Moyen humain : CV Formateurs Henri Pierre / Vivien / Ugo",
+                "Biographie formateurs",
+                "Moyens techniques & Environnement :",
+                "Vu : Abonnement Zoom facture décembre",
+                "Vu : Abonnement annuel Google Workspace facture du 31/10/2024",
+                "Vu : Abonnement Edusign",
+                "Vu : Facture plateforme LMS Teach Easy du 28/11"
+              ], procedures: "CV et biographies formateurs. Moyens techniques : Zoom, Google Workspace, Edusign, LMS Teach Easy.",
               actions: ["Maintenir la conformité — Tenir à jour la liste des formateurs et experts intervenants"],
-              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 17"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 17"], pieces_jointes: []
             },
 
             {
@@ -1476,9 +1559,12 @@
                 "Compte-rendus de réunions d'équipe",
                 "Procédure de coordination des intervenants"
               ],
-              preuves_fournies: [], procedures: "À compléter",
+              preuves_fournies: [
+                "Vu : Organigramme fonctionnel et nominatif",
+                "Vu : Tableau de bord de coordination des intervenants"
+              ], procedures: "Organigramme fonctionnel et tableau de bord de coordination",
               actions: ["Maintenir la conformité — Continuer les réunions d'équipe régulières"],
-              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 18"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 18"], pieces_jointes: []
             },
 
             {
@@ -1497,13 +1583,14 @@
                 "Plateforme LMS si applicable"
               ],
               preuves_fournies: [
-                "Plateforme e-learning avec accès aux modules vidéo des experts",
-                "Modules vidéo de 15+ professionnels de l'industrie musicale (directeurs de labels, agents, juristes, distributeurs)",
-                "Supports de cours et ressources numériques accessibles en ligne",
-                "Accès distanciel via visio-conférence synchrone (Teach Easy)"
-              ], procedures: "Accès aux ressources via plateforme e-learning + sessions synchrones en visio. Ressources disponibles pendant et après la formation.",
+                "Plateforme interactif PREZI",
+                "Accès Google drive : contenus / Eric / Thomas / Melanie",
+                "Supports cours",
+                "Exercices vidéos",
+                "Livret d'accueil : contact intervenant pour assistance technique"
+              ], procedures: "Plateforme PREZI, Google Drive, supports cours, exercices vidéos, livret d'accueil",
               actions: ["Maintenir la conformité — Tenir à jour les ressources pédagogiques disponibles"],
-              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 19"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu. L'organisme démontre que pour la mise en œuvre d'une action de formation en tout ou en partie à distance une assistance technique et pédagogique est réalisée et appropriée pour accompagner le bénéficiaire dans le déroulement de son parcours (article D. 6313-3-1 du code du travail).", references: ["RNQ V9 2024 – Indicateur 19"], pieces_jointes: []
             },
 
             {
@@ -1554,14 +1641,14 @@
                 "Entretiens professionnels réalisés"
               ],
               preuves_fournies: [
-                "Jérôme DUPOUY — Expertise : Management d'artistes, label mobile, industrie musicale",
-                "Ugo FREZAL — Expertise : Booking, diffusion de spectacles",
-                "Frédéric TORT — Expertise : Réalisation audiovisuelle",
-                "Cynthia BITAR — Expertise : Montage vidéo (DaVinci Resolve)",
-                "Page 'Savoir-faire' eneart.fr : profils détaillés des formateurs"
-              ], procedures: "Formateurs sélectionnés sur la base de leur expertise professionnelle sectorielle. Profils disponibles sur eneart.fr/savoir-faire-experts-formation-intermittents/",
+                "Compétences requises :",
+                "Vu : Charte éthique formateurs signé : engagement de la maîtrise des compétences requises",
+                "Vu : Contrat de mission formateurs / Eric / Thomas / Mélanie",
+                "Maîtrise des compétences :",
+                "CV formateurs Jérôme, Vivien, Ugo, Henri Pierre"
+              ], procedures: "Charte éthique formateurs, contrats de mission, CV formateurs",
               actions: ["Maintenir la conformité — Tenir à jour les CV et qualifications des formateurs"],
-              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 21"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 21"], pieces_jointes: []
             },
 
             {
@@ -1579,9 +1666,15 @@
                 "Compte-rendus d'entretiens professionnels",
                 "Bilan annuel des formations suivies"
               ],
-              preuves_fournies: [], procedures: "À compléter",
+              preuves_fournies: [
+                "Formations suivies :",
+                "Formation droit d'auteur / Jérôme",
+                "Formation \"Producteur à succès\" / Ugo (formateur)",
+                "Formation prévue :",
+                "Comptabilité / 1er trimestre 2025 / Jérôme"
+              ], procedures: "Formations suivies et prévues pour le développement des compétences des personnels",
               actions: ["Maintenir la conformité — Continuer les entretiens professionnels et formations des formateurs"],
-              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 22"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 22"], pieces_jointes: []
             }
           ]
         },
@@ -1607,9 +1700,14 @@
                 "Abonnements à des sources officielles (Légifrance, DREETS…)",
                 "Compte-rendus de diffusion interne"
               ],
-              preuves_fournies: [], procedures: "À compléter",
+              preuves_fournies: [
+                "Veille : Digiforma / AFDAS / LEGIFRANCE / Pole emploi / Centreinfo / Formalert / ICPF",
+                "Exploitation : Mise à jour Tableau de suivi veille formation",
+                "Exploitation : Actualisation checklist Qualiopi",
+                "Communication en interne : Google Drive accessible au personnel interne"
+              ], procedures: "Veille via Digiforma, AFDAS, LEGIFRANCE, Pole emploi, Centreinfo, Formalert, ICPF. Communication interne via Google Drive.",
               actions: ["Maintenir la conformité — Tenir à jour le tableau de veille réglementaire"],
-              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 23"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 23"], pieces_jointes: []
             },
 
             {
@@ -1627,9 +1725,19 @@
                 "Rapports sectoriels consultés",
                 "Exemples d'adaptation des formations suite à la veille"
               ],
-              preuves_fournies: [], procedures: "À compléter",
+              preuves_fournies: [
+                "Veille :",
+                "Vu : Abonnement Instagram Page : Cnm / Sppf / scpp / sacem / adami / spedidam",
+                "Vu : Compte Youtube",
+                "Vu : Comcom.fr",
+                "Impacts/exploitation :",
+                "Vu : Actualisation des taux d'intermittence",
+                "Partage d'information aux publics",
+                "Lancement de nouvelles formations \"structurer et administrer son activité artistique\" prévu en 2025",
+                "Suivi formation \"Producteur à succès\" / Ugo"
+              ], procedures: "Veille sectorielle via Instagram, Youtube, Comcom.fr. Exploitation : actualisation des taux, nouvelles formations.",
               actions: ["Maintenir la conformité — Continuer la veille sectorielle et documenter les adaptations"],
-              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 24"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 24"], pieces_jointes: []
             },
 
             {
@@ -1647,9 +1755,21 @@
                 "Exemples d'innovations intégrées",
                 "Participations à des événements professionnels"
               ],
-              preuves_fournies: [], procedures: "À compléter",
+              preuves_fournies: [
+                "Veille :",
+                "Vu : Digiforma",
+                "Vu : Formalert",
+                "Vu : EDusign",
+                "Vu : Webinar Edusign 23/03/2023 / Jérôme",
+                "Vu : Chatgpt",
+                "Impacts/exploitation :",
+                "Lancement Vidéos e-learning prévu",
+                "Adoption du logiciel Edusign",
+                "Présentation de chatgpt aux artistes et proposition d'écriture de scénarios",
+                "Prévision d'intégration de module IA"
+              ], procedures: "Veille via Digiforma, Formalert, Edusign, ChatGPT. Exploitation : vidéos e-learning, Edusign, intégration IA.",
               actions: ["Maintenir la conformité — Continuer la veille pédagogique et technologique"],
-              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 25"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 25"], pieces_jointes: []
             },
 
             {
@@ -1668,14 +1788,14 @@
                 "Conventions avec des partenaires handicap (AGEFIPH, Cap Emploi…)"
               ],
               preuves_fournies: [
-                "Référent handicap désigné : Jérôme DUPOUY (jerome.dupouy@eneart.fr)",
-                "Page dédiée : eneart.fr/accessibilite-handicap/ (mise à jour le 29/11/2024)",
-                "Charte d'inclusion en vigueur",
-                "Protocole d'accueil PSH disponible sur demande",
-                "Formations 100% distanciel facilitant l'accès aux PSH"
-              ], procedures: "Référent handicap : Jérôme DUPOUY. Protocole d'accueil PSH sur demande. Formations 100% distanciel accessibles. Charte d'inclusion disponible sur eneart.fr/accessibilite-handicap/",
+                "Vu : Liste des réseaux et partenaires : AGEFIPH / AGEFOS PME / OPCALIA / France ACOUPHENE / CAP EMPLOI",
+                "Process de gestion des PSH",
+                "Guide d'accessibilité pour les formations en visioconférence envoyé aux formateurs",
+                "Process recueil des informations PSH",
+                "Process répertoire des aménagements possibles"
+              ], procedures: "Réseaux partenaires handicap, process de gestion PSH, guide d'accessibilité visioconférence.",
               actions: ["Maintenir la conformité — Référent handicap formé et page accessibilité à jour"],
-              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 26"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 26"], pieces_jointes: []
             },
 
             {
@@ -1695,9 +1815,12 @@
                 "Conventions de sous-traitance",
                 "Évaluations des sous-traitants"
               ],
-              preuves_fournies: [], procedures: "À compléter",
-              actions: ["Maintenir la conformité — Vérifier régulièrement la certification Qualiopi des sous-traitants"],
-              notes: "Conforme lors de l'audit de surveillance 2024. Point de vigilance V9 2024 : exigence renforcée sur la certification des sous-traitants.",
+              preuves_fournies: [
+                "Vu : Charte d'engagement qualité de respect de la conformité du référentiel signé par les formateurs : Henri Pierre B / Vivien / Ugo",
+                "Vu : Charte éthique de respect de la mise à jour des compétences et de prise en compte du règlement intérieur signés par les formateurs : Pierre / Vivien / Ugo"
+              ], procedures: "Chartes d'engagement qualité et éthique signées par les formateurs",
+              actions: ["Maintenir la conformité — Vérifier régulièrement la conformité des sous-traitants"],
+              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.",
               references: ["RNQ V9 2024 – Indicateur 27"], pieces_jointes: []
             },
 
@@ -1716,9 +1839,11 @@
                 "Désignation de l'accompagnateur",
                 "Grilles d'évaluation en situation de travail"
               ],
-              preuves_fournies: [], procedures: "Non applicable",
+              preuves_fournies: [
+                "BPF 2023"
+              ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
-              notes: "Non applicable lors de l'audit de surveillance 2024 : ENEART ne dispense pas de formations en situation de travail (FEST). Catégorie AF uniquement.",
+              notes: "Non applicable. L'organisme démontre que les prestations dispensées ne comprennent pas de période de formation en situation de travail.",
               references: ["RNQ V9 2024 – Indicateur 28"], pieces_jointes: []
             },
 
@@ -1737,9 +1862,11 @@
                 "Participations à des forums / salons",
                 "Compte-rendus de participation à des instances"
               ],
-              preuves_fournies: [], procedures: "Non applicable",
+              preuves_fournies: [
+                "BPF 2023"
+              ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
-              notes: "Non applicable lors de l'audit de surveillance 2024 : ENEART ne dispense pas de formations par apprentissage.",
+              notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation en alternance.",
               references: ["RNQ V9 2024 – Indicateur 29"], pieces_jointes: []
             }
           ]
@@ -1767,13 +1894,16 @@
                 "Résultats des enquêtes de satisfaction"
               ],
               preuves_fournies: [
+                "Bénéficiaires :",
                 "Mail d'envoi Questionnaire d'évaluation : complété / Eric / Thomas",
                 "Mail d'envoi questionnaire à Froid et mail de relance / Mélanie",
+                "Équipe pédagogique :",
                 "Mail d'envoi Questionnaire Bilan formation : complété par tous les formateurs",
+                "Financeurs :",
                 "Mail recueil satisfaction AFDAS"
-              ], procedures: "À compléter",
+              ], procedures: "Recueil auprès des bénéficiaires, équipe pédagogique et financeurs",
               actions: ["Maintenir la conformité — Continuer le recueil auprès des bénéficiaires, équipe pédagogique et financeurs"],
-              notes: "Conforme lors de l'audit de surveillance 2024. Parties prenantes identifiées : Bénéficiaires, Équipe pédagogique, Financeurs. L'organisme n'a pas contractualisé avec les entreprises.", references: ["RNQ V9 2024 – Indicateur 30"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu. Les parties prenantes identifiées sont : Bénéficiaires, Équipe pédagogique, financeurs. L'organisme n'a pas contractualisé avec les entreprises.", references: ["RNQ V9 2024 – Indicateur 30"], pieces_jointes: []
             },
 
             {
@@ -1792,11 +1922,11 @@
                 "Exemples de réclamations traitées"
               ],
               preuves_fournies: [
-                "Circuit réclamation, aléas, difficultés dans Annexe Règlement intérieur",
-                "Page traitement des aléas, difficultés et réclamations sur le site internet"
-              ], procedures: "À compléter",
+                "Vu : Circuit réclamation, aléas, difficultés dans Annexe Règlement intérieur",
+                "Vu : Page traitement des aléas, difficultés et réclamations sur le site internet"
+              ], procedures: "Circuit réclamation en annexe du règlement intérieur + page dédiée sur le site internet",
               actions: ["Maintenir la conformité — Tenir à jour le circuit de réclamation"],
-              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 31"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 31"], pieces_jointes: []
             },
 
             {
@@ -1815,13 +1945,13 @@
                 "Compte-rendus de revue de direction"
               ],
               preuves_fournies: [
-                "Questionnaire centralisé sur tableau",
-                "Prévision Modules Bonus sur teach easy",
-                "Tableau automatisé de suivi des formateurs",
-                "Intégration questionnaire ludique / formations"
-              ], procedures: "À compléter",
+                "Vu : Questionnaire centralisé sur tableau",
+                "Vu : Prévision Modules Bonus sur teach easy",
+                "Vu : Tableau automatisé de suivi des formateurs",
+                "Vu : Intégration questionnaire ludique / formations"
+              ], procedures: "Questionnaire centralisé, modules bonus, tableau de suivi, questionnaire ludique",
               actions: ["Maintenir la conformité — Continuer la démarche d'amélioration continue"],
-              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 32"], pieces_jointes: []
+              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 32"], pieces_jointes: []
             }
           ]
         }
@@ -1991,8 +2121,8 @@
     // ─── RENDER AUDIT TABLE ──────────────────────────────────────────────────────
     function renderAuditTable() {
       const rows = ROADBOOK_DATA.audit.observations.map(o => {
-        const sc = o.statut === 'ok' ? 'badge-ok' : o.statut === 'warning' ? 'badge-warning' : o.statut === 'danger' ? 'badge-danger' : 'badge-a_preparer';
-        const sl = o.statut === 'ok' ? 'OK' : o.statut === 'warning' ? 'À corriger' : o.statut === 'danger' ? 'Non conforme' : 'Info';
+        const sc = o.statut === 'conforme' ? 'badge-conforme' : o.statut === 'warning' ? 'badge-warning' : o.statut === 'non_applicable' ? 'badge-non_applicable' : 'badge-a_preparer';
+        const sl = o.statut === 'conforme' ? 'Conforme' : o.statut === 'warning' ? 'NCm traitée' : o.statut === 'non_applicable' ? 'N/A' : 'Info';
         return `<tr><td>${o.indicateur}</td><td>${o.constat}</td><td><span class="badge ${sc}">${sl}</span></td><td>${o.action}</td></tr>`;
       }).join('');
       return `
@@ -2023,7 +2153,7 @@
     <h1>Roadbook Qualiopi — ${d.of.nom}</h1>
     <p class="subtitle">Accompagnement à la certification par Argalis</p>
     <div class="hero-chips" style="margin-top:20px">
-      <span class="chip">Version 1.0 — ${d.meta.date_generation}</span>
+      <span class="chip">Version 1.1 — ${d.meta.date_generation}</span>
       <span class="chip">Accompagnateur: Julien SANTERRE</span>
       <span class="chip">Audit prévu : 19 et 20 mars 2026</span>
     </div>
@@ -2181,7 +2311,7 @@
       <div class="info-item"><div class="label">Email</div><div class="value">${d.of.email}</div></div>
       <div class="info-item"><div class="label">Site web</div><div class="value">${d.of.site_web}</div></div>
       <div class="info-item"><div class="label">Effectif</div><div class="value">${d.of.effectif}</div></div>
-      <div class="info-item"><div class="label">CA</div><div class="value">${d.of.ca}</div></div>
+      <div class="info-item"><div class="label">CA</div><div class="value">${d.of.chiffre_affaires}</div></div>
       <div class="info-item"><div class="label">Périmètre</div><div class="value">${d.of.perimetre}</div></div>
     </div>
   </div>
@@ -2191,12 +2321,14 @@
 <section id="kpi">
   <div class="section-title"><div class="section-icon">${SVG.chart}</div>Chiffres clés</div>
   <div class="card">
-    <div class="kpi-grid">
-      <div class="kpi-card"><div class="kpi-value">${d.kpi.stagiaires}</div><div class="kpi-label">Stagiaires / an</div></div>
-      <div class="kpi-card"><div class="kpi-value">${d.kpi.heures}</div><div class="kpi-label">Heures de formation</div></div>
-      <div class="kpi-card"><div class="kpi-value">${d.kpi.formations}</div><div class="kpi-label">Formations actives</div></div>
+    <div class="kpi-grid" style="grid-template-columns:repeat(4, 1fr)">
+      <div class="kpi-card"><div class="kpi-value">${d.kpi.stagiaires_2025}</div><div class="kpi-label">Stagiaires 2025</div></div>
+      <div class="kpi-card"><div class="kpi-value">${d.kpi.stagiaires_lifetime}</div><div class="kpi-label">Stagiaires (total)</div></div>
+      <div class="kpi-card"><div class="kpi-value">${d.kpi.reinscriptions}</div><div class="kpi-label">Réinscriptions</div></div>
+      <div class="kpi-card"><div class="kpi-value">${d.kpi.taux_fidelisation}</div><div class="kpi-label">Taux de fidélisation</div></div>
       <div class="kpi-card"><div class="kpi-value">${d.kpi.taux_satisfaction}</div><div class="kpi-label">Taux de satisfaction</div></div>
-      <div class="kpi-card"><div class="kpi-value">${d.kpi.taux_completion}</div><div class="kpi-label">Taux de complétion</div></div>
+      <div class="kpi-card"><div class="kpi-value">${d.kpi.taux_reussite}</div><div class="kpi-label">Taux de réussite</div></div>
+      <div class="kpi-card"><div class="kpi-value">${d.kpi.abandon}</div><div class="kpi-label">Abandon</div></div>
     </div>
   </div>
 </section>
@@ -2247,70 +2379,74 @@
       
       <!-- Pôle Industrie Musicale -->
       <div style="border:1px solid var(--c-border); border-radius:var(--r-md); overflow:hidden; background:#fff">
-        <div style="background:var(--c-primary-light); color:var(--c-primary); padding:12px; text-align:center; border-bottom:1px solid var(--c-border)">
+        <div style="background:var(--c-primary-light); color:var(--c-primary); padding:12px; text-align:center; border-bottom:1px solid var(--c-border); min-height:100px; display:flex; flex-direction:column; justify-content:center">
           <div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px">FORMATIONS INDUSTRIE MUSICALE</div>
           <div style="font-size:10px; opacity:0.8; font-style:italic">(Développement de projets musicaux, Vente de concerts, Communication, Administration du spectacle vivant)</div>
         </div>
         <ul style="list-style:none; padding:12px; display:flex; flex-direction:column; gap:8px">
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Vladimir TORRES</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Yann MARCHADOUR</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Romain LESCOULES</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Nicolas JOINT</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Eric LEPOTTIER</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Adrien GRAVINA</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Gael DICECCA</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-primary)">Eric LEPOTTIER</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Régulier</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-primary)">Ugo FREZAL</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Régulier</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-primary)">Florian MARTINEZ</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Régulier</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-primary)">Laurent GALICHON</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Régulier</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-primary)">Badrane MRANI</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formatrice Sous-traitante · Régulière</span></li>
+          <li style="font-size:11px; margin-top:4px; padding-top:8px; border-top:1px dashed var(--c-border)"></li>
+          <li style="font-size:12px"><strong style="color:var(--c-text)">Vladimir TORRES</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-text)">Nicolas MILJEU</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-text)">Ian BUDINEK</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
         </ul>
       </div>
 
       <!-- Pôle MAO -->
       <div style="border:1px solid var(--c-border); border-radius:var(--r-md); overflow:hidden; background:#fff">
-        <div style="background:var(--c-primary-light); color:var(--c-primary); padding:12px; text-align:center; border-bottom:1px solid var(--c-border)">
+        <div style="background:var(--c-primary-light); color:var(--c-primary); padding:12px; text-align:center; border-bottom:1px solid var(--c-border); min-height:100px; display:flex; flex-direction:column; justify-content:center">
           <div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px">FORMATIONS MUSIQUE ASSISTEE PAR ORDINATEUR (MAO)</div>
           <div style="font-size:10px; opacity:0.8; font-style:italic">(Logiciels Logic Pro, Studio One, Ableton Live, Cubase Pro, ProTools)</div>
         </div>
         <ul style="list-style:none; padding:12px; display:flex; flex-direction:column; gap:8px">
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Nicolas MILJEU</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Ugo FREZAL</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Florian MARTINEZ</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Laurent GALICHON</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Badrane MRANI</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formatrice Sous-traitante</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Ian BUDINEK</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Lucas SAFARU</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Clément BOUYER</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Henri-Pierre BARNET</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-primary)">Clément BOUYER</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Régulier</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-primary)">Quentin ESCHRICH</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Régulier</span></li>
+          <li style="font-size:11px; margin-top:4px; padding-top:8px; border-top:1px dashed var(--c-border)"></li>
+          <li style="font-size:12px"><strong style="color:var(--c-text)">Yann MARCHADOUR</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-text)">Adrien GRAVINA</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-text)">Lucas SAFARU</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-text)">Henri-Pierre BARNET</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-text)">Pierre-André FOY</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-text)">Loucas BIDARD</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-text)">Martin ETIENNE</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-text)">Martin DOMAS</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
         </ul>
       </div>
 
       <!-- Pôle Pratiques Artistiques -->
       <div style="border:1px solid var(--c-border); border-radius:var(--r-md); overflow:hidden; background:#fff">
-        <div style="background:var(--c-primary-light); color:var(--c-primary); padding:12px; text-align:center; border-bottom:1px solid var(--c-border)">
+        <div style="background:var(--c-primary-light); color:var(--c-primary); padding:12px; text-align:center; border-bottom:1px solid var(--c-border); min-height:100px; display:flex; flex-direction:column; justify-content:center">
           <div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px">FORMATIONS PRATIQUES ARTISTIQUES</div>
           <div style="font-size:10px; opacity:0.8; font-style:italic">(Ecriture de texte, Formations Chant, Formation Basse)</div>
         </div>
         <ul style="list-style:none; padding:12px; display:flex; flex-direction:column; gap:8px">
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Quentin ESCHRICH</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Pierre-André FOY</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Loucas BIDARD</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Rémi MASSOL</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Sylvain ANTES</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Chritian ROMERO</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-primary)">Nicolas JOINT</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Régulier</span></li>
+          <li style="font-size:11px; margin-top:4px; padding-top:8px; border-top:1px dashed var(--c-border)"></li>
+          <li style="font-size:12px"><strong style="color:var(--c-text)">Romain LESCOULES</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-text)">Gael DICECCA</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-text)">Rémi MASSOL</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-text)">Sylvain ANTES</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
         </ul>
       </div>
 
       <!-- Pôle Montage Vidéo -->
       <div style="border:1px solid var(--c-border); border-radius:var(--r-md); overflow:hidden; background:#fff">
-        <div style="background:var(--c-primary-light); color:var(--c-primary); padding:12px; text-align:center; border-bottom:1px solid var(--c-border)">
+        <div style="background:var(--c-primary-light); color:var(--c-primary); padding:12px; text-align:center; border-bottom:1px solid var(--c-border); min-height:100px; display:flex; flex-direction:column; justify-content:center">
           <div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px">FORMATIONS MONTAGE ET ÉTALONNAGE VIDEO</div>
           <div style="font-size:10px; opacity:0.8; font-style:italic">(Logiciels DaVinci Resolve, Adobe Premiere Pro)</div>
         </div>
         <ul style="list-style:none; padding:12px; display:flex; flex-direction:column; gap:8px">
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Frédéric TORT</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Cynthia BITAR</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitante</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Cédric GLEYAL</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Martin ETIENNE</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Martin DOMAS</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Vivien HOARAU</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Valentin BECOUZE</strong><br><span style="color:var(--c-text-muted); font-size:10px">Sous-traitant</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-primary)">Frédéric TORT</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Régulier</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-primary)">Cédric GLEYAL</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Régulier</span></li>
+          <li style="font-size:11px; margin-top:4px; padding-top:8px; border-top:1px dashed var(--c-border)"></li>
+          <li style="font-size:12px"><strong style="color:var(--c-text)">Chritian ROMERO</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-text)">Cynthia BITAR</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formatrice Sous-traitante · Occasionnelle</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-text)">Vivien HOARAU</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
+          <li style="font-size:12px"><strong style="color:var(--c-text)">Valentin BECOUZE</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
         </ul>
       </div>
 
@@ -2335,6 +2471,42 @@
       <div class="info-item"><div class="label">Résultat global</div><div class="value">${d.audit.resultat_global}</div></div>
     </div>
     ${renderAuditTable()}
+  </div>
+
+  <!-- Conditions et déroulé de l'audit -->
+  <div class="card" style="margin-top:24px">
+    <div class="card-title" style="font-size:18px;display:flex;align-items:center;gap:10px">
+      <i class="fa-solid fa-clipboard-list" style="color:var(--c-primary)"></i>
+      Conditions et déroulé de l'audit
+    </div>
+    <p style="font-size:13px;line-height:1.8;color:var(--c-text);margin-top:12px">${d.audit.conditions_deroule.documents_verifies}</p>
+    <p style="font-size:13px;font-weight:600;margin-top:16px;color:var(--c-text)">Déclarations du client :</p>
+    <ul style="font-size:13px;line-height:2;color:var(--c-text);margin-top:4px;padding-left:20px">
+      ${d.audit.conditions_deroule.categories.map(c => `<li>${c}</li>`).join('')}
+    </ul>
+    <p style="font-size:13px;line-height:1.8;color:var(--c-text);margin-top:16px">${d.audit.conditions_deroule.deroulement}</p>
+    <p style="font-size:13px;line-height:1.8;color:var(--c-text);margin-top:8px;font-style:italic">${d.audit.conditions_deroule.pv}</p>
+    <p style="font-size:13px;line-height:1.8;color:var(--c-text);margin-top:16px">${d.audit.conditions_deroule.echantillonnage}</p>
+    <p style="font-size:13px;font-weight:600;margin-top:16px;color:var(--c-text)">Bénéficiaires échantillonnés :</p>
+    <ul style="font-size:13px;line-height:2;color:var(--c-text);margin-top:4px;padding-left:20px">
+      ${d.audit.conditions_deroule.beneficiaires.map(b => `<li>${b}</li>`).join('')}
+    </ul>
+    <p style="font-size:13px;line-height:1.8;color:var(--c-text);margin-top:16px">${d.audit.conditions_deroule.cloture}</p>
+  </div>
+
+  <!-- Conclusion -->
+  <div class="card" style="margin-top:24px;border-left:4px solid var(--c-primary)">
+    <div class="card-title" style="font-size:18px;display:flex;align-items:center;gap:10px">
+      <i class="fa-solid fa-gavel" style="color:var(--c-primary)"></i>
+      Conclusion
+    </div>
+    <p style="font-size:13px;line-height:1.8;color:var(--c-text);margin-top:12px;font-weight:600">${d.audit.conclusion.ncm}</p>
+    <p style="font-size:13px;line-height:1.8;color:var(--c-text);margin-top:8px">${d.audit.conclusion.programme}</p>
+    <p style="font-size:13px;line-height:1.8;color:var(--c-text);margin-top:12px">${d.audit.conclusion.plan_actions}</p>
+    <p style="font-size:13px;line-height:1.8;color:var(--c-text);margin-top:8px;font-style:italic">${d.audit.conclusion.verification}</p>
+    <div style="margin-top:20px;padding:16px 20px;background:linear-gradient(135deg,rgba(0,106,99,.08),rgba(0,106,99,.15));border-radius:12px;border:1px solid rgba(0,106,99,.2)">
+      <p style="font-size:14px;font-weight:700;color:var(--c-primary);margin:0">✅ ${d.audit.conclusion.avis}</p>
+    </div>
   </div>
 </section>
 
