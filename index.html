@@ -966,11 +966,219 @@
         print-color-adjust: exact
       }
     }
+
+    /* PREUVES FOURNIES — Premium UI */
+    .preuves-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .proof-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #fff;
+      border: 1px solid var(--c-border);
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      color: var(--c-text);
+      transition: all .2s ease;
+      line-height: 1.5;
+    }
+
+    .proof-card:hover {
+      border-color: var(--c-accent);
+      box-shadow: 0 2px 8px rgba(0, 106, 99, .08);
+      transform: translateY(-1px);
+    }
+
+    .proof-card .proof-icon {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      margin-top: 1px;
+    }
+
+    .proof-card .proof-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .proof-link-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, #f0faf9 0%, #e6f5f3 100%);
+      border: 1px solid var(--c-accent);
+      border-radius: var(--r-sm);
+      text-decoration: none;
+      color: var(--c-primary);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all .25s ease;
+      cursor: pointer;
+    }
+
+    .proof-link-card:hover {
+      background: linear-gradient(135deg, #e6f5f3 0%, #d9f0ee 100%);
+      box-shadow: 0 4px 14px rgba(0, 106, 99, .15);
+      transform: translateY(-2px);
+      border-color: var(--c-primary);
+    }
+
+    .proof-link-card .proof-pdf-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      background: var(--c-primary);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -.5px;
+    }
+
+    .proof-link-card .proof-link-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .proof-link-card .proof-link-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--c-primary);
+    }
+
+    .proof-link-card .proof-link-sub {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--c-text-muted);
+    }
+
+    .proof-link-card .proof-link-arrow {
+      flex-shrink: 0;
+      font-size: 18px;
+      color: var(--c-primary);
+      opacity: .5;
+      transition: all .2s ease;
+    }
+
+    .proof-link-card:hover .proof-link-arrow {
+      opacity: 1;
+      transform: translateX(3px);
+    }
+
+    @media print {
+
+      .proof-card:hover,
+      .proof-link-card:hover {
+        transform: none;
+        box-shadow: none;
+      }
+    }
+
+    /* INDICATOR PAGE NAVIGATION */
+    #ind-pages-zone {
+      margin-top: 20px;
+    }
+
+    .ind-page-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: #fff;
+      border: 1px solid var(--c-border);
+      border-radius: var(--r-md);
+      margin-bottom: 16px;
+    }
+
+    .ind-page-nav .ind-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--c-primary);
+      background: var(--c-primary-light);
+      border: 1px solid var(--c-accent);
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      transition: all .2s ease;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .ind-page-nav .ind-nav-btn:hover:not([disabled]) {
+      background: var(--c-accent);
+      color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(0, 106, 99, .15);
+    }
+
+    .ind-page-nav .ind-nav-btn[disabled] {
+      opacity: .35;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .ind-page-nav .ind-nav-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .ind-page-nav .ind-nav-critere {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      color: var(--c-text-muted);
+    }
+
+    .ind-page-nav .ind-nav-position {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--c-text);
+    }
+
+    .indicateur-card {
+      display: none;
+    }
+
+    .indicateur-card.ind-active {
+      display: block;
+    }
+
+
+
+    @media print {
+      .ind-page-nav {
+        display: none;
+      }
+
+      .indicateur-card {
+        display: block !important;
+      }
+    }
   </style>
 </head>
 
 <body>
-
   <button id="menu-toggle" aria-label="Ouvrir le menu">☰</button>
   <div id="overlay"></div>
 
@@ -1007,6 +1215,59 @@
     </svg> Imprimer / PDF</button>
 
   <script>
+    // ─── PAGE NAVIGATION GLOBALS ──────────────────────────────────────────────────
+    const ALL_INDICATEURS = [];
+    let currentIndIndex = 0;
+
+    window.showIndicateur = function (idx) {
+      if (idx < 0 || idx >= ALL_INDICATEURS.length) return;
+      currentIndIndex = idx;
+      // Hide all, show target
+      document.querySelectorAll('#ind-pages-zone .indicateur-card').forEach(el => el.classList.remove('ind-active'));
+      const targetId = ALL_INDICATEURS[idx].ind.id;
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.classList.add('ind-active');
+        // Hide presentation content, show only indicator zone
+        document.getElementById('presentation-zone').style.display = 'none';
+        document.getElementById('ind-pages-zone').style.display = 'block';
+        // Scroll to top of page (using native window.scrollTo)
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      // Update nav bars
+      window.updateIndNav();
+      // Highlight sidebar
+      document.querySelectorAll('.nav-indicateur').forEach(el => el.classList.remove('active'));
+      const sideItem = document.querySelector(`.nav-indicateur[data-ind-id="${ALL_INDICATEURS[idx].ind.id}"]`);
+      if (sideItem) sideItem.classList.add('active');
+    };
+
+    window.updateIndNav = function () {
+      const navs = document.querySelectorAll('.ind-page-nav');
+      const entry = ALL_INDICATEURS[currentIndIndex];
+      navs.forEach(nav => {
+        nav.querySelector('.ind-nav-critere').textContent = entry.critereTitre;
+        nav.querySelector('.ind-nav-position').textContent = `Indicateur ${entry.ind.numero} / ${ALL_INDICATEURS.length}`;
+        const prevBtn = nav.querySelector('.ind-nav-prev');
+        const nextBtn = nav.querySelector('.ind-nav-next');
+        if (currentIndIndex === 0) prevBtn.setAttribute('disabled', '');
+        else prevBtn.removeAttribute('disabled');
+        if (currentIndIndex === ALL_INDICATEURS.length - 1) nextBtn.setAttribute('disabled', '');
+        else nextBtn.removeAttribute('disabled');
+      });
+    };
+
+    window.buildIndNavBar = function () {
+      return `<div class="ind-page-nav">
+  <button class="ind-nav-btn ind-nav-prev" onclick="showIndicateur(currentIndIndex - 1)">← Précédent</button>
+  <div class="ind-nav-center">
+    <span class="ind-nav-critere"></span>
+    <span class="ind-nav-position"></span>
+  </div>
+  <button class="ind-nav-btn ind-nav-next" onclick="showIndicateur(currentIndIndex + 1)">Suivant →</button>
+</div>`;
+    };
+
     // ─── DATA (RNQ V9 — Janvier 2024) ──────────────────────────────────────────
     const ROADBOOK_DATA = {
       of: {
@@ -1132,7 +1393,7 @@
               notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 1"],
               preparation_procedures: "Diffusion des informations via le site internet eneart.fr, envoi des programmes par mail aux bénéficiaires avant inscription. Formation inter-entreprise en distanciel synchrone dans le domaine musical.",
               preparation_preuves: [
-                "Capture d'écran du site internet avec les informations publiques",
+                "<a href='https://eneart.fr' target='_blank' rel='noopener' style='color:var(--c-primary);font-weight:600;text-decoration:underline'>Site internet</a> avec les informations publiques",
                 "Modèle de mail d'envoi du programme de formation",
                 "Exemple de programme de formation anonymisé"
               ],
@@ -1189,11 +1450,11 @@
                 "Fiches RNCP / RS référencées"
               ],
               preuves_fournies: [
-                "BPF 2023"
+                "BPF 2024"
               ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
               notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation conduisant à une certification professionnelle.", references: ["RNQ V9 2024 – Indicateur 3"],
-              preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation conduisant à une certification professionnelle (BPF 2023).",
+              preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation conduisant à une certification professionnelle (BPF 2024).",
               preparation_preuves: [
                 "Bilan pédagogique et financier attestant l'absence de formation certifiante"
               ],
@@ -1315,12 +1576,12 @@
                 "Fiche RNCP / RS de la certification visée"
               ],
               preuves_fournies: [
-                "BPF 2023"
+                "BPF 2024"
               ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
               notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation conduisant à une certification professionnelle.",
               references: ["RNQ V9 2024 – Indicateur 7"],
-              preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation conduisant à une certification professionnelle (BPF 2023).",
+              preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation conduisant à une certification professionnelle (BPF 2024).",
               preparation_preuves: [
                 "Bilan pédagogique et financier attestant l'absence de formation certifiante"
               ],
@@ -1509,12 +1770,12 @@
                 "Planning de coordination"
               ],
               preuves_fournies: [
-                "BPF 2023"
+                "BPF 2024"
               ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
               notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation en alternance.",
               references: ["RNQ V9 2024 – Indicateur 13"],
-              preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation en alternance (BPF 2023).",
+              preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation en alternance (BPF 2024).",
               preparation_preuves: [
                 "Bilan pédagogique et financier attestant l'absence de formation en alternance"
               ],
@@ -1537,12 +1798,12 @@
                 "Bilan d'insertion"
               ],
               preuves_fournies: [
-                "BPF 2023"
+                "BPF 2024"
               ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
               notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation en alternance.",
               references: ["RNQ V9 2024 – Indicateur 14"],
-              preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation en alternance (BPF 2023).",
+              preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation en alternance (BPF 2024).",
               preparation_preuves: [
                 "Bilan pédagogique et financier attestant l'absence de formation en alternance"
               ],
@@ -1565,12 +1826,12 @@
                 "Preuve de remise des documents"
               ],
               preuves_fournies: [
-                "BPF 2023"
+                "BPF 2024"
               ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
               notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation en alternance.",
               references: ["RNQ V9 2024 – Indicateur 15"],
-              preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation en alternance (BPF 2023).",
+              preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation en alternance (BPF 2024).",
               pieces_jointes: []
             },
 
@@ -1590,12 +1851,12 @@
                 "Échanges avec le certificateur"
               ],
               preuves_fournies: [
-                "BPF 2023"
+                "BPF 2024"
               ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
               notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation conduisant à une certification professionnelle.",
               references: ["RNQ V9 2024 – Indicateur 16"],
-              preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation conduisant à une certification professionnelle (BPF 2023).",
+              preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation conduisant à une certification professionnelle (BPF 2024).",
               preparation_preuves: [
                 "Bilan pédagogique et financier attestant l'absence de formation en alternance"
               ],
@@ -2011,12 +2272,12 @@
                 "Grilles d'évaluation en situation de travail"
               ],
               preuves_fournies: [
-                "BPF 2023"
+                "BPF 2024"
               ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
               notes: "Non applicable. L'organisme démontre que les prestations dispensées ne comprennent pas de période de formation en situation de travail.",
               references: ["RNQ V9 2024 – Indicateur 28"],
-              preparation_procedures: "Non applicable — L'organisme ne met pas en œuvre de formation en situation de travail (BPF 2023).",
+              preparation_procedures: "Non applicable — L'organisme ne met pas en œuvre de formation en situation de travail (BPF 2024).",
               preparation_preuves: [
                 "Bilan pédagogique et financier attestant l'absence de FEST"
               ],
@@ -2039,12 +2300,12 @@
                 "Compte-rendus de participation à des instances"
               ],
               preuves_fournies: [
-                "BPF 2023"
+                "BPF 2024"
               ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
               notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation en alternance.",
               references: ["RNQ V9 2024 – Indicateur 29"],
-              preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation en alternance (BPF 2023).",
+              preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation en alternance (BPF 2024).",
               preparation_preuves: [
                 "Bilan pédagogique et financier attestant l'absence de formation en alternance"
               ],
@@ -2197,17 +2458,35 @@
         ? ind.actions.map(a => `<li>${a}</li>`).join('')
         : '<li style="color:var(--c-text-muted)">Aucune action définie</li>';
 
+      // Helper: render a single proof item with premium UI
+      function renderProofItem(p) {
+        if (/^BPF\s+\d{4}$/i.test(p.trim())) {
+          return `<a href="documents/BPF-2024.pdf" target="_blank" rel="noopener" class="proof-link-card">
+            <div class="proof-pdf-icon">PDF</div>
+            <div class="proof-link-info">
+              <span class="proof-link-title">${p.trim()}</span>
+              <span class="proof-link-sub">Bilan Pédagogique et Financier — Cliquer pour consulter</span>
+            </div>
+            <span class="proof-link-arrow">→</span>
+          </a>`;
+        }
+        return `<div class="proof-card">
+          <span class="proof-icon">📄</span>
+          <span class="proof-text">${p}</span>
+        </div>`;
+      }
+
       const preuvesFournies = ind.preuves_fournies.length
-        ? ind.preuves_fournies.map(p => `<li>${p}</li>`).join('')
-        : '<li style="color:var(--c-text-muted)">Aucune preuve fournie — À compléter</li>';
+        ? `<div class="preuves-grid">${ind.preuves_fournies.map(renderProofItem).join('')}</div>`
+        : '<p style="color:var(--c-text-muted);font-size:13px;font-style:italic">Aucune preuve fournie — À compléter</p>';
 
       const piecesJointes = ind.pieces_jointes.length
         ? ind.pieces_jointes.map(f => `<li><a href="${f}" target="_blank">📎 ${f}</a></li>`).join('')
         : '<li style="color:var(--c-text-muted)">Aucune pièce jointe</li>';
 
       const prepPreuves = ind.preparation_preuves && ind.preparation_preuves.length
-        ? ind.preparation_preuves.map(p => `<li>${p}</li>`).join('')
-        : '<li style="color:var(--c-text-muted)">À compléter</li>';
+        ? `<div class="preuves-grid">${ind.preparation_preuves.map(renderProofItem).join('')}</div>`
+        : '<p style="color:var(--c-text-muted);font-size:13px;font-style:italic">À compléter</p>';
 
       const exigences = ind.exigences.map(e => `<li>${e}</li>`).join('');
 
@@ -2251,7 +2530,7 @@
 
     <div class="ind-section" style="margin-bottom:12px">
       <div class="ind-section-label" style="font-size:10px">Preuves fournies</div>
-      <ul class="ind-list">\n${preuvesFournies}\n</ul>
+      ${preuvesFournies}
     </div>
 
     <div class="ind-section" style="margin-bottom:12px">
@@ -2265,10 +2544,10 @@
     </div>
   </div>
 
-  <!-- PRÉPARATION NOUVEL AUDIT (Fond vert menthe) -->
+  <!-- AUDIT DE RENOUVELLEMENT 2026 (Fond vert menthe) -->
   <div style="background:var(--c-primary-light); border-radius:var(--r-md); padding:16px; margin-bottom:20px; border:1px solid var(--c-accent)">
     <div style="font-size:14px; font-weight:800; color:var(--c-primary); margin-bottom:12px; display:flex; align-items:center; gap:8px">
-      Préparation du nouvel audit
+      Audit de renouvellement 2026
     </div>
 
     <div class="ind-section" style="margin-bottom:12px">
@@ -2277,17 +2556,8 @@
     </div>
 
     <div class="ind-section" style="margin-bottom:12px">
-      <div class="ind-section-label" style="font-size:10px">Preuves fournies</div>
-      <ul class="ind-list">
-        ${prepPreuves}
-      </ul>
-    </div>
-
-    <div class="ind-section" style="margin-bottom:12px">
-      <div class="ind-section-label" style="font-size:10px">Actions à mener</div>
-      <ul class="ind-list">
-        <li style="color:var(--c-text-muted)">À compléter</li>
-      </ul>
+      <div class="ind-section-label" style="font-size:10px">Éléments de preuves</div>
+      ${prepPreuves}
     </div>
 
     <div class="ind-section" style="margin-bottom:0">
@@ -2295,34 +2565,12 @@
       <p style="font-size:13px;color:var(--c-text);background:#fafafa;padding:12px;border-radius:var(--r-sm);border:1px solid var(--c-border)">${savedNotes2}</p>
     </div>
   </div>
-
-  <!-- PIÈCES JOINTES -->
-  <div class="ind-section" style="margin-bottom:0">
-    <div class="ind-section-label">Pièces jointes</div>
-    <ul class="ind-list">\n${piecesJointes}\n</ul>
-  </div>
 </div>`;
     }
 
-    // ─── RENDER CRITERE ──────────────────────────────────────────────────────────
-    function renderCritere(c) {
-      const inds = c.indicateurs.map(renderIndicateur).join('');
-      const pct = c.avancement || 0;
-      return `
-<section class="critere-section" id="${c.id}">
-  <div class="critere-header">
-    <div class="critere-title">${c.titre}</div>
-    <div class="critere-resume">${c.resume}</div>
-    <div style="margin-top:12px">
-      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--c-text-muted)">
-        <span>Avancement global</span><span>${pct}%</span>
-      </div>
-      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
-    </div>
-  </div>
-  ${inds}
-</section>`;
-    }
+    // ─── RENDER CRITERE (header only, no indicators) ───────────────────────
+    // NOTE: indicators are rendered separately in the page-based zone
+    // This is kept only for print / reference but not currently used in renderContent
 
     // ─── RENDER AUDIT TABLE ──────────────────────────────────────────────────────
     function renderAuditTable() {
@@ -2340,8 +2588,16 @@
 
     // ─── RENDER MAIN CONTENT ─────────────────────────────────────────────────────
     function renderContent() {
+      // Build the indicator list globally on first render
+      if (ALL_INDICATEURS.length === 0) {
+        ROADBOOK_DATA.criteres.forEach(c => {
+          c.indicateurs.forEach(ind => {
+            ALL_INDICATEURS.push({ ind, critereTitre: c.titre, critereId: c.id });
+          });
+        });
+      }
+
       const d = ROADBOOK_DATA;
-      const criteresSections = d.criteres.map(renderCritere).join('');
 
       document.getElementById('content').innerHTML = `
 <style>
@@ -2354,6 +2610,7 @@
     }
   }
 </style>
+<div id="presentation-zone">
 <div class="hero" id="top" style="position:relative">
   <div style="max-width: 750px">
     <h1>Roadbook Qualiopi — ${d.of.nom}</h1>
@@ -2369,7 +2626,7 @@
   </a>
 </div>
 
-<!-- ARGALIS -->
+<!--ARGALIS -->
 <section id="argalis">
   <div class="section-title"><div class="section-icon">${SVG.building}</div>Accompagnement Argalis</div>
 
@@ -2501,7 +2758,7 @@
 
 </section>
 
-<!-- OF -->
+<!--OF -->
 <section id="of">
   <div class="section-title"><div class="section-icon">${SVG.school}</div>Présentation de l'organisme</div>
   <div class="card" style="text-align: center;">
@@ -2523,7 +2780,7 @@
   </div>
 </section>
 
-<!-- KPI -->
+<!--KPI -->
 <section id="kpi">
   <div class="section-title"><div class="section-icon">${SVG.chart}</div>Chiffres clés</div>
   <div class="card">
@@ -2539,7 +2796,7 @@
   </div>
 </section>
 
-<!-- ORGANIGRAMME -->
+<!--ORGANIGRAMME -->
 <section id="organigramme">
   <div class="section-title"><div class="section-icon">👥</div>Organigramme de l'équipe</div>
   
@@ -2660,7 +2917,7 @@
   </div>
 </section>
 
-<!-- AUDIT -->
+<!--AUDIT -->
 <section id="audit">
   <div class="section-title"><div class="section-icon">${SVG.search}</div>Résultat du précédent audit</div>
   <div class="card">
@@ -2715,18 +2972,23 @@
     </div>
   </div>
 </section>
+</div><!-- End presentation-zone -->
 
-<!-- CRITERES -->
-${criteresSections}
-`;
+<!-- INDICATEURS (page-based) -->
+<div id="ind-pages-zone" style="display:none">
+${buildIndNavBar()}
+${ALL_INDICATEURS.map(e => renderIndicateur(e.ind)).join('')}
+${buildIndNavBar()}
+</div>
+      `;
     }
 
     // ─── RENDER SIDEBAR ──────────────────────────────────────────────────────────
     function renderSidebar() {
       const nav = document.getElementById('sidebar-nav');
       let html = `
-<div class="nav-section">
-  <div class="nav-label">Navigation</div>
+        <div class="nav-section">
+  <div class="nav-label">Présentation</div>
   <div class="nav-item" data-anchor="top">${SVG.home} Accueil</div>
   <div class="nav-item" data-anchor="argalis">${SVG.building} Présentation Argalis</div>
   <div class="nav-item" data-anchor="of">${SVG.school} Organisme de formation</div>
@@ -2734,8 +2996,8 @@ ${criteresSections}
   <div class="nav-item" data-anchor="organigramme">${SVG.users} Organigramme équipe</div>
   <div class="nav-item" data-anchor="audit">${SVG.search} Résultat audit précédent</div>
 </div>
-<div class="nav-section">
-  <div class="nav-label">Indicateurs</div>`;
+        <div class="nav-section">
+          <div class="nav-label">Indicateurs</div>`;
 
       ROADBOOK_DATA.criteres.forEach((c, ci) => {
         html += `
@@ -2767,18 +3029,29 @@ ${criteresSections}
               if (chev) chev.classList.toggle('open', !collapsed);
             }
           }
-          const anchor = el.dataset.anchor;
-          if (anchor) scrollTo(anchor);
+          // Critère click just toggles collapse, no scroll (indicators are page-based)
         });
       });
 
-      // Nav item click
-      nav.querySelectorAll('.nav-item[data-anchor]:not(.nav-critere)').forEach(el => {
-        el.addEventListener('click', () => scrollTo(el.dataset.anchor));
+      // Nav item click — indicators use page navigation, others use scroll
+      nav.querySelectorAll('.nav-item.nav-indicateur[data-ind-id]').forEach(el => {
+        el.addEventListener('click', () => {
+          const indId = el.dataset.indId;
+          const idx = ALL_INDICATEURS.findIndex(e => e.ind.id === indId);
+          if (idx >= 0) showIndicateur(idx);
+          closeMobile();
+        });
+      });
+      // Non-indicator nav items use scroll
+      nav.querySelectorAll('.nav-item[data-anchor]:not(.nav-critere):not(.nav-indicateur)').forEach(el => {
+        el.addEventListener('click', () => goToSection(el.dataset.anchor));
       });
     }
 
-    function scrollTo(id) {
+    function goToSection(id) {
+      // Show presentation content when navigating to a non-indicator section
+      document.getElementById('presentation-zone').style.display = 'block';
+      document.getElementById('ind-pages-zone').style.display = 'none';
       const el = document.getElementById(id);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       closeMobile();
@@ -2840,6 +3113,11 @@ ${criteresSections}
     renderContent();
     renderSidebar();
     initScrollSpy();
+
+    // Initialize first indicator state
+    showIndicateur(0);
+    // But start by showing the presentation
+    goToSection('top');
   </script>
 </body>
 
