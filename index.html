@@ -1450,13 +1450,13 @@
                 "Fiches RNCP / RS référencées"
               ],
               preuves_fournies: [
-                "BPF 2024"
+                "BPF 2023"
               ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
               notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation conduisant à une certification professionnelle.", references: ["RNQ V9 2024 – Indicateur 3"],
               preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation conduisant à une certification professionnelle (BPF 2024).",
               preparation_preuves: [
-                "Bilan pédagogique et financier attestant l'absence de formation certifiante"
+                "BPF 2024",
               ],
               pieces_jointes: []
             }
@@ -1576,14 +1576,14 @@
                 "Fiche RNCP / RS de la certification visée"
               ],
               preuves_fournies: [
-                "BPF 2024"
+                "BPF 2023"
               ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
               notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation conduisant à une certification professionnelle.",
               references: ["RNQ V9 2024 – Indicateur 7"],
               preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation conduisant à une certification professionnelle (BPF 2024).",
               preparation_preuves: [
-                "Bilan pédagogique et financier attestant l'absence de formation certifiante"
+                "BPF 2024",
               ],
               pieces_jointes: []
             },
@@ -1770,14 +1770,14 @@
                 "Planning de coordination"
               ],
               preuves_fournies: [
-                "BPF 2024"
+                "BPF 2023"
               ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
               notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation en alternance.",
               references: ["RNQ V9 2024 – Indicateur 13"],
               preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation en alternance (BPF 2024).",
               preparation_preuves: [
-                "Bilan pédagogique et financier attestant l'absence de formation en alternance"
+                "BPF 2024"
               ],
               pieces_jointes: []
             },
@@ -1798,14 +1798,14 @@
                 "Bilan d'insertion"
               ],
               preuves_fournies: [
-                "BPF 2024"
+                "BPF 2023"
               ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
               notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation en alternance.",
               references: ["RNQ V9 2024 – Indicateur 14"],
               preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation en alternance (BPF 2024).",
               preparation_preuves: [
-                "Bilan pédagogique et financier attestant l'absence de formation en alternance"
+                "BPF 2024"
               ],
               pieces_jointes: []
             },
@@ -1826,12 +1826,15 @@
                 "Preuve de remise des documents"
               ],
               preuves_fournies: [
-                "BPF 2024"
+                "BPF 2023"
               ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
               notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation en alternance.",
               references: ["RNQ V9 2024 – Indicateur 15"],
               preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation en alternance (BPF 2024).",
+              preparation_preuves: [
+                "BPF 2024"
+              ],
               pieces_jointes: []
             },
 
@@ -1851,14 +1854,14 @@
                 "Échanges avec le certificateur"
               ],
               preuves_fournies: [
-                "BPF 2024"
+                "BPF 2023"
               ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
               notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation conduisant à une certification professionnelle.",
               references: ["RNQ V9 2024 – Indicateur 16"],
               preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation conduisant à une certification professionnelle (BPF 2024).",
               preparation_preuves: [
-                "Bilan pédagogique et financier attestant l'absence de formation en alternance"
+                "BPF 2024"
               ],
               pieces_jointes: []
             }
@@ -2272,14 +2275,14 @@
                 "Grilles d'évaluation en situation de travail"
               ],
               preuves_fournies: [
-                "BPF 2024"
+                "BPF 2023"
               ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
               notes: "Non applicable. L'organisme démontre que les prestations dispensées ne comprennent pas de période de formation en situation de travail.",
               references: ["RNQ V9 2024 – Indicateur 28"],
               preparation_procedures: "Non applicable — L'organisme ne met pas en œuvre de formation en situation de travail (BPF 2024).",
               preparation_preuves: [
-                "Bilan pédagogique et financier attestant l'absence de FEST"
+                "BPF 2024"
               ],
               pieces_jointes: []
             },
@@ -2300,14 +2303,14 @@
                 "Compte-rendus de participation à des instances"
               ],
               preuves_fournies: [
-                "BPF 2024"
+                "BPF 2023"
               ], procedures: "Non applicable",
               actions: ["Confirmer la non-applicabilité à chaque audit"],
               notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation en alternance.",
               references: ["RNQ V9 2024 – Indicateur 29"],
               preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation en alternance (BPF 2024).",
               preparation_preuves: [
-                "Bilan pédagogique et financier attestant l'absence de formation en alternance"
+                "BPF 2024"
               ],
               pieces_jointes: []
             }
@@ -2460,7 +2463,7 @@
 
       // Helper: render a single proof item with premium UI
       function renderProofItem(p) {
-        if (/^BPF\s+\d{4}$/i.test(p.trim())) {
+        if (/^BPF\s+2024$/i.test(p.trim())) {
           return `<a href="documents/BPF-2024.pdf" target="_blank" rel="noopener" class="proof-link-card">
             <div class="proof-pdf-icon">PDF</div>
             <div class="proof-link-info">
