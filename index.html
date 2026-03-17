@@ -1080,6 +1080,26 @@
       transform: translateX(3px);
     }
 
+    /* Web styling for links */
+    .proof-link-card.web-link {
+      background: linear-gradient(135deg, #f0f4fa 0%, #e6eef5 100%);
+      border-color: #3b82f6;
+      color: #1e40af;
+    }
+    .proof-link-card.web-link:hover {
+      background: linear-gradient(135deg, #e6eef5 0%, #d9e6f0 100%);
+      border-color: #1e40af;
+    }
+    .proof-link-card.web-link .proof-pdf-icon {
+      background: #3b82f6;
+    }
+    .proof-link-card.web-link .proof-link-title {
+      color: #1e40af;
+    }
+    .proof-link-card.web-link .proof-link-arrow {
+      color: #3b82f6;
+    }
+
     @media print {
 
       .proof-card:hover,
@@ -2475,14 +2495,24 @@
           </a>`;
         }
         if (/^Programme Post-production & Mixage avancé Pro Tools \(70h\)$/i.test(pt)) {
-          return `<a href="documents/Programme_Post-production&Mixage_avancé_Pro_Tools_70h.pdf" target="_blank" rel="noopener" class="proof-link-card">
-            <div class="proof-pdf-icon">PDF</div>
-            <div class="proof-link-info">
-              <span class="proof-link-title">${pt}</span>
-              <span class="proof-link-sub">Programme de formation détaillé — Cliquer pour consulter</span>
-            </div>
-            <span class="proof-link-arrow">→</span>
-          </a>`;
+          return `<div style="display:flex; flex-direction:column; gap:8px;">
+            <a href="documents/Programme_Post-production&Mixage_avancé_Pro_Tools_70h.pdf" target="_blank" rel="noopener" class="proof-link-card">
+              <div class="proof-pdf-icon">PDF</div>
+              <div class="proof-link-info">
+                <span class="proof-link-title">${pt}</span>
+                <span class="proof-link-sub">Version PDF — Cliquer pour consulter</span>
+              </div>
+              <span class="proof-link-arrow">→</span>
+            </a>
+            <a href="https://eneart.fr/formation/formation-pro-tools-niveau-1/" target="_blank" rel="noopener" class="proof-link-card web-link">
+              <div class="proof-pdf-icon"><i class="fas fa-globe"></i></div>
+              <div class="proof-link-info">
+                <span class="proof-link-title">${pt}</span>
+                <span class="proof-link-sub">Version Web — Voir sur eneart.fr</span>
+              </div>
+              <span class="proof-link-arrow">→</span>
+            </a>
+          </div>`;
         }
         return `<div class="proof-card">
           <span class="proof-icon">📄</span>
