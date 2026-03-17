@@ -1157,6 +1157,23 @@
       color: #fff;
     }
 
+    /* Large Proof Image Container */
+    .proof-img-large {
+      display: block;
+      width: 100%;
+      max-width: 600px;
+      margin: 8px 0;
+      border: 1px solid var(--c-border);
+      border-radius: var(--r-sm);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease;
+      cursor: zoom-in;
+    }
+    .proof-img-large:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+
     @media print {
 
       .proof-card:hover,
@@ -2568,14 +2585,20 @@
           </div>`;
         }
         if (/^Indicateurs de résultats en ligne$/i.test(pt)) {
-          return `<a href="images/Indicateur de resultat en ligne.png" target="_blank" rel="noopener" class="proof-link-card">
-            <div class="proof-pdf-icon"><i class="fas fa-chart-bar"></i></div>
-            <div class="proof-link-info">
-              <span class="proof-link-title">${pt}</span>
-              <span class="proof-link-sub">Capture d'écran du site — Cliquer pour agrandir</span>
+          return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
+            <div class="proof-info">
+              <span style="font-size:18px;">📊</span>
+              <span>${pt}</span>
             </div>
-            <span class="proof-link-arrow">→</span>
-          </a>`;
+            <a href="images/Indicateur de resultat en ligne.png" target="_blank" rel="noopener">
+              <img src="images/Indicateur de resultat en ligne.png" alt="Indicateurs de résultats" class="proof-img-large">
+            </a>
+            <div class="proof-actions" style="margin-top: 4px;">
+              <a href="https://eneart.fr/formation/formation-pro-tools-niveau-1/" target="_blank" rel="noopener" class="btn-action web">
+                <i class="fas fa-globe"></i> Voir en ligne sur eneart.fr
+              </a>
+            </div>
+          </div>`;
         }
         return `<div class="proof-card">
           <span class="proof-icon">📄</span>
