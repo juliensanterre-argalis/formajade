@@ -1086,16 +1086,20 @@
       border-color: #3b82f6;
       color: #1e40af;
     }
+
     .proof-link-card.web-link:hover {
       background: linear-gradient(135deg, #e6eef5 0%, #d9e6f0 100%);
       border-color: #1e40af;
     }
+
     .proof-link-card.web-link .proof-pdf-icon {
       background: #3b82f6;
     }
+
     .proof-link-card.web-link .proof-link-title {
       color: #1e40af;
     }
+
     .proof-link-card.web-link .proof-link-arrow {
       color: #3b82f6;
     }
@@ -1112,6 +1116,7 @@
       border-radius: var(--r-sm);
       margin-bottom: 4px;
     }
+
     .proof-action-row .proof-info {
       flex: 1;
       display: flex;
@@ -1121,10 +1126,12 @@
       font-weight: 600;
       color: var(--c-text);
     }
+
     .proof-action-row .proof-actions {
       display: flex;
       gap: 8px;
     }
+
     .btn-action {
       display: inline-flex;
       align-items: center;
@@ -1138,20 +1145,24 @@
       text-transform: uppercase;
       letter-spacing: 0.3px;
     }
+
     .btn-action.pdf {
       background: var(--c-primary-light);
       color: var(--c-primary);
       border: 1px solid var(--c-accent);
     }
+
     .btn-action.pdf:hover {
       background: var(--c-primary);
       color: #fff;
     }
+
     .btn-action.web {
       background: #eff6ff;
       color: #2563eb;
       border: 1px solid #bfdbfe;
     }
+
     .btn-action.web:hover {
       background: #2563eb;
       color: #fff;
@@ -1165,13 +1176,14 @@
       margin: 8px 0;
       border: 1px solid var(--c-border);
       border-radius: var(--r-sm);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
       transition: transform 0.2s ease;
       cursor: zoom-in;
     }
+
     .proof-img-large:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
     }
 
     @media print {
@@ -2550,6 +2562,234 @@
       return `<span class="badge ${STATUT_CLASSES[statut] || 'badge-a_preparer'}">${STATUT_ICONS[statut] || ''} ${STATUT_LABELS[statut] || statut}</span>`;
     }
 
+    // ─── RÉFÉRENTIEL QUALIOPI RNQ V9 ──────────────────────────────────────────────
+    const REFERENTIEL = {
+      1: {
+        exemples_preuves: `Tous supports et outils d'information (plaquette, réseaux sociaux, sites internet, supports de publicité, salons, supports de contractualisation, conditions générales de vente).<br><br>Pour les PSH, tous supports de présentation de la politique d'accessibilité, conditions d'accès.<br><br><em><strong>Exemples de preuves pour les CBC :</strong></em> tout support rappelant le cadre légal et réglementaire du bilan de compétences, ses objectifs, son financement.<br><br><em>NB : L'information est diffusée en amont de la contractualisation, quel que soit le moyen (site internet, proposition commerciale, plaquette, diffusion partielle sur un site puis complétée via une proposition...).</em>`,
+        niveau_attendu: `Donner une information accessible, exhaustive sur la prestation, c'est-à-dire sur son contenu et sur l'intégralité des items mentionnés. Cette information doit être à jour.`,
+        non_conformite: `Dans l'échantillon audité, une non-conformité mineure est caractérisée par une information partiellement accessible ou par l'absence ponctuelle et non répétitive de certains items dans la communication.`,
+        obligations_specifiques: `<strong>VAE :</strong> les contraintes et exigences de la démarche sont clairement formalisées et communiquées, notamment les modalités d'instruction et de faisabilité (c'est-à-dire le processus à suivre pour effectuer la demande d'éligibilité). Concernant les diplômes de l'Education nationale, les modalités de l'étude personnalisée (partie intégrante de la recevabilité) sont communiquées.<br><br><strong>CBC :</strong> les prérequis n'ont pas à être mentionnés.<br><strong>Pour les formations certifiantes :</strong> l'information mentionne le libellé exact de la certification, le code RNCP/RS, le nom du certificateur et la date d'enregistrement de la certification.`,
+        sous_traitance: `Lorsque la prestation échantillonnée est une prestation pour laquelle l'organisme intervient en sous-traitance : l'indicateur n'est pas applicable car l'information doit être réalisée par le donneur d'ordres.`
+      },
+      2: {
+        exemples_preuves: `Tous supports et outils d'information, rapports d'activités, bilans, résultats d'enquêtes, indicateurs de performance.<br><br>Exemples d'indicateurs de résultats par formation : taux de satisfaction des stagiaires, nombre de stagiaires, taux et causes des abandons, taux de retour des enquêtes, taux d'interruption en cours de prestation, taux de rupture des contrats d'alternance (apprentissage et professionnalisation), taux d'insertion dans l'emploi.<br><br>Exemples pour les CBC : nombre de bénéficiaires en début et en fin d'accompagnement, taux de réalisation des entretiens de suivi à six mois, nature et nombre d'enquêtes-terrain réalisées par les bénéficiaires pour valider leur projet.<br><br>Exemples pour la VAE : nombre de candidats accompagnés, taux de réussite globale, taux de réussite sur les diplômes les plus demandés (validation totale, partielle, jusqu'au contrôle complémentaire), taux de satisfaction des clients.`,
+        niveau_attendu: `Donner une information chiffrée permettant de suivre les résultats de la prestation au regard des objectifs.`,
+        non_conformite: `Dans l'échantillon audité, une non-conformité mineure est caractérisée par une information insuffisamment détaillée.`,
+        obligations_specifiques: `<strong>CFA :</strong> les indicateurs de résultats obligatoires sont ceux cités à l'article L. 6111-8 du code du travail.<br><br>Ils sont calculés par les ministères chargés de la formation professionnelle et de l'éducation nationale et rendus publics. Le CFA informe de la mise à disposition de ces indicateurs sur le site de diffusion : https://www.inserjeunes.education.gouv.fr/diffusion/accueil<br><br>Lorsque les données ne sont pas disponibles sur Inserjeunes, le CFA calcule et diffuse des indicateurs de résultats.<br><br>Nouveaux entrants : des indicateurs sont pré-identifiés au moment de l'audit initial et sont audités au moment de l'audit de surveillance.`,
+        sous_traitance: `Lorsque la prestation échantillonnée est une prestation pour laquelle l'organisme intervient en sous-traitance : l'indicateur n'est pas applicable car la diffusion des indicateurs doit être réalisée par le donneur d'ordres.`
+      },
+      3: {
+        exemples_preuves: `Tous supports et outils d'information : plaquette, réseaux sociaux, sites internet, supports publicité, salons, supports de contractualisation, taux d'obtention d'une certification pour les formations certifiantes, trajectoires d'évolution des bénéficiaires à l'issue de la prestation insertion ou mobilité.<br><br><em>NB : Le taux d'obtention de la certification doit être mis en relation avec le taux d'obtention à l'examen. L'information sur les débouchés comprend le taux d'insertion global dans l'emploi et le taux d'insertion dans le métier visé des titulaires de la certification figurant sur la fiche RNCP.</em>`,
+        niveau_attendu: `Donner au public une information accessible, exhaustive (c'est-à-dire sur l'intégralité des items mentionnés) et actualisée (informations à jour).`,
+        non_conformite: `Dans l'échantillon audité, une non-conformité mineure est caractérisée par une information partiellement accessible ou par l'absence ponctuelle et non répétitive de certains items (à l'exclusion du taux d'obtention de la certification) dans la communication du prestataire.`,
+        obligations_specifiques: `Nouveaux entrants : la communication sur les taux d'obtention des certifications est auditée lors de l'audit de surveillance.`,
+        sous_traitance: `Lorsque la prestation échantillonnée est une prestation pour laquelle l'organisme intervient en sous-traitance : l'indicateur n'est pas applicable car l'information doit être réalisée par le donneur d'ordres.`
+      },
+      4: {
+        exemples_preuves: `Tout support synthétisant les besoins identifiés du bénéficiaire ou d'un groupe de bénéficiaires (grilles d'analyse, diagnostics préalables, dossiers d'admission, comptes rendus d'entretiens, critères de détermination de l'opportunité et de la faisabilité de la prestation).<br><br>Exemples de preuves pour la VAE : contractualisation de l'accompagnement décrivant la méthode, les modalités individuelles et collectives, ainsi que l'échéancier de la mise en œuvre.<br><br><em>NB : Dans le cas où le prestataire n'est pas responsable de l'analyse du besoin du bénéficiaire, il démontre qu'il en tient compte dans la conception et l'exécution de sa prestation.</em>`,
+        niveau_attendu: `Démontrer comment le besoin du bénéficiaire est analysé en fonction de la finalité de la prestation.`,
+        non_conformite: `Dans l'échantillon audité, le non-respect (même partiel) de cet indicateur entraîne une non-conformité majeure.`,
+        obligations_specifiques: `Dans le cas où le prestataire accueille un public en situation de handicap : le prestataire démontre qu'il prend en compte les situations de handicap et les besoins en compensation (pédagogie, matériel, moyens techniques, humains...).<br><br><strong>CFA ou alternance :</strong> le prestataire démontre que cette analyse est intégrée en amont du processus de contractualisation alternant/entreprise. Elle peut être complétée au début du parcours de formation. L'analyse du besoin intègre la vérification des missions proposées par l'entreprise avec le diplôme ou la certification professionnelle visée.<br><br><strong>CBC :</strong> l'outil utilisé dans le cadre de la phase préliminaire (par exemple la grille d'analyse partagée de situation - APS) doit déboucher sur la co-construction d'un programme personnalisé avec le bénéficiaire.`,
+        sous_traitance: null
+      },
+      5: {
+        exemples_preuves: `Tous supports et outils d'analyse, existence d'indicateurs de suivi et de résultats, supports de contractualisation, identification des compétences visées par la prestation, des objectifs pédagogiques intermédiaires et finaux, référentiel de la certification.<br><br>Exemples de preuves pour la VAE : fiches de travail formalisant le cadre de travail avec le bénéficiaire, programme de travail avec durées prévues, entretiens avec accompagnateurs.`,
+        niveau_attendu: `Démontrer que les objectifs spécifiques à la prestation ont été définis et peuvent faire l'objet d'une évaluation.`,
+        non_conformite: `Dans l'échantillon audité, le non-respect (même partiel) de cet indicateur entraîne une non-conformité majeure.`,
+        obligations_specifiques: `<strong>CFA ou alternance :</strong> ces objectifs doivent être exprimés en compétences et/ou capacités professionnelles à acquérir et/ou en certifications visées.<br><br><strong>CBC :</strong> il existe des outils et grilles utilisés pour codéfinir les objectifs en phase préliminaire et des documents de synthèse. Il peut s'agir d'objectifs en lien avec le développement des compétences à s'orienter.<br><br><strong>VAE :</strong> l'accompagnement est contractualisé et énonce les engagements respectifs du bénéficiaire et de l'accompagnateur.<br><br><strong>Pour les formations certifiantes :</strong> les objectifs doivent être conformes aux objectifs fixés par la certification inscrite au RNCP/RS.`,
+        sous_traitance: `Lorsque la prestation échantillonnée est une prestation pour laquelle l'organisme intervient en sous-traitance : le prestataire démontre qu'il tient compte des objectifs définis par le donneur d'ordres.`
+      },
+      6: {
+        exemples_preuves: `Parcours, déroulés et séquences, grilles et modalités d'évaluation, modalités techniques et pédagogiques d'accompagnement : en présentiel, à distance ou en mixte (blended learning, synchrone ou asynchrone). Supports de contractualisation, de réalisation, modalités de mise en œuvre, référentiels des diplômés, guide pratique du déroulé de la prestation, avec la durée et le calendrier.<br><br>Pour les PSH : accessibilité ou possibilités d'adaptation des modalités proposées aux apprenants en situation de handicap.<br><br>Exemples de preuves pour la VAE et les formations certifiantes : ateliers collectifs d'explicitation de l'expérience.`,
+        niveau_attendu: `Démontrer que les contenus et modalités de mise en œuvre des prestations sont adaptés aux objectifs définis en fonction des bénéficiaires.`,
+        non_conformite: `Dans l'échantillon audité, le non-respect (même partiel) de cet indicateur entraîne une non-conformité majeure.`,
+        obligations_specifiques: `<strong>Pour les formations certifiantes :</strong> Le prestataire démontre que le contenu de la prestation est en cohérence avec les objectifs inscrits dans le référentiel de la certification inscrite au RNCP/RS.<br><br>Dans le cas où le prestataire accueille des PSH : prise en compte dans la conception et la mise en œuvre des prestations.`,
+        sous_traitance: null
+      },
+      7: {
+        exemples_preuves: `Présentation de l'offre de formation en cohérence avec le référentiel de la certification, habilitation du prestataire à former à une certification professionnelle ou convention de partenariat avec le certificateur, tableau croisé du contenu de la formation et du référentiel de compétences.<br><br><em>NB : La prestation doit être conforme au référentiel d'activité, de compétences et d'évaluation de la certification visée.</em>`,
+        niveau_attendu: `Démontrer l'adéquation du contenu aux compétences ciblées et aux épreuves d'évaluation de la certification.`,
+        non_conformite: `Dans l'échantillon audité, le non-respect (même partiel) de cet indicateur entraîne une non-conformité majeure.`,
+        obligations_specifiques: null,
+        sous_traitance: `Lorsque la prestation échantillonnée est une prestation pour laquelle l'organisme intervient en sous-traitance : l'organisme certificateur tient compte des missions confiées pour l'appréciation de cet indicateur.`
+      },
+      8: {
+        exemples_preuves: `Diagnostic préalable, entretien, évaluation des acquis à l'entrée (quizz, QCM, exercices, mise en situation, test), outils de mesure des écarts en termes de compétences à acquérir ou à faire valider, auto-positionnement, procédures de positionnement et/ou conditions d'accès.<br><br><em>NB : Dans le cas où le prestataire n'est pas responsable de la détermination des conditions d'accès et des procédures de positionnement exigées, il démontre qu'il les applique.</em><br><br><em>Dans le cas où il n'y a pas de prérequis, l'information est disponible.</em><br><br><em>Le positionnement peut se limiter à la prise en compte des diplômes, certificats ou titres exigés, expérience si le prestataire justifie de leur adaptation.</em><br><br><em>La procédure de positionnement peut être réalisée pendant le parcours d'admission ou en début de formation.</em>`,
+        niveau_attendu: `Démontrer l'existence de procédures de positionnement et d'évaluation des acquis à l'entrée de la prestation adaptée aux publics et modalités de formations.`,
+        non_conformite: `Dans l'échantillon audité, une non-conformité mineure est caractérisée par un dispositif existant mais incomplet.`,
+        obligations_specifiques: `<strong>Pour les formations certifiantes :</strong> Le prestataire démontre que les prérequis sont cohérents avec ceux de la certification inscrite au RNCP/RS.`,
+        sous_traitance: null
+      },
+      9: {
+        exemples_preuves: `Règlement intérieur, livret d'accueil, convocation, conditions générales d'utilisation (CGU), noms des référents pédagogiques et administratifs, organigramme, aspects périphériques à la formation (hébergement, restauration, transport, rémunération...), modalités d'accès, de suivi et d'accompagnement des personnes en situation de handicap.<br><br>Pour la FOAD : modalités d'accès au LMS (learning management system ou plateforme d'apprentissage en ligne), assistance technique et pédagogique, modalités de réalisation des séquences de formation à distance.<br><br><em>NB : Les documents peuvent être adressés aux bénéficiaires par mail ou par courrier. Ils peuvent aussi être disponibles sur le site internet ou affichés dans les locaux et les bénéficiaires doivent en être informés.</em><br><br><em>Pour le public mineur, l'information doit être transmise également aux responsables légaux.</em><br><br><em>Si les prestations se déroulent en entreprise, le règlement intérieur de l'entreprise est applicable concernant les mesures de santé et de sécurité.</em>`,
+        niveau_attendu: `Les modalités d'accueil et les conditions de déroulement de la prestation sont formalisées et diffusées.`,
+        non_conformite: `Dans l'échantillon audité, une non-conformité mineure est caractérisée par une information incomplète.`,
+        obligations_specifiques: `<strong>CBC :</strong> Le prestataire informe sur les engagements déontologiques prévus à l'article L. 6313-4 du code du travail (respect du consentement, confidentialité).`,
+        sous_traitance: null
+      },
+      10: {
+        exemples_preuves: `Durées et contenus des prestations, emplois du temps, inscription aux modules de formation en fonction du profil du bénéficiaire, groupes de niveau, entretiens, fonction dédiée (référent pédagogique), livret de suivi pédagogique (centre/entreprise), séquences d'accompagnement et/ou de médiation, traçabilité de l'accompagnement technique et pédagogique.<br><br>Pour les CFA, accompagnement dans la recherche d'un employeur, adaptation de la durée du contrat d'apprentissage.<br><br>Pour les PSH : liste de structures / personnes ressources (récemment réactualisée) susceptible de l'aider à aménager les parcours, modalités d'aménagement de la prestation aux besoins des PSH, plans individuels de compensation du handicap, fiches de suivi des apprenants.`,
+        niveau_attendu: `La prestation est adaptée aux situations et profils des bénéficiaires, lorsque l'analyse du besoin en établit la nécessité : contenus (outils et méthodes), accompagnement, suivi (durées, emplois du temps, adaptation des rythmes).`,
+        non_conformite: `Dans l'échantillon audité, le non-respect (même partiel) de cet indicateur entraîne une non-conformité majeure.`,
+        obligations_specifiques: `<strong>CFA :</strong> Outre l'adaptation éventuelle de la prestation au profil du bénéficiaire, le prestataire met en œuvre les dispositions de la loi relatives aux obligations des CFA pour l'accompagnement des apprentis (missions mentionnées aux 1°, 2° et 11° de l'article L. 6231-2 du code du travail).<br><br><strong>VAE :</strong> le prestataire met en œuvre les phases individuelles et/ou collectives et adapte la durée et les modalités d'accompagnement en fonction du bénéficiaire.<br><br><strong>CBC :</strong> la convention de prestation précise la durée, le coût, le planning prévisionnel, la description des trois étapes du bilan de compétences, la description des moyens, outils, méthodes, modalités pédagogiques et postures utilisés.`,
+        sous_traitance: null
+      },
+      11: {
+        exemples_preuves: `Outils d'évaluation des acquis en cours et en fin de prestation (à chaud et à froid), outils d'auto-évaluation à la disposition des bénéficiaires, bilans intermédiaires, comptes-rendus, taux de réussite aux certifications professionnelles et concours, livret de compétences, preuve de délivrance de la certification, livrets de suivi en entreprise.<br><br><em>NB : La formalisation du processus signifie que la procédure d'évaluation doit être définie et matérialisée par des outils.</em>`,
+        niveau_attendu: `Démontrer qu'un processus d'évaluation existe, est formalisé et mis en œuvre. Il permet d'apprécier l'atteinte des objectifs.`,
+        non_conformite: `Dans l'échantillon audité, le non-respect (même partiel) de cet indicateur entraîne une non-conformité majeure.`,
+        obligations_specifiques: `<strong>VAE :</strong> dossier de suivi du candidat permettant d'apprécier la progression du bénéficiaire tout au long de la prestation au regard des objectifs.<br><br>Nouveaux entrants : un processus d'évaluation existe et est formalisé. Sa mise en œuvre sera auditée lors de l'audit de surveillance.`,
+        sous_traitance: null
+      },
+      12: {
+        exemples_preuves: `Procédure de gestion des abandons et de relance systématique, listing de relances téléphoniques, carnet de rendez-vous, outils et méthodes favorisant l'implication du bénéficiaire (documents, co-construits, espaces partagés, enquêtes terrain, plateforme pédagogique, variété des modalités pédagogiques, outils pédagogiques favorisant l'interactivité et la participation des stagiaires, qualité de l'analyse du besoin et des procédures de positionnement pour définir la cohérence de la formation avec le projet du bénéficiaire.<br><br>Pour les PSH, mesures de prévention des abandons en lien avec les adaptations proposées mise en place.<br><br>Exemples de preuves pour les prestataires délivrant des formations en alternance : contacts/visites avec l'entreprise, organisation de rencontres avec les formateurs, les tuteurs/maîtres d'apprentissage, le cas échéant les responsables légaux, modalités d'accompagnement pour détecter, prévenir et empêcher les risques d'abandon, de décrochage et/ou proposition de solutions alternatives : accompagnement spécifique (social, pédagogique), service de médiation par les chambres.<br><br><em>NB : Les mesures mises en œuvre doivent pouvoir être démontrées et matérialisées par des outils.</em>`,
+        niveau_attendu: `Démontrer que des mesures formalisées existent et sont mises en œuvre.`,
+        non_conformite: `Dans l'échantillon audité, une non-conformité mineure est caractérisée par une mise en œuvre partielle des mesures définies.`,
+        obligations_specifiques: `<strong>CFA :</strong> le prestataire apporte, en lien avec le Service Public de l'Emploi (missions prévues aux 5°, 6° et 13° de l'article L. 6231-2 du code du travail), un accompagnement afin notamment :<br><br>- de prévenir ou résoudre les difficultés d'ordre social et matériel susceptibles de mettre en péril le déroulement du contrat d'apprentissage ;<br><br>- d'orienter les apprentis ayant interrompu leur formation ou n'ayant pas obtenu leur certification vers des organismes susceptibles de les accompagner dans la définition d'un projet de poursuite de formation ;<br><br>- d'aider activement les apprentis dans la recherche d'une autre entreprise si besoin.`,
+        sous_traitance: null
+      },
+      13: {
+        exemples_preuves: `Tout outil de liaison entre l'entreprise, le bénéficiaire et le prestataire : carnet de suivi, preuves de dialogue entre prestataire et tuteurs pour l'adaptation, plannings, comptes rendus d'entretien ou de visite d'entreprise, tableau de bord dématérialisé. Outil de capitalisation des retours d'expériences des apprenants.<br><br>Pour les PSH, outil de liaison sur les adaptations de la formation en entreprise.`,
+        niveau_attendu: `Démontrer que les principes de la pédagogie de l'alternance sont mis en œuvre, grâce à un processus formalisé d'articulation intégrant apprentissages entre le centre de formation et l'entreprise.`,
+        non_conformite: `Dans l'échantillon audité, une non-conformité mineure est caractérisée par une mise en œuvre partielle des processus définis.`,
+        obligations_specifiques: `Nouveaux entrants : un processus d'articulation des apprentissages est formalisé pour les deux lieux de formation : en centre de formation et en entreprise. La mise en œuvre sera auditée lors de l'audit de surveillance.`,
+        sous_traitance: `Lorsque la prestation échantillonnée est une prestation pour laquelle l'organisme intervient en sous-traitance : l'organisme certificateur tient compte des missions confiées pour l'appréciation de cet indicateur.`
+      },
+      14: {
+        exemples_preuves: `Mise en place de projets spécifiques d'activités sportives, ateliers culturels, éducation aux écrans, culture à l'exercice de la citoyenneté, dispositifs d'aides financières, listes des intervenants sociaux, dispositif d'accompagnement des apprenants dans le centre (restauration, foyer, internat), actions de sensibilisation à la mixité et à la diversité.`,
+        niveau_attendu: `Démontrer que l'accompagnement de l'apprenant est formalisé et mis en œuvre par la mise en place de projets spécifiques.`,
+        non_conformite: `Dans l'échantillon audité, le non-respect (même partiel) de cet indicateur entraîne une non-conformité majeure.`,
+        obligations_specifiques: `Nouveaux entrants : l'accompagnement est formalisé. Sa mise en œuvre sera auditée lors de l'audit de surveillance.`,
+        sous_traitance: null
+      },
+      15: {
+        exemples_preuves: `Règlement intérieur du CFA, supports d'informations, supports de contractualisation, compte-rendu de réunions d'informations collectives, livret d'accueil.<br><br><em>NB : L'information des apprentis fait partie des missions des CFA (mission mentionnée au 4° de l'article L. 6231-2 du code du travail).</em>`,
+        niveau_attendu: null,
+        non_conformite: `Dans l'échantillon audité, le non-respect (même partiel) de cet indicateur entraîne une non-conformité majeure.`,
+        obligations_specifiques: null,
+        sous_traitance: null
+      },
+      16: {
+        exemples_preuves: `Information communiquée aux bénéficiaires sur le déroulement de l'évaluation, conditions de passage de l'examen à distance, preuve d'inscription à la session d'évaluation. Habilitation du prestataire à évaluer et convention de partenariat avec le certificateur, référentiel d'évaluation, règlement d'organisation des examens, procès-verbal des sessions d'examen, livret d'évaluations réalisées en cours de formation, attestations de réussite ou de suivi à des formations réglementaires obligatoires pour obtenir la certification visée.<br><br>Pour les PSH, modalités d'aménagement des examens.<br><br><em>NB : Lorsque le prestataire n'est pas chargé de l'évaluation, il oriente le bénéficiaire vers l'évaluateur.</em>`,
+        niveau_attendu: `Le prestataire respecte les exigences formelles de l'autorité de certification lorsqu'il présente des candidats à la certification qu'il propose.`,
+        non_conformite: `Dans l'échantillon audité, le non-respect (même partiel) de cet indicateur entraîne une non-conformité majeure.`,
+        obligations_specifiques: `<strong>VAE :</strong> le prestataire démontre qu'il a demandé au certificateur les conditions de présentation aux certifications et les calendriers de jury.`,
+        sous_traitance: null
+      },
+      17: {
+        exemples_preuves: `Bail ou contrat de location, registre public d'accessibilité, document unique d'évaluation des risques professionnels, vidéo projecteur, paperboard, ordinateur, équipements spécifiques, chantiers pédagogiques, salles de langues, plateaux techniques, plateformes LMS, aides à la connexion à distance, planning d'intervention, espace documentaire, plateforme pédagogique), CV, supports méthodologiques, convention de formation (formation en intra notamment), contrats de sous-traitance, contrats de prestations.`,
+        niveau_attendu: `Démontrer que les locaux, les équipements, les moyens humains sont en adéquation avec les objectifs de la ou des prestation(s).`,
+        non_conformite: `Dans l'échantillon audité, une non-conformité mineure est caractérisée par un défaut dans les moyens ponctuel et non répétitif.`,
+        obligations_specifiques: `<strong>CBC :</strong> mise à disposition des moyens dédiés à l'activité. Un environnement garantissant la discrétion et la confidentialité des échanges est prévu. Le cas échéant, l'habilitation des personnes devant faire passer les tests est précisée.`,
+        sous_traitance: null
+      },
+      18: {
+        exemples_preuves: `Organigramme fonctionnel avec les champs d'intervention (pédagogique, technique, commercial, social), liste des intervenants/contributeurs internes ou externes, contrats de travail, de prestations de service, fiches de poste, liste des référents pédagogiques, administratifs et handicap, planning des intervenants, comptes-rendus de réunions d'équipes, relevés des échanges avec les intervenants externes.<br><br><em>NB : Un prestataire indépendant peut assurer seul les différentes fonctions.</em>`,
+        niveau_attendu: `Le prestataire identifie, selon les fonctions nécessaires aux prestations, les intervenants dont il assure la coordination.`,
+        non_conformite: `Dans l'échantillon audité, une non-conformité mineure est caractérisée par un défaut ponctuel de coordination.`,
+        obligations_specifiques: `<strong>VAE :</strong> les intervenants externes ne sont ni les certificateurs ni les financeurs.`,
+        sous_traitance: null
+      },
+      19: {
+        exemples_preuves: `Ressources pédagogiques mises à disposition des bénéficiaires : supports de cours/d'explication des compétences, vidéos, fiches pratiques, outils d'exploration du monde du travail et projections professionnelles, liste des ressources documentaires en lien avec les domaines ciblés par la prestation dont dispose le prestataire (fiches RNCP...), typologie des ressources pédagogiques (internet, abonnements revues spécialisées, centre de ressources), modalités d'accès aux ressources pour les bénéficiaires, les équipes pédagogiques, modalités activées pour faciliter l'accès et l'appropriation par les bénéficiaires des ressources (présentiel, à distance, espace partagé), modalités pour faciliter l'accès aux ressources numériques (tutors, assistance téléphonique, ...), traçabilité de l'accompagnement pédagogique dans le cadres formations à distance (forum, mail, ...), dispositif de veille et d'actualisation des ressources pédagogiques.<br><br>Pour les PSH : modalités d'accès ou supports spécifiques et capitalisation des aménagements mis en œuvre.<br><br>Exemples de preuves pour les CBC : espace documentaire ou outils dématérialisés ou plateforme pédagogique numérique, données socio-économiques relatives au projet professionnel, modalités d'appui à l'exploration des hypothèses d'évolution professionnelle (supports, liste de personnes ressources, ateliers).`,
+        niveau_attendu: `Démontrer que les ressources pédagogiques sont cohérentes avec les objectifs des prestations, sont disponibles et que les dispositions sont mises en place afin de permettre aux bénéficiaires de se les approprier.`,
+        non_conformite: `Dans l'échantillon audité, une non-conformité mineure est caractérisée par un défaut ponctuel et non répétitif dans les ressources et les moyens mis à disposition.`,
+        obligations_specifiques: `Nouveaux entrants : démontrer que les ressources pédagogiques sont prévues, ce que des dispositions seront mises en place afin de permettre aux bénéficiaires de se les approprier. La mise en œuvre sera auditée lors de l'audit de surveillance.<br><br>Pour la formation à distance : La mise en œuvre d'une action de formation en tout ou partie à distance comprend une assistance technique et pédagogique appropriée pour accompagner le bénéficiaire dans le déroulement de son parcours (article D. 6313-3-1 du code du travail).`,
+        sous_traitance: null
+      },
+      20: {
+        exemples_preuves: `Nom et qualité des membres du conseil de perfectionnement (dernier compte-rendu en cours du conseil de perfectionnement pour le nouveau CFA) ;<br><br>Nom et qualité des personnes dédiées à la mobilité (nationale et internationale) ;<br><br>Nom du référent handicap et procès-verbal de sa nomination ;<br><br>Missions remplies par les référents et personnels dédiés, exemples d'actions menées.<br><br><em>NB : La désignation de personnels dédiés à l'accompagnement des personnes en situation de handicap et à la mobilité fait partie des missions des CFA (missions mentionnées au 1° et au 10° de l'article L. 6231-2 du code du travail).</em>`,
+        niveau_attendu: `Le prestataire présente :<br><br>- la liste des membres du conseil de perfectionnement, le dernier compte-rendu et/ou procès-verbal ;<br><br>- la liste des personnes dédiées à la mobilité (nationale et internationale) et les actions mises en œuvre en faveur de la mobilité ;<br><br>- le nom et le contact du référent handicap et les actions qu'il met en œuvre pour accompagner les publics en situation de handicap.`,
+        non_conformite: `Dans l'échantillon audité, le non-respect (même partiel) de cet indicateur entraîne une non-conformité majeure.`,
+        obligations_specifiques: null,
+        sous_traitance: null
+      },
+      21: {
+        exemples_preuves: `Analyse des besoins de compétences et modalités de recrutement, modalités d'intégration des personnels, entretiens professionnels, curriculum vitae des intervenants, formations initiales et continues des intervenants, sensibilisation des accueil du public en situation de handicap, processus d'accueil des nouveaux professionnels, échanges de pratiques, plan de développement des compétences, pluridisciplinarité des intervenants internes et externes (par la composition des équipes ou la capacité de mobilisation de personnes ressources).<br><br>Exemples de preuves pour les CBC : vérification des certifications détenues par l'intervenant pour réaliser les tests psychotechniques.`,
+        niveau_attendu: `Démontrer que les compétences requises pour réaliser les prestations ont été définies en amont et sont adaptées aux prestations.<br><br>La maîtrise de ces compétences par les intervenants est vérifiée par le prestataire.`,
+        non_conformite: `Dans l'échantillon audité, le non-respect (même partiel) de cet indicateur entraîne une non-conformité majeure.`,
+        obligations_specifiques: `<strong>VAE :</strong> les accompagnateurs sont formés à l'analyse des référentiels métiers et certifications dont ils ont la charge et à la méthodologie d'accompagnement.`,
+        sous_traitance: null
+      },
+      22: {
+        exemples_preuves: `Qualification des personnels. Mobilisation de différents leviers de formation et de professionnalisation : recherche-action, plan de développement des compétences, entretien professionnel, communauté de pairs, groupe d'analyse et d'échange de pratiques, diffusion de documents d'informations sur les possibilités de formation et de qualification tout au long de la vie (CPF, VAE, etc.).<br><br><em>NB : Les prestataires indépendants démontrent leur démarche de formation continue.</em>`,
+        niveau_attendu: `Démontrer la mobilisation des différents leviers de formation et de professionnalisation pour l'ensemble de son personnel.`,
+        non_conformite: `Dans l'échantillon audité, le non-respect (même partiel) de cet indicateur entraîne une non-conformité majeure.`,
+        obligations_specifiques: `Nouveaux entrants : cet indicateur sera audité lors de l'audit de surveillance.`,
+        sous_traitance: null
+      },
+      23: {
+        exemples_preuves: `Abonnements, adhésions, participation aux salons professionnels, conférences, groupes normatifs, veille réglementaire en matière de handicap. Actualisation des supports d'information (publicité) ou de contractualisation, des dispositifs mobilisés (règles CPF) en fonction des évolutions juridiques, diffusion des actualités légales et réglementaires au personnel du prestataire. Consultation, analyse, diffusion au personnel de la documentation diffusée sur les sites institutionnels (ex : pages relatives à la formation professionnelle, l'apprentissage, la VAE et les bilans de compétences sur le site www.travail-emploi.gouv.fr ; portail d'information des organismes de formation de la Caisse des dépôts et consignations).<br><br>Exemples de preuves pour la VAE : documentation à jour sur le cadre légal du droit individuel à la VAE et de ses modalités de financement.`,
+        niveau_attendu: `Démontrer la mise en place d'une veille légale et réglementaire, sa prise en compte par le prestataire et sa communication en interne.`,
+        non_conformite: null,
+        obligations_specifiques: null,
+        sous_traitance: null
+      },
+      24: {
+        exemples_preuves: `Veille sur les évolutions des compétences, des métiers et des emplois et documents y afférents, participations à des conférences, colloques, salon, adhésion à un réseau professionnel (syndicat, fédération, forums), abonnements à des revues professionnelles. Diffusion des éléments issus de la veille au personnel du prestataire, évolutions apportées au contenu des prestations proposées.`,
+        niveau_attendu: `Démontrer la mise en place d'une veille sur les thèmes de l'indicateur et son impact éventuel sur les prestations.`,
+        non_conformite: null,
+        obligations_specifiques: `Nouveaux entrants : Démontrer la mise en place d'une veille sur les thèmes de l'indicateur. L'impact éventuel sera audité lors de l'audit de surveillance.`,
+        sous_traitance: null
+      },
+      25: {
+        exemples_preuves: `Veille sur les innovations pédagogiques et technologiques et documents y afférents, participations à des conférences, colloques, salons, groupes de réflexions et d'analyse de pratiques, adhésion à un réseau professionnel (syndicat, fédération, forums), abonnements à des revues professionnelles. Diffusion des éléments issus de la veille au personnel du prestataire, évolutions apportées au contenu des prestations proposées, aux modalités ou aux outils pédagogiques, analyse d'opportunité et de faisabilité sur la mise en œuvre des innovations pédagogiques et technologiques.<br><br>Pour les organismes qui accueillent des personnes en situation de handicap : participation à des conférences thématiques, colloques, salons, groupes de réflexions et d'analyse de pratiques en matière d'innovations pédagogiques et technologiques pour le public visé.`,
+        niveau_attendu: `Démontrer la mise en place d'une veille pédagogique et technologique. L'impact éventuel sera audité lors de l'audit de surveillance.`,
+        non_conformite: null,
+        obligations_specifiques: `Nouveaux entrants : démontrer la mise en place d'une veille pédagogique et technologique. L'impact éventuel sera audité lors de l'audit de surveillance.`,
+        sous_traitance: null
+      },
+      26: {
+        exemples_preuves: `Liste des partenaires du territoire susceptibles d'aider le prestataire à accueillir le stagiaire en compétence, champ du handicap, dont les partenaires spécialisés intervenant pour le compte de l'Agefiph et du Fiphfp, les Cap emploi et les MDPH. Participation aux instances et manifestation des partenaires, invitation à des réunions, prise de contact. Compétences et connaissances actualisées du référent handicap. Charte d'engagement pour l'accessibilité, recours à l'offre de services Ressource Handicap Formation, ressources mobilisées pour l'accompagnement et l'orientation des publics.`,
+        niveau_attendu: `Démontrer l'identification d'un réseau de partenaires/experts/acteurs du champ du handicap, mobilisable par les personnels. Dans le cas d'accueil de personnes en situation de handicap, préciser les modalités de recours à ce réseau et les mesures spécifiques d'accompagnement ou d'orientation mises en œuvre.`,
+        non_conformite: null,
+        obligations_specifiques: null,
+        sous_traitance: null
+      },
+      27: {
+        exemples_preuves: `Contrats de sous-traitance, tous les éléments qui permettent d'identifier les modalités de sélection et de pilotage des sous-traitants (processus de sélection, animation qualité dédiée, charte), justificatifs présentés par les sous-traitants ou les salariés portés.<br><br><em>NB : En dehors des cas prévus par des dispositions légales ou réglementaires cet indicateur n'impose pas aux sous-traitants l'obligation de certification Qualiopi : la responsabilité de la qualité appartient au donneur d'ordre, chargé à ce dernier de mettre en place les modalités qui assurent la chaîne de la qualité y compris avec les sous-traitants.</em>`,
+        niveau_attendu: `Démontrer les dispositions mises en place pour vérifier le respect de la conformité au présent référentiel par le sous-traitant ou le salarié porté.`,
+        non_conformite: null,
+        obligations_specifiques: null,
+        sous_traitance: null
+      },
+      28: {
+        exemples_preuves: `Comités de pilotage, comptes rendus de réunions, liste des entreprises partenaires, conventions de partenariat, convention de partenariat, contacts réseau SPE, livret alternance, informations sur les partenariats.<br><br><em>NB : Cet indicateur concerne tous les prestataires de formation dans leur capacité à mobiliser un réseau de partenaires lorsque la formation prévoir une période en entreprise (formations en alternance, stages en entreprise ou AfEST, etc...).</em>`,
+        niveau_attendu: `Démontrer l'existence d'un réseau de partenaires socio-économiques mobilisé tout au long de la prestation.`,
+        non_conformite: `Dans l'échantillon audité, une non-conformité mineure est caractérisée par un défaut ponctuel et non répétitif dans la mobilisation des partenaires.`,
+        obligations_specifiques: null,
+        sous_traitance: `Lorsque la prestation échantillonnée est une prestation pour laquelle l'organisme intervient en sous-traitance : l'organisme certificateur tient compte des missions confiées pour l'appréciation de cet indicateur.`
+      },
+      29: {
+        exemples_preuves: `Actions visant à favoriser l'insertion professionnelle des apprenants (salon d'orientation, visite d'entreprise à titre informatif, atelier CV, aide à la recherche d'emploi, réseau d'anciens élèves), actions de promotion de la poursuite d'étude, partenariats avec des acteurs de l'insertion et de l'emploi et avec le monde professionnel, diffusion des offres d'apprentissage et d'emploi, information sur les compétitions des métiers (Meilleurs Apprentis de France, Compétition des métiers WorldSkills, Meilleurs Ouvriers de France...).`,
+        niveau_attendu: null,
+        non_conformite: `Dans l'échantillon audité, le non-respect (même partiel) de cet indicateur entraîne une non-conformité majeure.`,
+        obligations_specifiques: null,
+        sous_traitance: null
+      },
+      30: {
+        exemples_preuves: `Enquête de satisfaction, questionnaire, compte-rendu d'entretiens, évaluation à chaud et/ou à froid, analyse et traitement des appréciations formulées par les parties prenantes, enquêtes de satisfaction, pilotage, webinaires, entretiens, comptes-rendus de réunions d'équipes, séminaires, sollicitation des financeurs, échanges avec le financeur sur une ou plusieurs prestations, recommandations issues d'un contrôle mené par le financeur, consultation des sites mis en place par les financeurs pour recueillir les appréciations des bénéficiaires (ex : Anotéa).<br><br>Exemples de preuves pour les CBC : questionnaire d'évaluation à l'issue du bilan et à 6 mois.<br><br><em>NB : Les modalités de recueil peuvent être différentes selon la partie prenante. La sollicitation des appréciations des financeurs n'est pas exigée à la fin de chaque prestation mais doit être effectuée au moins une fois par an ou selon les modalités précisées par le financeur pour lui permettre de faire part au prestataire, s'il le souhaite, de ses observations sur son activité. La sollicitation du financeur peut être remplacée par la participation du prestataire à des webinaires thématiques ou des réunions relatives aux bonnes pratiques organisés par le financeur.</em><br><br><em>Les évaluations des acquis ne sont pas un élément de preuve probant pour cet indicateur.</em>`,
+        niveau_attendu: `Démontrer la sollicitation des appréciations à une fréquence pertinente, incluant des dispositifs de relance et permettant une libre expression.`,
+        non_conformite: `Dans l'échantillon audité, une non-conformité mineure est caractérisée par l'absence de sollicitation des appréciations d'une partie prenante. S'agissant des financeurs, une non-conformité mineure est caractérisée par l'absence de contact ou de participation à des webinaires ou réunions organisés par le financeur.`,
+        obligations_specifiques: `<strong>CBC :</strong> Seules les appréciations des bénéficiaires et des équipes pédagogiques sont requises.`,
+        sous_traitance: null
+      },
+      31: {
+        exemples_preuves: `Description et mise en œuvre de ces modalités (accusé de réception des réclamations et réponses apportées aux réclamants), enquêtes de satisfaction, analyse et traitement des réclamations formulées par les stagiaires, système de médiation, traitement des difficultés et des aléas, solutions apportées en cas d'imprévu, dialogue et communication interne, tableau de suivi des réclamations et de leur traitement.`,
+        niveau_attendu: `Démontrer la mise en place de modalités de traitement des aléas, difficultés et réclamations.`,
+        non_conformite: `Dans l'échantillon audité, le non-respect (même partiel) de cet indicateur entraîne une non-conformité majeure.`,
+        obligations_specifiques: `Nouveaux entrants : l'indicateur sera audité à l'audit de surveillance.`,
+        sous_traitance: null
+      },
+      32: {
+        exemples_preuves: `Identification et réflexion sur les causes d'abandon ou les motifs d'insatisfaction, plans d'action d'amélioration, mise en œuvre d'actions spécifiques, tableau de suivi des mesures d'améliorations mises en œuvre à partir des réclamations, aléas et difficultés.<br><br>Exemples de preuves pour la VAE : partage des résultats de l'accompagnement (nombre de candidats en début et fin d'accompagnement, taux et causes d'abandon, taux de réussite à la VAE).`,
+        niveau_attendu: `Démontrer la mise en place d'une démarche d'amélioration continue.`,
+        non_conformite: `Dans l'échantillon audité, le non-respect (même partiel) de cet indicateur entraîne une non-conformité majeure.`,
+        obligations_specifiques: `Nouveaux entrants : l'indicateur sera audité à l'audit de surveillance.`,
+        sous_traitance: null
+      }
+    };
+
     // ─── RENDER INDICATEUR ───────────────────────────────────────────────────────
     function renderIndicateur(ind) {
       const savedNotes1 = ind.notes || '<span style="color:var(--c-text-muted);font-style:italic;">Aucune note</span>';
@@ -2626,7 +2866,7 @@
         ? `<div class="preuves-grid">${ind.preparation_preuves.map(renderProofItem).join('')}</div>`
         : '<p style="color:var(--c-text-muted);font-size:13px;font-style:italic">À compléter</p>';
 
-      const exigences = ind.exigences.map(e => `<li>${e}</li>`).join('');
+      const ref = REFERENTIEL[parseInt(ind.numero)] || {};
 
       return `
 <div class="indicateur-card" id="${ind.id}">
@@ -2639,21 +2879,48 @@
     ${badge(ind.statut)}
   </div>
 
-  <!-- INFOS GÉNÉRALES -->
-  <div class="ind-section">
-    <div class="ind-section-label">Objectif</div>
-    <p style="font-size:13px;color:var(--c-text)">${ind.objectif}</p>
+  <!-- DESCRIPTION DE L'INDICATEUR -->
+  <p style="font-size:13px;color:var(--c-text);margin-bottom:16px;line-height:1.6">${ind.objectif}</p>
+
+  <!-- EXEMPLES DE PREUVES -->
+  <div style="margin-bottom:14px">
+    <div style="display:flex;align-items:center;gap:8px;background:var(--c-primary);color:#fff;padding:7px 14px;border-radius:var(--r-sm) var(--r-sm) 0 0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px">
+      <i class="fas fa-file-alt" style="font-size:12px;opacity:.85"></i> Exemples de preuves
+    </div>
+    <div style="font-size:13px;color:var(--c-text);line-height:1.7;background:#fff;border:1px solid var(--c-primary);border-top:none;border-radius:0 0 var(--r-sm) var(--r-sm);padding:14px 16px">${ref.exemples_preuves || ''}</div>
   </div>
 
-  <div class="ind-section">
-    <div class="ind-section-label">Exigences / Points d'attention</div>
-    <ul class="ind-list">\n${exigences}\n</ul>
-  </div>
+  ${ref.niveau_attendu ? `<!-- NIVEAU ATTENDU -->
+  <div style="margin-bottom:14px">
+    <div style="display:flex;align-items:center;gap:8px;background:#1e40af;color:#fff;padding:7px 14px;border-radius:var(--r-sm) var(--r-sm) 0 0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px">
+      <i class="fas fa-bullseye" style="font-size:12px;opacity:.85"></i> Niveau attendu
+    </div>
+    <div style="font-size:13px;color:#1e3a5f;background:#eff6ff;border:1px solid #bfdbfe;border-top:none;border-radius:0 0 var(--r-sm) var(--r-sm);padding:14px 16px;line-height:1.7">${ref.niveau_attendu}</div>
+  </div>` : ''}
 
-  <div class="ind-section">
-    <div class="ind-section-label">Preuves attendues</div>
-    <ul class="ind-list">\n${preuvesList}\n</ul>
-  </div>
+  ${ref.non_conformite ? `<!-- NON-CONFORMITÉ -->
+  <div style="margin-bottom:14px">
+    <div style="display:flex;align-items:center;gap:8px;background:#dc2626;color:#fff;padding:7px 14px;border-radius:var(--r-sm) var(--r-sm) 0 0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px">
+      <i class="fas fa-triangle-exclamation" style="font-size:12px;opacity:.85"></i> Non-conformité
+    </div>
+    <div style="font-size:13px;color:#7f1d1d;background:#fef2f2;border:1px solid #fecaca;border-top:none;border-radius:0 0 var(--r-sm) var(--r-sm);padding:14px 16px;line-height:1.7">${ref.non_conformite}</div>
+  </div>` : ''}
+
+  ${ref.obligations_specifiques ? `<!-- OBLIGATIONS SPÉCIFIQUES -->
+  <div style="margin-bottom:14px">
+    <div style="display:flex;align-items:center;gap:8px;background:#b45309;color:#fff;padding:7px 14px;border-radius:var(--r-sm) var(--r-sm) 0 0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px">
+      <i class="fas fa-bookmark" style="font-size:12px;opacity:.85"></i> Obligations spécifiques
+    </div>
+    <div style="font-size:13px;color:var(--c-text);background:#fffbeb;border:1px solid #fde68a;border-top:none;border-radius:0 0 var(--r-sm) var(--r-sm);padding:14px 16px;line-height:1.7">${ref.obligations_specifiques}</div>
+  </div>` : ''}
+
+  ${ref.sous_traitance ? `<!-- SOUS-TRAITANCE -->
+  <div style="margin-bottom:14px">
+    <div style="display:flex;align-items:center;gap:8px;background:#475569;color:#fff;padding:7px 14px;border-radius:var(--r-sm) var(--r-sm) 0 0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px">
+      <i class="fas fa-link" style="font-size:12px;opacity:.85"></i> Sous-traitance
+    </div>
+    <div style="font-size:13px;color:#1e293b;background:#f8fafc;border:1px solid #cbd5e1;border-top:none;border-radius:0 0 var(--r-sm) var(--r-sm);padding:14px 16px;line-height:1.7">${ref.sous_traitance}</div>
+  </div>` : ''}
 
   <!-- BILAN PRÉCÉDENT AUDIT (Fond gris) -->
   <div style="background:var(--c-bg-app); border-radius:var(--r-md); padding:16px; margin-bottom:20px; border:1px solid var(--c-border)">
