@@ -1598,11 +1598,9 @@
               ], procedures: "Questionnaire de recueil du besoin + entretien initial — Accueil de PSH : Non",
               actions: ["Maintenir la conformité — Continuer le recueil du besoin systématique avant chaque formation"],
               notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu. Accueil de PSH : Non.", references: ["RNQ V9 2024 – Indicateur 4"],
-              preparation_procedures: "Recueil du besoin par questionnaire d'entretien initial complété par le bénéficiaire, suivi d'échanges par mail avec le dirigeant pour valider l'adéquation de la formation.",
+              preparation_procedures: "Un processus formalisé de recueil du besoin est mis en place : chaque bénéficiaire fait l'objet d'un entretien téléphonique dédié, au cours duquel ses besoins, attentes et pré-requis techniques sont recueillis et consignés directement dans sa fiche apprenant. Cette démarche garantit une analyse individualisée avant tout démarrage de formation.",
               preparation_preuves: [
-                "Modèle de questionnaire d'entretien initial de recueil du besoin",
-                "Exemple d'échanges mail anonymisés entre bénéficiaire et dirigeant",
-                "Questionnaire de recueil complété (anonymisé)"
+                "Fiche apprenant — Analyse des besoins du bénéficiaire"
               ],
               pieces_jointes: []
             },
@@ -1631,7 +1629,7 @@
               references: ["RNQ V9 2024 – Indicateur 5"],
               preparation_procedures: "Rédaction des objectifs opérationnels sous forme de verbes d'action dans chaque programme de formation, permettant une évaluation mesurable de l'atteinte des compétences.",
               preparation_preuves: [
-                "Exemple de programme de formation avec objectifs formulés en verbes d'action"
+                "Programme Post-production & Mixage avancé Pro Tools (70h)"
               ],
               pieces_jointes: []
             },
@@ -1639,7 +1637,7 @@
             {
               id: "i6", numero: "6",
               titre: "Contenus et modalités adaptés aux objectifs et aux publics",
-              statut: "conforme",
+              statut: "conforme", todo: true,
               objectif: "Le prestataire établit les contenus et les modalités de mise en œuvre de la prestation, adaptés aux objectifs définis et aux publics bénéficiaires.",
               exigences: [
                 "Contenus pédagogiques cohérents avec les objectifs",
@@ -1717,11 +1715,9 @@
               ], procedures: "Prérequis : entretien initial — Positionnement : quizz d'entrée en formation",
               actions: ["Maintenir la conformité — Systématiser l'évaluation finale"],
               notes: "Conforme lors de l'audit de surveillance. Traitement des non-conformités le 09/12/2024 : le plan d'actions transmis sous 1 mois démontre que l'organisme prévoit des actions pertinentes pour répondre à la non-conformité mineure dans un délai de 6 mois. ENEART - Plan d'action correctives pour traiter les non-conformités mineures (NCm).docx.pdf. NCm traitée 09/12/2024.", references: ["RNQ V9 2024 – Indicateur 8"],
-              preparation_procedures: "Évaluation des prérequis via un compte rendu d'entretien initial, puis positionnement du bénéficiaire par quizz d'entrée en formation. NCm traitée le 09/12/2024 — plan d'actions correctives accepté.",
+              preparation_procedures: "Le bénéficiaire réalise un questionnaire de positionnement en amont de la formation afin d'adapter les contenus à son niveau et à ses besoins. La formation est ensuite dispensée selon les objectifs pédagogiques définis. À l'issue, une évaluation finale (quiz et/ou questionnaire) permet de mesurer l'atteinte des objectifs. L'ensemble des données (positionnement, suivi, évaluation) est tracé et conservé dans notre outil de gestion.",
               preparation_preuves: [
-                "Modèle de compte rendu d'entretien initial",
-                "Modèle de quizz de positionnement d'entrée en formation",
-                "Plan d'actions correctives NCm (anonymisé)"
+                "Outil de gestion — Suivi évaluation bénéficiaire (ind8)"
               ],
               pieces_jointes: []
             }
@@ -1759,10 +1755,10 @@
               notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 9"],
               preparation_procedures: "Transmission du règlement intérieur, du livret d'accueil et des CGV aux bénéficiaires. Diffusion via le site internet eneart.fr et par mail avant le démarrage de la formation.",
               preparation_preuves: [
-                "Règlement intérieur à jour",
-                "Livret d'accueil stagiaire",
-                "Conditions générales de vente",
-                "Capture d'écran du site internet / modèle de mail d'envoi"
+                "Règlement intérieur à jour [https://eneart.fr/reglement-interieur/]",
+                "Livret d'accueil stagiaire [https://drive.google.com/drive/folders/1Mz191uWBpFJrjo6lqSXC6v56vnHhalN4?usp=drive_link]",
+                "Conditions générales de vente [https://eneart.fr/conditions-generales-de-vente/]",
+                "Mail d'inscription envoyé aux apprenants"
               ],
               pieces_jointes: []
             },
@@ -2832,6 +2828,28 @@
             </div>
           </div>`;
         }
+        if (/^Outil de gestion — Suivi évaluation bénéficiaire \(ind8\)$/i.test(pt)) {
+          return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
+            <div class="proof-info">
+              <span style="font-size:18px;">📊</span>
+              <span>${pt}</span>
+            </div>
+            <a href="https://airtable.com/app0QkkgsImb8jweW/pag5zorBSic66k9Tv?7XALt=sfsek3VB8loOYknUh" target="_blank" rel="noopener">
+              <img src="images/ind8.png" alt="Outil de gestion — Suivi évaluation bénéficiaire" style="width:100%;max-width:680px;border-radius:10px;border:1px solid var(--c-border);box-shadow:0 2px 12px rgba(0,0,0,.10);cursor:pointer;">
+            </a>
+          </div>`;
+        }
+        if (/^Fiche apprenant — Analyse des besoins du bénéficiaire$/i.test(pt)) {
+          return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
+            <div class="proof-info">
+              <span style="font-size:18px;">📋</span>
+              <span>${pt}</span>
+            </div>
+            <a href="https://airtable.com/app0QkkgsImb8jweW/pagHbWoyCdBEV4WZO/reczsI9EJMbV7yfO7?52ao7=sfsQkpjXtixYEhpAt&home=pagSKhklwWTpIh5Vp" target="_blank" rel="noopener">
+              <img src="images/Analyse des besoin du beneficiare.png" alt="Fiche apprenant — Analyse des besoins du bénéficiaire" style="width:100%;max-width:680px;border-radius:10px;border:1px solid var(--c-border);box-shadow:0 2px 12px rgba(0,0,0,.10);cursor:pointer;">
+            </a>
+          </div>`;
+        }
         if (/^Indicateurs de résultats en ligne$/i.test(pt)) {
           return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
             <div class="proof-info">
@@ -2844,6 +2862,26 @@
             <div class="proof-actions" style="margin-top: 4px;">
               <a href="https://eneart.fr/formation/formation-pro-tools-niveau-1/" target="_blank" rel="noopener" class="btn-action web">
                 <i class="fas fa-globe"></i> Voir en ligne sur eneart.fr
+              </a>
+            </div>
+          </div>`;
+        }
+        // Pattern "Texte [https://...]" → carte avec bouton lien
+        const linkMatch = pt.match(/^(.+?)\s+\[(\bhttps?:\/\/[^\]]+)\]$/);
+        if (linkMatch) {
+          const label = linkMatch[1];
+          const url = linkMatch[2];
+          const isDrive = url.includes('drive.google.com');
+          const icon = isDrive ? '📁' : '🔗';
+          const btnLabel = isDrive ? 'Drive' : 'Web';
+          return `<div class="proof-action-row">
+            <div class="proof-info">
+              <span style="font-size:18px;">${icon}</span>
+              <span>${label}</span>
+            </div>
+            <div class="proof-actions">
+              <a href="${url}" target="_blank" rel="noopener" class="btn-action web">
+                <i class="fas fa-external-link-alt"></i> ${btnLabel}
               </a>
             </div>
           </div>`;
@@ -2882,45 +2920,67 @@
   <!-- DESCRIPTION DE L'INDICATEUR -->
   <p style="font-size:13px;color:var(--c-text);margin-bottom:16px;line-height:1.6">${ind.objectif}</p>
 
-  <!-- EXEMPLES DE PREUVES -->
-  <div style="margin-bottom:14px">
-    <div style="display:flex;align-items:center;gap:8px;background:var(--c-primary);color:#fff;padding:7px 14px;border-radius:var(--r-sm) var(--r-sm) 0 0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px">
-      <i class="fas fa-file-alt" style="font-size:12px;opacity:.85"></i> Exemples de preuves
+  <!-- ══ BLOC RÉFÉRENTIEL RNQ V9 ══ -->
+  <div style="background:linear-gradient(160deg,#f0faf9 0%,#e8f5f4 100%);border-radius:16px;padding:20px;margin-bottom:24px;border:1px solid rgba(0,106,99,.18);box-shadow:0 4px 20px rgba(0,106,99,.07)">
+
+    <!-- Badge référentiel -->
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(0,106,99,.15)">
+      <div style="width:34px;height:34px;background:var(--c-primary);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;flex-shrink:0">
+        <i class="fas fa-book-open"></i>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:800;color:var(--c-primary);letter-spacing:-.2px">Référentiel Qualiopi</div>
+        <div style="font-size:11px;color:var(--c-text-muted);margin-top:1px">RNQ V9 — Janvier 2024</div>
+      </div>
     </div>
-    <div style="font-size:13px;color:var(--c-text);line-height:1.7;background:#fff;border:1px solid var(--c-primary);border-top:none;border-radius:0 0 var(--r-sm) var(--r-sm);padding:14px 16px">${ref.exemples_preuves || ''}</div>
+
+    <!-- EXEMPLES DE PREUVES -->
+    <div style="background:#fff;border-radius:12px;overflow:hidden;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,.05)">
+      <div style="display:flex;align-items:center;gap:10px;padding:12px 18px;background:linear-gradient(135deg,var(--c-primary),var(--c-primary-dark))">
+        <div style="width:28px;height:28px;background:rgba(255,255,255,.18);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex-shrink:0"><i class="fas fa-file-alt"></i></div>
+        <span style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#fff">Exemples de preuves</span>
+      </div>
+      <div style="padding:16px 18px;font-size:13px;color:var(--c-text);line-height:1.75">${ref.exemples_preuves || ''}</div>
+    </div>
+
+    ${ref.niveau_attendu ? `<!-- NIVEAU ATTENDU -->
+    <div style="background:#fff;border-radius:12px;overflow:hidden;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,.05)">
+      <div style="display:flex;align-items:center;gap:10px;padding:12px 18px;background:linear-gradient(135deg,#1e40af,#1e3a8a)">
+        <div style="width:28px;height:28px;background:rgba(255,255,255,.18);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex-shrink:0"><i class="fas fa-bullseye"></i></div>
+        <span style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#fff">Niveau attendu</span>
+      </div>
+      <div style="padding:16px 18px;font-size:13px;color:#1e3a5f;background:#eff6ff;line-height:1.75">${ref.niveau_attendu}</div>
+    </div>` : ''}
+
+    ${ref.non_conformite ? `<!-- NON-CONFORMITÉ -->
+    <div style="background:#fff;border-radius:12px;overflow:hidden;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,.05)">
+      <div style="display:flex;align-items:center;gap:10px;padding:12px 18px;background:linear-gradient(135deg,#dc2626,#b91c1c)">
+        <div style="width:28px;height:28px;background:rgba(255,255,255,.18);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex-shrink:0"><i class="fas fa-triangle-exclamation"></i></div>
+        <span style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#fff">Non-conformité</span>
+      </div>
+      <div style="padding:16px 18px;font-size:13px;color:#7f1d1d;background:#fef2f2;line-height:1.75">${ref.non_conformite}</div>
+    </div>` : ''}
+
+    ${ref.obligations_specifiques ? `<!-- OBLIGATIONS SPÉCIFIQUES -->
+    <div style="background:#fff;border-radius:12px;overflow:hidden;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,.05)">
+      <div style="display:flex;align-items:center;gap:10px;padding:12px 18px;background:linear-gradient(135deg,#b45309,#92400e)">
+        <div style="width:28px;height:28px;background:rgba(255,255,255,.18);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex-shrink:0"><i class="fas fa-bookmark"></i></div>
+        <span style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#fff">Obligations spécifiques</span>
+      </div>
+      <div style="padding:16px 18px;font-size:13px;color:var(--c-text);background:#fffbeb;line-height:1.75">${ref.obligations_specifiques}</div>
+    </div>` : ''}
+
+    ${ref.sous_traitance ? `<!-- SOUS-TRAITANCE -->
+    <div style="background:#fff;border-radius:12px;overflow:hidden;margin-bottom:0;box-shadow:0 2px 10px rgba(0,0,0,.05)">
+      <div style="display:flex;align-items:center;gap:10px;padding:12px 18px;background:linear-gradient(135deg,#475569,#334155)">
+        <div style="width:28px;height:28px;background:rgba(255,255,255,.18);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex-shrink:0"><i class="fas fa-link"></i></div>
+        <span style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#fff">Sous-traitance</span>
+      </div>
+      <div style="padding:16px 18px;font-size:13px;color:#1e293b;background:#f8fafc;line-height:1.75">${ref.sous_traitance}</div>
+    </div>` : ''}
+
   </div>
-
-  ${ref.niveau_attendu ? `<!-- NIVEAU ATTENDU -->
-  <div style="margin-bottom:14px">
-    <div style="display:flex;align-items:center;gap:8px;background:#1e40af;color:#fff;padding:7px 14px;border-radius:var(--r-sm) var(--r-sm) 0 0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px">
-      <i class="fas fa-bullseye" style="font-size:12px;opacity:.85"></i> Niveau attendu
-    </div>
-    <div style="font-size:13px;color:#1e3a5f;background:#eff6ff;border:1px solid #bfdbfe;border-top:none;border-radius:0 0 var(--r-sm) var(--r-sm);padding:14px 16px;line-height:1.7">${ref.niveau_attendu}</div>
-  </div>` : ''}
-
-  ${ref.non_conformite ? `<!-- NON-CONFORMITÉ -->
-  <div style="margin-bottom:14px">
-    <div style="display:flex;align-items:center;gap:8px;background:#dc2626;color:#fff;padding:7px 14px;border-radius:var(--r-sm) var(--r-sm) 0 0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px">
-      <i class="fas fa-triangle-exclamation" style="font-size:12px;opacity:.85"></i> Non-conformité
-    </div>
-    <div style="font-size:13px;color:#7f1d1d;background:#fef2f2;border:1px solid #fecaca;border-top:none;border-radius:0 0 var(--r-sm) var(--r-sm);padding:14px 16px;line-height:1.7">${ref.non_conformite}</div>
-  </div>` : ''}
-
-  ${ref.obligations_specifiques ? `<!-- OBLIGATIONS SPÉCIFIQUES -->
-  <div style="margin-bottom:14px">
-    <div style="display:flex;align-items:center;gap:8px;background:#b45309;color:#fff;padding:7px 14px;border-radius:var(--r-sm) var(--r-sm) 0 0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px">
-      <i class="fas fa-bookmark" style="font-size:12px;opacity:.85"></i> Obligations spécifiques
-    </div>
-    <div style="font-size:13px;color:var(--c-text);background:#fffbeb;border:1px solid #fde68a;border-top:none;border-radius:0 0 var(--r-sm) var(--r-sm);padding:14px 16px;line-height:1.7">${ref.obligations_specifiques}</div>
-  </div>` : ''}
-
-  ${ref.sous_traitance ? `<!-- SOUS-TRAITANCE -->
-  <div style="margin-bottom:14px">
-    <div style="display:flex;align-items:center;gap:8px;background:#475569;color:#fff;padding:7px 14px;border-radius:var(--r-sm) var(--r-sm) 0 0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px">
-      <i class="fas fa-link" style="font-size:12px;opacity:.85"></i> Sous-traitance
-    </div>
-    <div style="font-size:13px;color:#1e293b;background:#f8fafc;border:1px solid #cbd5e1;border-top:none;border-radius:0 0 var(--r-sm) var(--r-sm);padding:14px 16px;line-height:1.7">${ref.sous_traitance}</div>
-  </div>` : ''}
+  <!-- ══ FIN BLOC RÉFÉRENTIEL ══ -->
 
   <!-- BILAN PRÉCÉDENT AUDIT (Fond gris) -->
   <div style="background:var(--c-bg-app); border-radius:var(--r-md); padding:16px; margin-bottom:20px; border:1px solid var(--c-border)">
@@ -4208,8 +4268,9 @@ ${buildIndNavBar()}
   </div>
   <div class="nav-group" id="group-${c.id}">`;
         c.indicateurs.forEach(ind => {
+          const todoFlag = ind.todo ? `<span title="À retravailler" style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;background:#f97316;border-radius:50%;color:#fff;font-size:9px;font-weight:800;margin-left:4px;flex-shrink:0;">!</span>` : '';
           html += `<div class="nav-item nav-indicateur" data-anchor="${ind.id}" data-ind-id="${ind.id}" data-search="${ind.numero} ${ind.titre} ${ind.statut}">
-        Ind. ${ind.numero} ${badge(ind.statut)}
+        Ind. ${ind.numero} ${badge(ind.statut)}${todoFlag}
       </div>`;
         });
         html += `</div>`;
