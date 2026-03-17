@@ -1504,7 +1504,7 @@
               notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 2"],
               preparation_procedures: "Publication et mise à jour des indicateurs de résultats sur le site eneart.fr : taux d'atteinte des objectifs, taux de recommandation, note qualité, pourcentage de stagiaires souhaitant réutiliser la formation.",
               preparation_preuves: [
-                "Capture d'écran des indicateurs de résultats publiés sur le site",
+                "Indicateurs de résultats en ligne",
                 "Tableau de synthèse des résultats (taux d'atteinte, recommandation, qualité)"
               ],
               pieces_jointes: []
@@ -2566,6 +2566,16 @@
               </a>
             </div>
           </div>`;
+        }
+        if (/^Indicateurs de résultats en ligne$/i.test(pt)) {
+          return `<a href="images/Indicateur de resultat en ligne.png" target="_blank" rel="noopener" class="proof-link-card">
+            <div class="proof-pdf-icon"><i class="fas fa-chart-bar"></i></div>
+            <div class="proof-link-info">
+              <span class="proof-link-title">${pt}</span>
+              <span class="proof-link-sub">Capture d'écran du site — Cliquer pour agrandir</span>
+            </div>
+            <span class="proof-link-arrow">→</span>
+          </a>`;
         }
         return `<div class="proof-card">
           <span class="proof-icon">📄</span>
