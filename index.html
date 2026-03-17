@@ -1100,6 +1100,63 @@
       color: #3b82f6;
     }
 
+    /* Horizontal Action Row */
+    .proof-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 16px;
+      background: #fff;
+      border: 1px solid var(--c-border);
+      border-radius: var(--r-sm);
+      margin-bottom: 4px;
+    }
+    .proof-action-row .proof-info {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--c-text);
+    }
+    .proof-action-row .proof-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .btn-action.pdf {
+      background: var(--c-primary-light);
+      color: var(--c-primary);
+      border: 1px solid var(--c-accent);
+    }
+    .btn-action.pdf:hover {
+      background: var(--c-primary);
+      color: #fff;
+    }
+    .btn-action.web {
+      background: #eff6ff;
+      color: #2563eb;
+      border: 1px solid #bfdbfe;
+    }
+    .btn-action.web:hover {
+      background: #2563eb;
+      color: #fff;
+    }
+
     @media print {
 
       .proof-card:hover,
@@ -2495,23 +2552,19 @@
           </a>`;
         }
         if (/^Programme Post-production & Mixage avancé Pro Tools \(70h\)$/i.test(pt)) {
-          return `<div style="display:flex; flex-direction:column; gap:8px;">
-            <a href="documents/Programme_Post-production&Mixage_avancé_Pro_Tools_70h.pdf" target="_blank" rel="noopener" class="proof-link-card">
-              <div class="proof-pdf-icon">PDF</div>
-              <div class="proof-link-info">
-                <span class="proof-link-title">${pt}</span>
-                <span class="proof-link-sub">Version PDF — Cliquer pour consulter</span>
-              </div>
-              <span class="proof-link-arrow">→</span>
-            </a>
-            <a href="https://eneart.fr/formation/formation-pro-tools-niveau-1/" target="_blank" rel="noopener" class="proof-link-card web-link">
-              <div class="proof-pdf-icon"><i class="fas fa-globe"></i></div>
-              <div class="proof-link-info">
-                <span class="proof-link-title">${pt}</span>
-                <span class="proof-link-sub">Version Web — Voir sur eneart.fr</span>
-              </div>
-              <span class="proof-link-arrow">→</span>
-            </a>
+          return `<div class="proof-action-row">
+            <div class="proof-info">
+              <span style="font-size:18px;">📄</span>
+              <span>${pt}</span>
+            </div>
+            <div class="proof-actions">
+              <a href="documents/Programme_Post-production&Mixage_avancé_Pro_Tools_70h.pdf" target="_blank" rel="noopener" class="btn-action pdf">
+                <i class="fas fa-file-pdf"></i> PDF
+              </a>
+              <a href="https://eneart.fr/formation/formation-pro-tools-niveau-1/" target="_blank" rel="noopener" class="btn-action web">
+                <i class="fas fa-globe"></i> WEB
+              </a>
+            </div>
           </div>`;
         }
         return `<div class="proof-card">
