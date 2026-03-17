@@ -1395,7 +1395,7 @@
               preparation_preuves: [
                 "<a href='https://eneart.fr' target='_blank' rel='noopener' style='color:var(--c-primary);font-weight:600;text-decoration:underline'>Site internet</a> avec les informations publiques",
                 "Modèle de mail d'envoi du programme de formation",
-                "Exemple de programme de formation anonymisé"
+                "Programme Post-production & Mixage avancé Pro Tools (70h)"
               ],
               pieces_jointes: []
             },
@@ -2463,12 +2463,23 @@
 
       // Helper: render a single proof item with premium UI
       function renderProofItem(p) {
-        if (/^BPF\s+2024$/i.test(p.trim())) {
+        const pt = p.trim();
+        if (/^BPF\s+2024$/i.test(pt)) {
           return `<a href="documents/BPF-2024.pdf" target="_blank" rel="noopener" class="proof-link-card">
             <div class="proof-pdf-icon">PDF</div>
             <div class="proof-link-info">
-              <span class="proof-link-title">${p.trim()}</span>
+              <span class="proof-link-title">${pt}</span>
               <span class="proof-link-sub">Bilan Pédagogique et Financier — Cliquer pour consulter</span>
+            </div>
+            <span class="proof-link-arrow">→</span>
+          </a>`;
+        }
+        if (/^Programme Post-production & Mixage avancé Pro Tools \(70h\)$/i.test(pt)) {
+          return `<a href="documents/Programme_Post-production&Mixage_avancé_Pro_Tools_70h.pdf" target="_blank" rel="noopener" class="proof-link-card">
+            <div class="proof-pdf-icon">PDF</div>
+            <div class="proof-link-info">
+              <span class="proof-link-title">${pt}</span>
+              <span class="proof-link-sub">Programme de formation détaillé — Cliquer pour consulter</span>
             </div>
             <span class="proof-link-arrow">→</span>
           </a>`;
