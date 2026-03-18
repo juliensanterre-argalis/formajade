@@ -4761,10 +4761,24 @@ ${buildIndNavBar()}
     <span class="chevron open" id="chev-${c.id}">▶</span>
   </div>
   <div class="nav-group" id="group-${c.id}">`;
+        const AUDIT_SLOTS = {
+          i1:'14h30–15h20 J1', i2:'14h30–15h20 J1', i3:'14h30–15h20 J1',
+          i4:'15h30–16h30 J1', i5:'15h30–16h30 J1', i6:'15h30–16h30 J1', i7:'15h30–16h30 J1',
+          i8:'14h00–14h30 J1',
+          i9:'16h30–16h50 J1',
+          i10:'9h10–10h20 J2', i11:'9h10–10h20 J2', i12:'9h10–10h20 J2',
+          i13:'9h10–10h20 J2', i14:'9h10–10h20 J2', i15:'9h10–10h20 J2', i16:'9h10–10h20 J2',
+          i17:'10h30–11h40 J2', i18:'10h30–11h40 J2', i19:'10h30–11h40 J2', i20:'10h30–11h40 J2',
+          i21:'11h40–12h30 J2', i22:'11h40–12h30 J2',
+          i23:'13h30–15h00 J2', i24:'13h30–15h00 J2', i25:'13h30–15h00 J2',
+          i26:'13h30–15h00 J2', i27:'13h30–15h00 J2', i28:'13h30–15h00 J2', i29:'13h30–15h00 J2',
+          i30:'15h00–16h00 J2', i31:'15h00–16h00 J2', i32:'15h00–16h00 J2',
+        };
         c.indicateurs.forEach(ind => {
           const todoFlag = ind.todo ? `<span title="À retravailler" style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;background:#f97316;border-radius:50%;color:#fff;font-size:9px;font-weight:800;margin-left:4px;flex-shrink:0;">!</span>` : '';
+          const slot = AUDIT_SLOTS[ind.id] ? `<span style="font-size:9px;color:rgba(255,255,255,0.65);font-weight:500;margin-right:4px;white-space:nowrap;">${AUDIT_SLOTS[ind.id]}</span>` : '';
           html += `<div class="nav-item nav-indicateur" data-anchor="${ind.id}" data-ind-id="${ind.id}" data-search="${ind.numero} ${ind.titre} ${ind.statut}">
-        Ind. ${ind.numero} ${badge(ind.statut)}${todoFlag}
+        ${slot}Ind. ${ind.numero} ${badge(ind.statut)}${todoFlag}
       </div>`;
         });
         html += `</div>`;
