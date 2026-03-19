@@ -1794,8 +1794,8 @@
               preparation_procedures: "Recueil des besoins spécifiques par questionnaire initial, accompagnement individuel par formateur dédié, scénario pédagogique adapté, et évaluations à chaud et à froid pour mesurer la satisfaction et la progression.",
               preparation_preuves: [
                 "Fiche apprenant — Analyse des besoins du bénéficiaire",
-                "Questionnaire d'évaluation à chaud — Logic Pro [https://airtable.com/app0QkkgsImb8jweW/pagIdHmkXDYk63Esq/rec0cXOieohs6s0wo?home=pagTH1dpiWH2FSRNW]",
-                "Questionnaire d'évaluation à froid — Logic Pro [https://airtable.com/app0QkkgsImb8jweW/pagIdHmkXDYk63Esq/rec0cXOieohs6s0wo?home=pagz8cfyjV9RGzcb5]",
+                "Questionnaire d'évaluation à chaud bénéficiaire — Logic Pro [https://airtable.com/app0QkkgsImb8jweW/pagIdHmkXDYk63Esq/rec0cXOieohs6s0wo?home=pagTH1dpiWH2FSRNW]",
+                "Questionnaire d'évaluation à froid bénéficiaire — Logic Pro [https://airtable.com/app0QkkgsImb8jweW/pagIdHmkXDYk63Esq/rec0cXOieohs6s0wo?home=pagz8cfyjV9RGzcb5]",
                 "Déroulés pédagogiques [https://drive.google.com/drive/folders/1Y8yI_haa7uYJRNpgf60JoWzSWduldWy_]"
               ],
               pieces_jointes: []
@@ -1825,8 +1825,8 @@
               preparation_procedures: "Évaluation de l'atteinte des objectifs par quizz d'évaluation finale en fin de formation, complété par un questionnaire d'évaluation à froid mesurant la satisfaction et le transfert des compétences.",
               preparation_preuves: [
                 "Quiz d'évaluation finale",
-                "Questionnaire d'évaluation à chaud — Logic Pro [https://airtable.com/app0QkkgsImb8jweW/pagIdHmkXDYk63Esq/rec0cXOieohs6s0wo?home=pagTH1dpiWH2FSRNW]",
-                "Questionnaire d'évaluation à froid — Logic Pro [https://airtable.com/app0QkkgsImb8jweW/pagIdHmkXDYk63Esq/rec0cXOieohs6s0wo?home=pagz8cfyjV9RGzcb5]"
+                "Questionnaire d'évaluation à chaud bénéficiaire — Logic Pro [https://airtable.com/app0QkkgsImb8jweW/pagIdHmkXDYk63Esq/rec0cXOieohs6s0wo?home=pagTH1dpiWH2FSRNW]",
+                "Questionnaire d'évaluation à froid bénéficiaire — Logic Pro [https://airtable.com/app0QkkgsImb8jweW/pagIdHmkXDYk63Esq/rec0cXOieohs6s0wo?home=pagz8cfyjV9RGzcb5]"
               ],
               pieces_jointes: []
             },
@@ -2440,7 +2440,7 @@
             {
               id: "i30", numero: "30",
               titre: "Recueil des appréciations des parties prenantes",
-              statut: "conforme", todo: true,
+              statut: "conforme",
               objectif: "Le prestataire recueille les appréciations des parties prenantes.",
               exigences: [
                 "Enquêtes de satisfaction réalisées auprès des apprenants",
@@ -2463,11 +2463,15 @@
               ], procedures: "Recueil auprès des bénéficiaires, équipe pédagogique et financeurs",
               actions: ["Maintenir la conformité — Continuer le recueil auprès des bénéficiaires, équipe pédagogique et financeurs"],
               notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu. Les parties prenantes identifiées sont : Bénéficiaires, Équipe pédagogique, financeurs. L'organisme n'a pas contractualisé avec les entreprises.", references: ["RNQ V9 2024 – Indicateur 30"],
-              preparation_procedures: "Recueil systématique auprès des trois parties prenantes identifiées : bénéficiaires (questionnaires à chaud et à froid), équipe pédagogique (questionnaire bilan), financeurs (recueil satisfaction AFDAS). Pas de contractualisation avec les entreprises.",
+              preparation_procedures: "Trois parties prenantes identifiées font l'objet d'un recueil systématique :\n\n• Bénéficiaires — Questionnaires à chaud et à froid envoyés via le CRM Airtable/Make. Deux relances automatisées sont déclenchées en complément de l'envoi initial. Aliénor HENNEQUIN assure un suivi humain en parallèle. La complétion est consultable et pilotable directement dans Airtable.\n\n• Équipe pédagogique — Questionnaire bilan formateur après chaque formation.\n\n• Financeurs — L'AFDAS, financeur unique, reçoit un Google Form par email. Le process est différencié des apprenants et géré indépendamment.\n\nNote : ENEART ne contractualise pas directement avec les entreprises.",
               preparation_preuves: [
-                "Modèles de questionnaires d'évaluation à chaud et à froid",
-                "Modèle de questionnaire bilan équipe pédagogique",
-                "Preuve de recueil satisfaction financeur (anonymisée)"
+                "Questionnaire d'évaluation à chaud bénéficiaire — Logic Pro [https://airtable.com/app0QkkgsImb8jweW/pagIdHmkXDYk63Esq/rec0cXOieohs6s0wo?home=pagTH1dpiWH2FSRNW]",
+                "Questionnaire d'évaluation à froid bénéficiaire — Logic Pro [https://airtable.com/app0QkkgsImb8jweW/pagIdHmkXDYk63Esq/rec0cXOieohs6s0wo?home=pagz8cfyjV9RGzcb5]",
+                "Bilan formateur",
+                "Google Form satisfaction AFDAS",
+                "Réponses AFDAS",
+                "Mail d'envoi AFDAS",
+                "Relance AFDAS"
               ],
               pieces_jointes: []
             },
@@ -2999,6 +3003,57 @@
             </a>
           </div>`;
         }
+        if (/^Google Form satisfaction AFDAS$/i.test(pt)) {
+          return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
+            <div class="proof-info">
+              <i class="fas fa-file-alt" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
+              <span>${pt}</span>
+            </div>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfRZ-YYOhgb9uekLGtZ90caVfzwXZYeb6y8WHL7lNniApHcrw/viewform" target="_blank" rel="noopener">
+              <img src="images/Google form afdas.png" alt="Google Form satisfaction AFDAS" style="width:100%;max-width:680px;border-radius:10px;border:1px solid var(--c-border);box-shadow:0 2px 12px rgba(0,0,0,.10);cursor:pointer;">
+            </a>
+          </div>`;
+        }
+        if (/^Réponses AFDAS$/i.test(pt)) {
+          return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
+            <div class="proof-info">
+              <i class="fas fa-table" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
+              <span>${pt}</span>
+            </div>
+            <a href="https://docs.google.com/spreadsheets/d/1ZJPgm4Dy9MuuyXGuckcELl-k8E0GQO6omokC0VnPMpI/edit?resourcekey=&gid=102820649#gid=102820649" target="_blank" rel="noopener">
+              <img src="images/Réponse AFDAS.png" alt="Réponses AFDAS" style="width:100%;max-width:680px;border-radius:10px;border:1px solid var(--c-border);box-shadow:0 2px 12px rgba(0,0,0,.10);cursor:pointer;">
+            </a>
+          </div>`;
+        }
+        if (/^Mail d'envoi AFDAS$/i.test(pt)) {
+          return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
+            <div class="proof-info">
+              <i class="fas fa-envelope" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
+              <span>${pt}</span>
+            </div>
+            <img src="images/Mail AFDAS.png" alt="Mail d'envoi AFDAS" style="width:100%;max-width:680px;border-radius:10px;border:1px solid var(--c-border);box-shadow:0 2px 12px rgba(0,0,0,.10);">
+          </div>`;
+        }
+        if (/^Relance AFDAS$/i.test(pt)) {
+          return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
+            <div class="proof-info">
+              <i class="fas fa-redo" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
+              <span>${pt}</span>
+            </div>
+            <img src="images/Relance AFDAS.png" alt="Relance AFDAS" style="width:100%;max-width:680px;border-radius:10px;border:1px solid var(--c-border);box-shadow:0 2px 12px rgba(0,0,0,.10);">
+          </div>`;
+        }
+        if (/^Bilan formateur$/i.test(pt)) {
+          return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
+            <div class="proof-info">
+              <i class="fas fa-chalkboard-teacher" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
+              <span>${pt}</span>
+            </div>
+            <a href="https://airtable.com/app0QkkgsImb8jweW/pagcEXKNVFp35jIW2" target="_blank" rel="noopener">
+              <img src="images/bilan-formateur.png" alt="Bilan formateur" style="width:100%;max-width:680px;border-radius:10px;border:1px solid var(--c-border);box-shadow:0 2px 12px rgba(0,0,0,.10);cursor:pointer;">
+            </a>
+          </div>`;
+        }
         if (/^Quiz d'évaluation finale$/i.test(pt)) {
           return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
             <div class="proof-info">
@@ -3194,7 +3249,7 @@
 
     <div class="ind-section" style="margin-bottom:12px">
       <div class="ind-section-label" style="font-size:10px">Procédures / Modes opératoires</div>
-      <p style="font-size:13px;color:${ind.preparation_procedures && ind.preparation_procedures !== 'À compléter' ? 'var(--c-text)' : 'var(--c-text-muted)'}">${ind.preparation_procedures || 'À compléter'}</p>
+      <p style="font-size:13px;color:${ind.preparation_procedures && ind.preparation_procedures !== 'À compléter' ? 'var(--c-text)' : 'var(--c-text-muted)'}">${(ind.preparation_procedures || 'À compléter').replace(/\n/g, '<br>')}</p>
     </div>
 
     <div class="ind-section" style="margin-bottom:12px">
