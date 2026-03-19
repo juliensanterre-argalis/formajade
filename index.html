@@ -1658,7 +1658,7 @@
               notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 6"],
               preparation_procedures: "Élaboration de déroulés pédagogiques avec modules cohérents, utilisation du logiciel interactif Prezi pour les contenus, et quizz d'évaluation finale pour valider l'atteinte des objectifs.",
               preparation_preuves: [
-                "Scénarios pédagogiques [https://drive.google.com/drive/folders/1Y8yI_haa7uYJRNpgf60JoWzSWduldWy_]",
+                "Déroulés pédagogiques [https://drive.google.com/drive/folders/1Y8yI_haa7uYJRNpgf60JoWzSWduldWy_]",
                 "Logiciel interactif Prezi",
                 "Quiz d'évaluation finale — Logic Pro"
               ],
@@ -1796,7 +1796,7 @@
                 "Fiche apprenant — Analyse des besoins du bénéficiaire",
                 "Questionnaire d'évaluation à chaud — Logic Pro [https://airtable.com/app0QkkgsImb8jweW/pagIdHmkXDYk63Esq/rec0cXOieohs6s0wo?home=pagTH1dpiWH2FSRNW]",
                 "Questionnaire d'évaluation à froid — Logic Pro [https://airtable.com/app0QkkgsImb8jweW/pagIdHmkXDYk63Esq/rec0cXOieohs6s0wo?home=pagz8cfyjV9RGzcb5]",
-                "Scénarios pédagogiques [https://drive.google.com/drive/folders/1Y8yI_haa7uYJRNpgf60JoWzSWduldWy_]"
+                "Déroulés pédagogiques [https://drive.google.com/drive/folders/1Y8yI_haa7uYJRNpgf60JoWzSWduldWy_]"
               ],
               pieces_jointes: []
             },
@@ -2833,7 +2833,7 @@
         if (/^Outil de gestion — Suivi évaluation bénéficiaire \(ind8\)$/i.test(pt)) {
           return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
             <div class="proof-info">
-              <span style="font-size:18px;">📊</span>
+              <i class="fas fa-chart-bar" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
               <span>${pt}</span>
             </div>
             <a href="https://airtable.com/app0QkkgsImb8jweW/pag5zorBSic66k9Tv?7XALt=sfsek3VB8loOYknUh" target="_blank" rel="noopener">
@@ -2894,7 +2894,7 @@
         if (/^Dossier apprenant Google Drive$/i.test(pt)) {
           return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
             <div class="proof-info">
-              <span style="font-size:18px;">📁</span>
+              <i class="fas fa-folder-open" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
               <span>${pt}</span>
             </div>
             <a href="https://drive.google.com/drive/folders/1Mz191uWBpFJrjo6lqSXC6v56vnHhalN4?usp=drive_link" target="_blank" rel="noopener">
@@ -2905,7 +2905,7 @@
         if (/^Tableau de bord intervenant$/i.test(pt)) {
           return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
             <div class="proof-info">
-              <span style="font-size:18px;">📊</span>
+              <i class="fas fa-chart-bar" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
               <span>${pt}</span>
             </div>
             <a href="https://airtable.com/app0QkkgsImb8jweW/pagI8MXqWLG3dp9km?x1Mwi=sfskVTGWvFYantnT2" target="_blank" rel="noopener">
@@ -2916,7 +2916,7 @@
         if (/^Plan d'action et suivi amélioration continue$/i.test(pt)) {
           return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
             <div class="proof-info">
-              <span style="font-size:18px;">🎯</span>
+              <i class="fas fa-bullseye" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
               <span>${pt}</span>
             </div>
             <a href="https://docs.google.com/spreadsheets/d/17Gr6_Log2I6tTaCQU7p5ry_aJOYJ7mhD8na-KIxsg5I/edit?gid=1920628559#gid=1920628559" target="_blank" rel="noopener">
@@ -2927,7 +2927,7 @@
         if (/^Suivi des aléas, réclamations et difficultés$/i.test(pt)) {
           return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
             <div class="proof-info">
-              <span style="font-size:18px;">📋</span>
+              <i class="fas fa-clipboard-list" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
               <span>${pt}</span>
             </div>
             <a href="https://docs.google.com/spreadsheets/d/17Gr6_Log2I6tTaCQU7p5ry_aJOYJ7mhD8na-KIxsg5I/edit?gid=1920628559#gid=1920628559" target="_blank" rel="noopener">
@@ -2938,7 +2938,7 @@
         if (/^Preuve de contact AGEFIPH$/i.test(pt)) {
           return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
             <div class="proof-info">
-              <span style="font-size:18px;">📧</span>
+              <i class="fas fa-envelope" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
               <span>${pt}</span>
             </div>
             <img src="images/Preuve de contact agefiph.png" alt="Preuve de contact AGEFIPH" style="width:100%;max-width:680px;border-radius:10px;border:1px solid var(--c-border);box-shadow:0 2px 12px rgba(0,0,0,.10);">
@@ -2947,7 +2947,7 @@
         if (/^Tableau de suivi de veille$/i.test(pt)) {
           return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
             <div class="proof-info">
-              <span style="font-size:18px;">🔍</span>
+              <i class="fas fa-search" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
               <span>${pt}</span>
             </div>
             <a href="https://docs.google.com/spreadsheets/d/1_HjeBll5Uw2UopJLlMeUwA71NM2kOzfvWCdx382YQJs/edit?gid=902407537#gid=902407537" target="_blank" rel="noopener">
@@ -2958,7 +2958,7 @@
         if (/^Contrat formateur$/i.test(pt)) {
           return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
             <div class="proof-info">
-              <span style="font-size:18px;">📝</span>
+              <i class="fas fa-file-contract" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
               <span>${pt}</span>
             </div>
             <a href="https://airtable.com/app0QkkgsImb8jweW/pagVjidVAcgji8MOQ/rec2pXbOwWTgwC9Q9?x1Mwi=sfskVTGWvFYantnT2&home=pagI8MXqWLG3dp9km" target="_blank" rel="noopener">
@@ -2969,7 +2969,7 @@
         if (/^Charte éthique formateur$/i.test(pt)) {
           return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
             <div class="proof-info">
-              <span style="font-size:18px;">🤝</span>
+              <i class="fas fa-handshake" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
               <span>${pt}</span>
             </div>
             <a href="https://airtable.com/app0QkkgsImb8jweW/pagVjidVAcgji8MOQ/rec2pXbOwWTgwC9Q9?x1Mwi=sfskVTGWvFYantnT2&home=pagI8MXqWLG3dp9km" target="_blank" rel="noopener">
@@ -2980,7 +2980,7 @@
         if (/^CV formateur$/i.test(pt)) {
           return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
             <div class="proof-info">
-              <span style="font-size:18px;">👤</span>
+              <i class="fas fa-user" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
               <span>${pt}</span>
             </div>
             <a href="https://airtable.com/app0QkkgsImb8jweW/pagVjidVAcgji8MOQ/recCUJZqV7qalRPJL?x1Mwi=sfskVTGWvFYantnT2&home=pagI8MXqWLG3dp9km" target="_blank" rel="noopener">
@@ -2991,7 +2991,7 @@
         if (/^Évaluation formateur — Logic Pro$/i.test(pt)) {
           return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
             <div class="proof-info">
-              <span style="font-size:18px;">⭐</span>
+              <i class="fas fa-star" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
               <span>${pt}</span>
             </div>
             <a href="https://airtable.com/app0QkkgsImb8jweW/pagVjidVAcgji8MOQ/recCUJZqV7qalRPJL?x1Mwi=sfskVTGWvFYantnT2&home=pagI8MXqWLG3dp9km" target="_blank" rel="noopener">
@@ -3002,7 +3002,7 @@
         if (/^Quiz d'évaluation finale — Logic Pro$/i.test(pt)) {
           return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
             <div class="proof-info">
-              <span style="font-size:18px;">✅</span>
+              <i class="fas fa-check-circle" style="font-size:16px;color:#16a34a;width:20px;text-align:center;flex-shrink:0;"></i>
               <span>${pt}</span>
             </div>
             <a href="https://airtable.com/app0QkkgsImb8jweW/pagmcCKeZoRDJCQ2b/recCl0ZfptShgXUsM?7XALt=sfsek3VB8loOYknUh&home=pag5zorBSic66k9Tv" target="_blank" rel="noopener">
@@ -3013,7 +3013,7 @@
         if (/^Fiche apprenant — Analyse des besoins du bénéficiaire$/i.test(pt)) {
           return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
             <div class="proof-info">
-              <span style="font-size:18px;">📋</span>
+              <i class="fas fa-clipboard-list" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
               <span>${pt}</span>
             </div>
             <a href="https://airtable.com/app0QkkgsImb8jweW/pagHbWoyCdBEV4WZO/reczsI9EJMbV7yfO7?52ao7=sfsQkpjXtixYEhpAt&home=pagSKhklwWTpIh5Vp" target="_blank" rel="noopener">
@@ -3024,7 +3024,7 @@
         if (/^Indicateurs de résultats en ligne$/i.test(pt)) {
           return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
             <div class="proof-info">
-              <span style="font-size:18px;">📊</span>
+              <i class="fas fa-chart-bar" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
               <span>${pt}</span>
             </div>
             <a href="images/Indicateur de resultat en ligne.png" target="_blank" rel="noopener">
@@ -3045,7 +3045,7 @@
           const isDrive = url.includes('drive.google.com');
           const isAnchor = url.startsWith('#');
           const isPdf = url.startsWith('documents/');
-          const icon = isDrive ? '📁' : isAnchor ? '📋' : isPdf ? '📄' : '🔗';
+          const iconClass = isDrive ? 'fas fa-folder-open' : isAnchor ? 'fas fa-external-link-alt' : isPdf ? 'fas fa-file-pdf' : 'fas fa-link';
           const btnLabel = isDrive ? 'Drive' : isAnchor ? 'Voir' : isPdf ? 'PDF' : 'Web';
           const anchorId = isAnchor ? url.slice(1) : null;
           const btnHtml = isAnchor
@@ -3053,7 +3053,7 @@
             : `<a href="${url}" target="_blank" rel="noopener" class="btn-action ${isPdf ? 'pdf' : 'web'}"><i class="fas fa-${isPdf ? 'file-pdf' : 'external-link-alt'}"></i> ${btnLabel}</a>`;
           return `<div class="proof-action-row">
             <div class="proof-info">
-              <span style="font-size:18px;">${icon}</span>
+              <i class="${iconClass}" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
               <span>${label}</span>
             </div>
             <div class="proof-actions">
@@ -3062,7 +3062,7 @@
           </div>`;
         }
         return `<div class="proof-card">
-          <span class="proof-icon">📄</span>
+          <i class="fas fa-file-alt proof-icon" style="font-size:15px;color:var(--c-primary);"></i>
           <span class="proof-text">${p}</span>
         </div>`;
       }
@@ -3074,6 +3074,7 @@
       const piecesJointes = ind.pieces_jointes.length
         ? ind.pieces_jointes.map(f => `<li><a href="${f}" target="_blank">📎 ${f}</a></li>`).join('')
         : '<li style="color:var(--c-text-muted)">Aucune pièce jointe</li>';
+
 
       const prepPreuves = ind.preparation_preuves && ind.preparation_preuves.length
         ? `<div class="preuves-grid">${ind.preparation_preuves.map(renderProofItem).join('')}</div>`
@@ -3581,7 +3582,7 @@
 
 <!--REGISTRE QUALITÉ -->
 <section id="registreQualite">
-  <div class="section-title"><div class="section-icon">📋</div>Registre qualité</div>
+  <div class="section-title"><div class="section-icon"><i class="fas fa-clipboard-list"></i></div>Registre qualité</div>
   
   <!-- Presentation Box -->
   <div class="card" style="border-left:4px solid var(--c-primary);background:var(--c-secondary); margin-bottom: 24px;">
@@ -4543,7 +4544,7 @@
       </a>
     </div>
     <div style="margin-top:16px;padding:16px 20px;background:linear-gradient(135deg,rgba(0,106,99,.08),rgba(0,106,99,.15));border-radius:12px;border:1px solid rgba(0,106,99,.2)">
-      <p style="font-size:14px;font-weight:700;color:var(--c-primary);margin:0">✅ ${d.audit.conclusion.avis}</p>
+      <p style="font-size:14px;font-weight:700;color:var(--c-primary);margin:0"><i class="fas fa-check-circle" style="color:#16a34a;margin-right:8px;"></i>${d.audit.conclusion.avis}</p>
     </div>
   </div>
 </section>
@@ -4737,7 +4738,7 @@ ${buildIndNavBar()}
   <div class="nav-item" data-anchor="kpi">${SVG.chart} Chiffres clés</div>
   <div class="nav-item" data-anchor="organigramme">${SVG.users} Organigramme équipe</div>
   <div class="nav-item nav-critere" data-group="registreQualite" data-anchor="registreQualite">
-    <span>📋 Registre qualité</span>
+    <span><i class="fas fa-clipboard-list" style="margin-right:6px;"></i>Registre qualité</span>
     <span class="chevron open" id="chev-registreQualite">▶</span>
   </div>
   <div class="nav-group" id="group-registreQualite">
