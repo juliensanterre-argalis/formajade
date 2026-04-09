@@ -20,7 +20,7 @@ jobs:
           server: app-92d3669e-a5f0-4434-92f1-032e80ba9733-fsbucket.services.clever-cloud.com
           username: user92d3669e
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: /qualiopi/eneart/
+          server-dir: /qualiopi/formajade/
           local-dir: ./
           exclude: |
             **/.git*

@@ -4,8 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <!-- Test de déploiement automatique via GitHub Actions -->
-  <title>Roadbook Qualiopi — ENEART</title>
+  <title>Roadbook Qualiopi — FORMAJADE</title>
   <link rel="icon" type="image/png" href="images/favicon.png">
   <!-- Polices Argalis -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1297,7 +1296,7 @@
             src="https://github.com/danyvarlet/argalis_assets/blob/d5f767e8967b95605861ecf236c9405cf6b0041e/logo_argalis_blanc.png?raw=true"
             alt="Argalis" style="width:26px;height:26px;object-fit:contain" onerror="this.parentElement.innerHTML='A'">
         </div>
-        <div class="logo-text">Roadbook ENEART</div>
+        <div class="logo-text">Roadbook FORMAJADE</div>
       </div>
       <input type="search" id="sidebar-search" placeholder="Rechercher un indicateur…" aria-label="Rechercher">
       <div id="sidebar-actions">
@@ -1377,91 +1376,84 @@
     // ─── DATA (RNQ V9 — Janvier 2024) ──────────────────────────────────────────
     const ROADBOOK_DATA = {
       of: {
-        nom: "ENEART SAS", siret: "920 987 898 00037", adresse: "5 impasse de la colombette, 31000 Toulouse",
-        telephone: "+33(0)762 700 588", email: "jerome.dupouy@eneart.app", site_web: "https://eneart.fr",
-        responsable: "Jérôme DUPOUY — Fondateur & Directeur pédagogique", referent_qualite: "Jérôme DUPOUY",
-        referent_handicap: "Jérôme DUPOUY",
-        nda: "76311184531", capital: "3 000 €", rcs: "Cahors B 920 987 898",
-        effectif: "Interne : 1 / Externe : 30", chiffre_affaires: "605 K€ (2025)",
-        perimetre: "Actions de Formation (AF)",
-        certifications: ["Qualiopi — Certificat n°FR083329-1 délivré par ICPF"],
-        domaines: ["Industrie musicale", "Développement de projet musical", "Booking / Diffusion de spectacles", "Montage vidéo (DaVinci Resolve)"],
-        modalites: ["100% distanciel — Visio-conférence synchrone + accès e-learning"],
-        publics: ["Intermittents du spectacle", "Artistes", "Chargés de diffusion", "Indépendants de la culture"],
-        financements: ["AFDAS", "OPCO"],
-        sites: []
+        nom: "FORMAJADE", siret: "[SIRET]", adresse: "36 bis, avenue des Frères Lumières, PA de la Guerche, 44250 St Brévin les Pins",
+        telephone: "06 52 49 94 84 / 02 40 27 04 62", email: "frederic.morvan@formajade.fr", site_web: "https://www.formajade.fr",
+        responsable: "Frédéric Morvan — Dirigeant", referent_qualite: "David Robion — Responsable pédagogique & Référent qualité",
+        referent_handicap: "David Robion — Référent handicap",
+        nda: "52 44 008054 44", capital: "[CAPITAL]", rcs: "[RCS]",
+        effectif: "4 salariés (3 formateurs salariés + 1 sous-traitant)", chiffre_affaires: "[CA]",
+        perimetre: "Actions de formation (AF) — Formation continue uniquement. Pas de VAE, BC, alternance ni FIST.",
+        certifications: ["Qualiopi — Actions de formation"],
+        domaines: ["Sécurité incendie (30%)", "Habilitation électrique (30%)", "Secourisme / SST (25%)", "Gestes et Postures", "Engins de conduite", "Cuisine collective", "Risques technologiques et chimiques", "Risques Psychosociaux", "Qualité de vie au travail", "Prévention"],
+        modalites: ["Présentiel en inter / intra", "Formation en situation de travail (non applicable)"],
+        publics: ["Salariés d'entreprises", "Publics professionnels"],
+        financements: ["OPCO", "Plan de développement des compétences", "Autofinancement"],
+        sites: ["36 bis, avenue des Frères Lumières, PA de la Guerche, 44250 St Brévin les Pins", "Locaux des clients", "Casino de St Brévin (exceptionnel)"]
       },
       kpi: {
-        stagiaires_2025: "121", stagiaires_lifetime: "210", reinscriptions: "23",
-        taux_fidelisation: "35%", taux_satisfaction: "4,92/5",
-        taux_reussite: "100%", abandon: "0"
+        stagiaires_2025: "—", stagiaires_lifetime: "—", reinscriptions: "—",
+        taux_fidelisation: "—", taux_satisfaction: "4,6 à 5/5",
+        taux_reussite: "100%", abandon: "0%"
       },
       audit: {
-        date: "2024 (audit de surveillance)", auditeur: "Youssoupha LO", type: "Audit de surveillance",
-        resultat_global: "Avis favorable au maintien de la certification Qualiopi<br><br>1 NCm notifiée (Ind.8),<br>plan d'actions correctives transmis le 09/12/2024",
+        date: "22-23 août 2024", auditeur: "Maïa DAGORNE", type: "Renouvellement",
+        numero_rapport: "RNCQ-0007-08-2024_1", organisme_certification: "I.Cert",
+        date_envoi_rapport: "20/09/2024",
+        resultat_global: "Renouvellement — Aucune non-conformité. Tous les indicateurs audités sont conformes.",
         observations: [
-          { indicateur: "Ind. 1", constat: "Conforme — Information publique complète sur les prestations.", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 2", constat: "Conforme — Indicateurs de résultats diffusés et accessibles.", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 3", constat: "Non applicable — L'organisme ne dispense pas de formation certifiante.", statut: "non_applicable", action: "Confirmer la non-applicabilité" },
-          { indicateur: "Ind. 4", constat: "Conforme — Délais d'accès et tarifs affichés, analyse des besoins réalisée.", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 5", constat: "Conforme — Objectifs opérationnels définis pour chaque formation.", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 6", constat: "Conforme — Contenus et modalités conformes (Prezi, quizz).", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 7", constat: "Non applicable — L'organisme ne dispense pas de formation certifiante.", statut: "non_applicable", action: "Confirmer la non-applicabilité" },
-          { indicateur: "Ind. 8", constat: "Conforme — NCm traitée 09/12/2024. Prérequis et positionnement vérifiés.", statut: "warning", action: "Vérifier la levée de la NCm à l'audit suivant" },
-          { indicateur: "Ind. 9", constat: "Conforme — Règlement intérieur, livret d'accueil, CGV diffusés.", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 10", constat: "Conforme — Adaptation de la prestation, accompagnement et suivi.", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 11", constat: "Conforme — Évaluation finale et questionnaire à froid réalisés.", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 12", constat: "Conforme — Procédure de gestion en cas de décrochage. 0 abandon.", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 13-16", constat: "Non applicables — Pas de formation en alternance ni certifiante.", statut: "non_applicable", action: "Confirmer la non-applicabilité" },
-          { indicateur: "Ind. 17", constat: "Conforme — Moyens humains (CV formateurs) et techniques (Zoom, Google Workspace, Edusign, LMS).", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 18", constat: "Conforme — Organigramme fonctionnel et tableau de bord de coordination.", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 19", constat: "Conforme — PREZI, Google Drive, supports cours, exercices vidéos. Assistance technique conforme (art. D.6313-3-1).", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 20", constat: "Conforme — Référents pédagogique et handicap désignés.", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 21", constat: "Conforme — Charte éthique, contrats de mission, CV formateurs vérifiés.", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 22", constat: "Conforme — Formations suivies (droit d'auteur, Producteur à succès) et prévue (comptabilité).", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 23", constat: "Conforme — Veille via Digiforma, AFDAS, LEGIFRANCE, Formalert, ICPF.", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 24", constat: "Conforme — Veille sectorielle Instagram, Youtube, Comcom.fr.", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 25", constat: "Conforme — Veille pédagogique Digiforma, Formalert, Edusign, ChatGPT.", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 26", constat: "Conforme — Réseaux handicap (AGEFIPH, AGEFOS PME, OPCALIA, Cap Emploi), process PSH.", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 27", constat: "Conforme — Chartes d'engagement qualité et éthique signées par les formateurs.", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 28-29", constat: "Non applicables — Pas de FEST ni de formation en alternance.", statut: "non_applicable", action: "Confirmer la non-applicabilité" },
-          { indicateur: "Ind. 30", constat: "Conforme — Recueil auprès des bénéficiaires, équipe pédagogique et financeurs (AFDAS).", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 31", constat: "Conforme — Circuit réclamation en annexe du règlement intérieur + page site internet.", statut: "conforme", action: "Maintenir la conformité" },
-          { indicateur: "Ind. 32", constat: "Conforme — Questionnaire centralisé, modules bonus, tableau de suivi, questionnaire ludique.", statut: "conforme", action: "Maintenir la conformité" }
+          { indicateur: "Ind. 1", constat: "Formations disponibles sur le site internet. Accessibilité handicap communiquée via logo 'Handicap Repères validé'. Programmes transmis sur demande avec tous les éléments requis.", statut: "conforme", action: "—" },
+          { indicateur: "Ind. 2", constat: "Indicateurs de résultats disponibles sur le site (formajade.fr/pdf/1-5.pdf), mis à jour tous les semestres par thématique. Satisfaction 4,6-5/5, rupture 0%, certification 100%.", statut: "conforme", action: "—" },
+          { indicateur: "Ind. 3", constat: "Sans objet — FORMAJADE ne dispense pas de BC, VAE, CFA ni formation en alternance.", statut: "so", action: "—" },
+          { indicateur: "Ind. 4", constat: "Analyse des besoins formalisée via fiche dans Argalis avant chaque formation. Prise en compte des contraintes réglementaires et situations de handicap.", statut: "conforme", action: "—" },
+          { indicateur: "Ind. 5", constat: "Objectifs opérationnels et évaluables définis dans chaque programme de formation. Bien formulés de façon opérationnelle.", statut: "conforme", action: "—" },
+          { indicateur: "Ind. 6", constat: "Synopsis systématiquement établi pour chaque formation. Contenu construit à partir des documents INRS. Déroulé pédagogique détaillé.", statut: "conforme", action: "—" },
+          { indicateur: "Ind. 7", constat: "Sans objet — Indicateur spécifique BC/VAE/CFA, non applicable pour FORMAJADE.", statut: "so", action: "—" },
+          { indicateur: "Ind. 8", constat: "Prérequis vérifiés avant inscription. Autoévaluation en début de formation via QR code. Absence de prérequis mentionnée si applicable.", statut: "conforme", action: "—" },
+          { indicateur: "Ind. 9", constat: "Convocation avec QR code donnant accès à l'émargement, questionnaire d'évaluation, règlement intérieur, convention et programme.", statut: "conforme", action: "—" },
+          { indicateur: "Ind. 10", constat: "Synopsis définit les outils et l'accompagnement prévu. Supports et outils disponibles pour toutes les formations.", statut: "conforme", action: "—" },
+          { indicateur: "Ind. 11", constat: "Évaluation en fin de formation via QR code. Autoévaluation en début et fin permettant de mesurer l'atteinte des objectifs.", statut: "conforme", action: "—" },
+          { indicateur: "Ind. 12", constat: "Taux de rupture 0%. Procédure PRG3 de prévention et gestion des ruptures. Journée replanifiée en cas d'absence.", statut: "conforme", action: "—" },
+          { indicateur: "Ind. 13-16", constat: "Sans objet — Indicateurs spécifiques BC, VAE, CFA et alternance, non applicables pour FORMAJADE.", statut: "so", action: "—" },
+          { indicateur: "Ind. 17", constat: "Organigramme à jour. Liste des formateurs dans Argalis. Formations en locaux clients. Document unique, registre sécurité et personnel disponibles. Double sauvegarde données.", statut: "conforme", action: "—" },
+          { indicateur: "Ind. 18", constat: "Thématiques renseignées par formateur dans Argalis. Affectation mission uniquement si formateur habilité. Planning par formateur visible sous Argalis.", statut: "conforme", action: "—" },
+          { indicateur: "Ind. 19", constat: "Attestation de présence, support stagiaire et ressources complémentaires remis systématiquement en fin de formation.", statut: "conforme", action: "—" },
+          { indicateur: "Ind. 20", constat: "Sans objet — Indicateur spécifique CFA, non applicable pour FORMAJADE.", statut: "so", action: "—" },
+          { indicateur: "Ind. 21", constat: "Procédures PRG3/PRG4 RH pour sélection et validation des compétences formateurs. Entretiens professionnels tous les 2 ans. Alertes dans Argalis pour habilitations à renouveler.", statut: "conforme", action: "—" },
+          { indicateur: "Ind. 22", constat: "Besoins en formation identifiés lors des entretiens professionnels. Toutes les formations suivies enregistrées dans Argalis avec alertes pour dates de validité.", statut: "conforme", action: "—" },
+          { indicateur: "Ind. 23", constat: "M. Robion en charge de la veille légale et réglementaire. Sources : OPCO, Centre info, Gref de Bretagne. Veille diffusée aux formateurs et administratifs.", statut: "conforme", action: "—" },
+          { indicateur: "Ind. 24", constat: "Veille sur les évolutions des compétences, métiers et emplois assurée par MM. Robion et Morvan. Sources : INRS, CARSAT, ANACT (procédure PRG7). Exemples : réalité augmentée pour formations incendie, escape game pour secouristes.", statut: "conforme", action: "—" },
+          { indicateur: "Ind. 25", constat: "Veille sur les innovations pédagogiques et technologiques assurée par MM. Robion et Morvan (procédure PRG7). Exemples : reformulation référentiel SST janv. 2024, mise à jour vidéos formations SST INRS du 01/07/24.", statut: "conforme", action: "—" },
+          { indicateur: "Ind. 26", constat: "M. Robion identifié comme interlocuteur handicap. Structures partenaires identifiées dans le RMQ. Ressources Agefiph disponibles. Formation AGEPHIP 'Référent handicap' suivie par M. Robion le 12/10/2023.", statut: "conforme", action: "—" },
+          { indicateur: "Ind. 27", constat: "Contrat de sous-traitance Ludovic Papin (formation Autorisation de conduite) mentionnant la mission et les dispositions Qualiopi. Note formateurs V7 juillet 2024. Sous-traitant certifié Qualiopi depuis février 2024.", statut: "conforme", action: "—" },
+          { indicateur: "Ind. 28-29", constat: "Sans objet — Indicateurs spécifiques CFA/apprentissage, non applicables pour FORMAJADE.", statut: "so", action: "—" },
+          { indicateur: "Ind. 30", constat: "Dispositif de collecte satisfaction en place pour toutes les parties prenantes : stagiaires (QR code), formateurs (questionnaire fin de formation), entreprises/financeurs (questionnaire avec facture + relance). Champ libre expression dans tous les outils.", statut: "conforme", action: "—" },
+          { indicateur: "Ind. 31", constat: "Enregistrement systématique des réclamations dans Argalis (3 enregistrements depuis sept 2023). Réunion qualité du 19/08/24 pour analyse des dysfonctionnements janv-août 2024. Traitement tracé et actions préventives mises en place.", statut: "conforme", action: "—" },
+          { indicateur: "Ind. 32", constat: "Réunions qualité régulières (Direction + Resp. pédagogique). Améliorations identifiées et mises en œuvre : visibilité plannings Argalis, escape game, réalité augmentée formations incendie, IA pour quiz d'évaluation. POINT FORT n°1 : démarche d'amélioration continue exemplaire.", statut: "point_fort", action: "—" }
         ],
         conditions_deroule: {
-          documents_verifies: "L'ensemble des documents en amont y compris la description de l'activité telle que défini dans l'arrêté du 31/05/2023 ont été bien vérifiés avant le début de l'audit.",
-          categories: [
-            "Catégories d'actions mises en œuvre : AF",
-            "Formations en situation de travail : non",
-            "Formation en Alternance : non",
-            "Formations certifiantes : non",
-            "Formations Présentiel/distanciel : non / oui",
-            "Formation en sous-traitance pour d'autres organismes : non",
-            "Appel à des sous-traitants : oui"
-          ],
-          deroulement: "L'audit s'est déroulé à distance en présence de M. DUPOUY dirigeant ENEART SASU et de Guillaume Lorcerie en tant que superviseur. Les outils suivants : plateforme Noé, Teams ont permis l'atteinte des objectifs de l'audit.",
-          pv: "Le déclenchement du PV d'audit s'est fait après la réunion d'ouverture correspondant à un retard de 30 minutes.",
-          echantillonnage: "L'échantillonnage a été effectué sur les formations \"Développer son projet musical\", \"Etre autonome avec Adobe première Pro\" et \"Composer et mixer avec Logic Pro\" dispensées respectivement le(s) 29/04/2024 au 11/05/2024, 26/02/2024 au 08/03/2024 et du 15/04/2024 au 26/04/2024. L'échantillonnage choisi est représentatif de l'activité de l'organisme. Les 3 types de formations échantillonnés sont les plus vendus par le prestataire depuis l'audit initial.",
-          beneficiaires: [
-            "Composer et mixer avec Logic Pro du 15/04/2024 au 26/04/2024 / Mélanie",
-            "Etre autonome avec Adobe première du Pro 26/02/24 au 08/03/2024 / Thomas E",
-            "Développer son projet musical du 29/04/2024 au 11/05/2024 / Eric Simon"
-          ],
-          cloture: "Les constats d'audit ont été présentés durant l'audit et récapitulés en réunion de clôture. Les 7 gestes pour traiter les non-conformités ont été présentés en réunion de clôture."
+          documents_verifies: "Documents administratifs consultés en amont. Erreur BPF signalée : formation certifiante mentionnée par erreur dans le BPF, déclaration émise pour corriger.",
+          categories: ["Action de formation (AF)", "Existence de sous-traitance ou portage salarial"],
+          deroulement: "Audit sur site les 22 août (après-midi) et 23 août 2024",
+          pv: "RNCQ-0007-08-2024_1 — I.Cert",
+          echantillonnage: "Formation SST (maintien/actualisation) client André Renault — 2 et 9 octobre 2024 ; Formation Équipier 1ère intervention 3h — client FC Nantes, 4 apprenants, 9 juillet 2024",
+          beneficiaires: ["André Renault (SST)", "FC Nantes (Équipier 1ère intervention)"],
+          cloture: "Rapport envoyé le 20/09/2024"
         },
         conclusion: {
-          ncm: "1 non-conformité mineure a été notifiée lors de l'audit de surveillance.",
-          programme: "Conformément au point 2.7 du programme de certification : Pour la non-conformité mineure détectée et signifiée lors de l'audit, l'organisme dispose d'un délai de 1 mois à compter du jour de l'émission du rapport pour transmettre un plan d'actions correctives et de 6 mois pour la mise en œuvre des actions correctives.",
-          plan_actions: "Un plan d'actions correctives a été transmis le 09/12/2024. Le plan d'actions a été validé puisqu'il prévoit des actions correctives pertinentes pour les non-conformités mineures dans un délai de 6 mois.",
-          verification: "La vérification de la mise en œuvre des actions correctives sera réalisée à l'audit suivant. Si une non-conformité mineure n'est pas levée à l'audit suivant, elle sera requalifiée en non-conformité majeure.",
-          avis: "L'auditeur émet un avis favorable au maintien de la certification Qualiopi sur les catégories d'actions : Actions de formation."
+          ncm: "Aucune non-conformité (mineure ou majeure). Aucun point faible.",
+          programme: "—",
+          plan_actions: "Aucun plan d'actions correctif requis",
+          verification: "—",
+          points_forts: "Point Fort n°1 (Ind. 32) : La recherche et la mise en œuvre d'actions d'amélioration sur les différents sujets consultés lors de l'audit sont notées comme point fort — aspects administratifs via Argalis, aspects pédagogiques via la réalité augmentée, aspects innovation via l'utilisation de l'IA pour la construction des quizz d'évaluation des compétences.",
+          appreciation_auditeur: "A — Confiance dans la capacité à délivrer des prestations",
+          commentaire_general: "L'organisme répond à l'ensemble des exigences du référentiel Qualiopi.",
+          avis: "Avis favorable au renouvellement de la certification Qualiopi"
         }
       },
       meta: {
         date_generation: new Date().toLocaleDateString('fr-FR'),
         version: "1.0", referentiel: "RNQ V9 — Janvier 2024",
-        auditeur_argalis: "Non renseigné", date_audit_prevu: "Non renseigné"
+        auditeur_argalis: "[À COMPLÉTER]", date_audit_prevu: "[À COMPLÉTER — prochain audit de surveillance prévu]"
       },
       criteres: [
         // ── CRITÈRE 1 ── 3 indicateurs ──────────────────────────────────────────
@@ -1474,6 +1466,7 @@
               id: "i1", numero: "1",
               titre: "Information accessible au public sur les prestations",
               statut: "conforme",
+              audit_precedent: { statut: "conforme", dossiers: "Formations disponibles sur le site internet (formajade.fr). Accessibilité handicap communiquée via logo « Handicap Repères validé » et coordonnées du référent. Programmes transmis sur demande avec prérequis, objectifs, durée, modalités, tarifs, contacts, méthodes pédagogiques et modalités d'évaluation.", constat: "Les documents consultés permettent de répondre à l'ensemble des éléments attendus par l'indicateur vis-à-vis de l'offre de formation." },
               objectif: "Le prestataire diffuse une information accessible au public, détaillée et vérifiable sur les prestations proposées : prérequis, objectifs, durée, modalités et délais d'accès, tarifs, contacts, méthodes mobilisées, modalités d'évaluation, accessibilité aux personnes handicapées.",
               exigences: [
                 "Information publique, détaillée et vérifiable",
@@ -1489,20 +1482,12 @@
                 "Programme détaillé de chaque formation",
                 "Informations sur l'accessibilité handicap"
               ],
-              preuves_fournies: [
-                "Preuve de diffusion = site internet eneart.fr",
-                "Mail du 14/03 : Envoi du programme Melissa",
-                "Mail du 22/03 : Envoi du programme Eric",
-                "Mail : Envoi du programme Thomas"
-              ], procedures: "Mode de formation : inter-entreprise, distanciel synchrone — Domaines de formation : Musique",
-              actions: ["Maintenir la conformité — Tenir à jour les informations sur le site eneart.fr"],
-              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 1"],
-              preparation_procedures: "Diffusion des informations via le site internet eneart.fr, envoi des programmes par mail aux bénéficiaires avant inscription. Formation inter-entreprise en distanciel synchrone dans le domaine musical.",
-              preparation_preuves: [
-                "<a href='https://eneart.fr' target='_blank' rel='noopener' style='color:var(--c-primary);font-weight:600;text-decoration:underline'>Site internet</a> avec les informations publiques",
-                "Modèle de mail d'envoi du programme de formation",
-                "Programme Post-production & Mixage avancé Pro Tools (70h)"
-              ],
+              preuves_fournies: ["Site internet formajade.fr avec offre de formation complète", "Logo « Handicap Repères validé » affiché sur le site", "Coordonnées du référent handicap (M. Robion)", "Programmes de formation transmis sur demande (prérequis, objectifs, durée, modalités, tarifs, contacts, méthodes pédagogiques, modalités d'évaluation)", "Proposition commerciale + programme formation SST — André Renault (oct. 2024)"],
+              procedures: "Audit août 2024 — CONFORME (C:1 / PF:0 / NCmin:0 / NCmaj:0)",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME. Constats auditrice : Les documents consultés permettent de répondre à l'ensemble des éléments attendus par l'indicateur vis-à-vis de l'offre de formation.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -1510,6 +1495,7 @@
               id: "i2", numero: "2",
               titre: "Indicateurs de résultats adaptés aux prestations",
               statut: "conforme",
+              audit_precedent: { statut: "conforme", dossiers: "Indicateurs disponibles sur formajade.fr/pdf/1-5.pdf, présentés par thématique pour 2024, mis à jour tous les semestres. Thématiques : Secourisme, Incendie, Habilitation électrique, Gestes et Postures, Engins de conduite.", constat: "Les indicateurs présentés sont pertinents, datés, et accessibles au public via le site internet. Taux de satisfaction 4,6 à 5/5, taux de rupture 0%, taux d'obtention de certification 100%, taux de retour des enquêtes 100%." },
               objectif: "Le prestataire diffuse des indicateurs de résultats adaptés à la nature des prestations mises en œuvre et des publics accueillis.",
               exigences: [
                 "Indicateurs de résultats publiés et accessibles",
@@ -1522,20 +1508,12 @@
                 "Taux de satisfaction, de complétion, d'insertion",
                 "Historique des résultats"
               ],
-              preuves_fournies: [
-                "Preuve de diffusion site internet eneart.fr",
-                "Vu : Taux d'atteinte des objectifs",
-                "Vu : Taux de recommandation",
-                "Vu : Note qualité formation",
-                "Vu : Pourcentage stagiaire souhaitant réutiliser la formation"
-              ], procedures: "Diffusion sur site internet eneart.fr",
-              actions: ["Maintenir la conformité — Tenir à jour les indicateurs de résultats sur le site"],
-              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 2"],
-              preparation_procedures: "Publication et mise à jour des indicateurs de résultats sur le site eneart.fr : taux d'atteinte des objectifs, taux de recommandation, note qualité, pourcentage de stagiaires souhaitant réutiliser la formation.",
-              preparation_preuves: [
-                "Indicateurs de résultats en ligne",
-                "Tableau de synthèse des résultats (taux d'atteinte, recommandation, qualité)"
-              ],
+              preuves_fournies: ["Indicateurs publiés sur formajade.fr/pdf/1-5.pdf — par thématique pour 2024, mis à jour tous les semestres", "Taux de satisfaction : 4,6 à 5/5 selon les formations", "Taux de rupture de parcours : 0%", "Taux d'obtention de la certification : 100%", "Taux de retour des enquêtes : 100%"],
+              procedures: "Audit août 2024 — CONFORME (C:1 / PF:0 / NCmin:0 / NCmaj:0)",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME. Constats auditrice : Les indicateurs présentés sont pertinents, datés, et accessibles au public via le site internet.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -1543,6 +1521,7 @@
               id: "i3", numero: "3",
               titre: "Information sur les certifications professionnelles préparées",
               statut: "non_applicable",
+              audit_precedent: { statut: "so", dossiers: "Non audité.", constat: "Sans objet — FORMAJADE ne dispense pas de prestations conduisant à une certification professionnelle." },
               objectif: "Lorsque le prestataire met en œuvre des prestations conduisant à une certification professionnelle, il informe sur les taux d'obtention des certifications préparées, les possibilités de valider un ou des blocs de compétences, ainsi que sur les équivalences, passerelles, suites de parcours et les débouchés.",
               exigences: [
                 "Taux d'obtention des certifications publiés",
@@ -1555,16 +1534,12 @@
                 "Taux de réussite aux certifications",
                 "Fiches RNCP / RS référencées"
               ],
-              preuves_fournies: [
-                "BPF 2023"
-              ], procedures: "Non applicable",
-              actions: ["Confirmer la non-applicabilité à chaque audit"],
-              notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation conduisant à une certification professionnelle.", references: ["RNQ V9 2024 – Indicateur 3"],
-              preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation conduisant à une certification professionnelle (BPF 2024).",
-              preparation_preuves: [
-                "BPF 2024",
-              ],
-              notes_nouvel_audit: "Le BPF 2025 est en cours de finalisation ; toutefois, il est précisé qu'aucune action de formation certifiante n'a été dispensée au cours de la période.",
+              preuves_fournies: [],
+              procedures: "Audit août 2024 — SANS OBJET : FORMAJADE dispense uniquement de la formation continue. Pas de VAE, BC ni certification professionnelle.",
+              actions: [],
+              notes: "Non audité — Sans objet. Périmètre FORMAJADE : AF uniquement.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             }
           ]
@@ -1580,6 +1555,7 @@
               id: "i4", numero: "4",
               titre: "Analyse du besoin du bénéficiaire",
               statut: "conforme",
+              audit_precedent: { statut: "conforme", dossiers: "Fiche d'analyse de besoins renseignée lors d'un rendez-vous personnalisé (systématique pour chaque demande entrante). Vu RMQ avec procédure d'identification des besoins. Vu logiciel Argalis qui trace tous les échanges avec le client. Vu demande de formation 2024 du client André Renault (incendie, secourisme, CSE) et fiche d'analyse pour FC Nantes (Équipier 1ère intervention — 4 apprenants, 4 juillet 2024).", constat: "Les éléments consultés permettent de s'assurer de la prise en compte des stagiaires, de leurs contraintes et éventuelles situations de handicap." },
               objectif: "Le prestataire analyse le besoin du bénéficiaire de la prestation.",
               exigences: [
                 "Processus d'analyse du besoin formalisé",
@@ -1591,17 +1567,12 @@
                 "Entretien de positionnement documenté",
                 "Questionnaire de diagnostic"
               ],
-              preuves_fournies: [
-                "Vu : Questionnaire entretien initial recueil du besoin : complété le 05/01/2024 / Thomas",
-                "Vu : Questionnaire entretien initial recueil du besoin : complété le 07/03/2024 / Eric",
-                "Vu : Echanges de mail avec Melissa et Jérôme (dirigeant)"
-              ], procedures: "Questionnaire de recueil du besoin + entretien initial — Accueil de PSH : Non",
-              actions: ["Maintenir la conformité — Continuer le recueil du besoin systématique avant chaque formation"],
-              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu. Accueil de PSH : Non.", references: ["RNQ V9 2024 – Indicateur 4"],
-              preparation_procedures: "Un processus formalisé de recueil du besoin est mis en place : chaque bénéficiaire fait l'objet d'un entretien téléphonique dédié, au cours duquel ses besoins, attentes et pré-requis techniques sont recueillis et consignés directement dans sa fiche apprenant. Cette démarche garantit une analyse individualisée avant tout démarrage de formation.",
-              preparation_preuves: [
-                "Fiche apprenant — Analyse des besoins du bénéficiaire"
-              ],
+              preuves_fournies: ["Fiche d'analyse de besoins (systématique à chaque demande entrante, via rendez-vous personnalisé)", "RMQ — Procédure d'identification des besoins", "Logiciel Argalis — traçabilité de tous les échanges clients", "Demande de formation André Renault 2024 (incendie, secourisme, CSE) + analyse Formajade transmise avec proposition commerciale", "Fiche analyse besoins — Formation Équipier 1ère intervention, FC Nantes (4 apprenants, 4 juillet 2024)"],
+              procedures: "Audit août 2024 — CONFORME (C:1 / PF:0 / NCmin:0 / NCmaj:0)\nPrise en compte des attentes, contraintes réglementaires et éventuelles situations de handicap formalisée dans la fiche d'analyse de besoins en amont.",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME. Constats auditrice : Les éléments consultés permettent de s'assurer de la prise en compte des stagiaires, de leurs contraintes et éventuelles situations de handicap.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -1609,6 +1580,7 @@
               id: "i5", numero: "5",
               titre: "Définition des objectifs opérationnels et évaluables",
               statut: "conforme",
+              audit_precedent: { statut: "conforme", dossiers: "Vu objectifs du programme « Équipier de 1ère intervention » (3h, FC Nantes) : être capable d'identifier les notions de propagation de l'incendie ; utiliser efficacement les moyens dédiés (plan d'évacuation, extincteur, réalité augmentée, bouton déclencheur).", constat: "Le programme de formation présente les objectifs, ceux-ci sont bien formulés de façon opérationnelle et évaluables." },
               objectif: "Le prestataire définit les objectifs opérationnels et évaluables de la prestation.",
               exigences: [
                 "Objectifs pédagogiques rédigés en termes de compétences",
@@ -1619,18 +1591,13 @@
                 "Programme de formation avec objectifs opérationnels rédigés en termes de compétences",
                 "Exemples d'objectifs évaluables pour chaque formation"
               ],
-              preuves_fournies: [
-                "Formulation des objectifs (sous forme de verbe d'action) dans programme de formation"
-              ], procedures: "Formulation des objectifs sous forme de verbe d'action dans les programmes de formation",
-              actions: [
-                "Maintenir la conformité — Continuer à formuler les objectifs en termes de compétences mesurables"
-              ],
-              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.",
-              references: ["RNQ V9 2024 – Indicateur 5"],
-              preparation_procedures: "Rédaction des objectifs opérationnels sous forme de verbes d'action dans chaque programme de formation, permettant une évaluation mesurable de l'atteinte des compétences.",
-              preparation_preuves: [
-                "Programme Post-production & Mixage avancé Pro Tools (70h)"
-              ],
+              preuves_fournies: ["Programme formation « Équipier de 1ère intervention » (3h, FC Nantes, 4 apprenants) avec objectifs : identifier les notions de propagation de l'incendie ; utiliser efficacement les moyens dédiés (plan évacuation, extincteur, réalité augmentée, bouton déclencheur)"],
+              procedures: "Audit août 2024 — CONFORME (C:1 / PF:0 / NCmin:0 / NCmaj:0)\nApplicable pour les prestations réalisées en sous-traitance.",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME. Constats auditrice : Le programme de formation présente les objectifs, ceux-ci sont bien formulés de façon opérationnelle et évaluables.",
+              references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -1649,19 +1616,12 @@
                 "Supports de formation",
                 "Modalités pédagogiques décrites (présentiel, distanciel, mixte)"
               ],
-              preuves_fournies: [
-                "Vu : Déroulés pédagogiques avec les modules en cohérence avec les objectifs",
-                "Vu : Logiciel interactif Prezi",
-                "Vu : Quizz d'évaluation final des objectifs / Mélanie / Thomas / Eric"
-              ], procedures: "Déroulés pédagogiques, logiciel interactif Prezi, quizz d'évaluation final",
-              actions: ["Maintenir la conformité — Documenter la progression pédagogique", "Adapter les modalités aux profils des apprenants"],
-              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 6"],
-              preparation_procedures: "Élaboration de déroulés pédagogiques avec modules cohérents, utilisation du logiciel interactif Prezi pour les contenus, et quizz d'évaluation finale pour valider l'atteinte des objectifs.",
-              preparation_preuves: [
-                "Déroulés pédagogiques [https://drive.google.com/drive/folders/1Y8yI_haa7uYJRNpgf60JoWzSWduldWy_]",
-                "Logiciel interactif Prezi",
-                "Quiz d'évaluation finale"
-              ],
+              preuves_fournies: ["Synopsis systématiquement établi pour chaque formation (objectifs, contenus, méthodes/moyens pédagogiques)", "Contenus construits à partir des documents mis à disposition sur le site de l'INRS", "Programme et synopsis formation « Équipier de 1ère intervention » (3h, FC Nantes, 4 apprenants) — contenu et modalités"],
+              procedures: "Audit août 2024 — CONFORME (C:1 / PF:0 / NCmin:0 / NCmaj:0)\nAccueil public en situation de handicap : non concerné / aucun stagiaire en situation de handicap accueilli depuis le précédent audit.",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME. Constats auditrice : Le déroulé pédagogique détaille le séquençage de la formation, celui-ci reprend bien les objectifs définis pour l'action de formation et les modalités d'évaluation.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -1680,17 +1640,12 @@
                 "Échanges avec le certificateur",
                 "Fiche RNCP / RS de la certification visée"
               ],
-              preuves_fournies: [
-                "BPF 2023"
-              ], procedures: "Non applicable",
-              actions: ["Confirmer la non-applicabilité à chaque audit"],
-              notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation conduisant à une certification professionnelle.",
-              references: ["RNQ V9 2024 – Indicateur 7"],
-              preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation conduisant à une certification professionnelle (BPF 2024).",
-              preparation_preuves: [
-                "BPF 2024",
-              ],
-              notes_nouvel_audit: "Le BPF 2025 est en cours de finalisation ; toutefois, il est précisé qu'aucune action de formation conduisant à une certification professionnelle n'a été dispensée au cours de la période.",
+              preuves_fournies: [],
+              procedures: "Audit août 2024 — SANS OBJET : FORMAJADE ne dispense pas de prestations conduisant à une certification professionnelle.",
+              actions: [],
+              notes: "Non audité — Sans objet. Périmètre FORMAJADE : AF uniquement.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -1709,16 +1664,12 @@
                 "Tests de positionnement et d'évaluation finale",
                 "Attestations de fin de formation"
               ],
-              preuves_fournies: [
-                "Prérequis — Vu : Compte rendu initial d'entretien Eric / Thomas / Mélanie",
-                "Positionnement — Vu : Quizz positionnement d'entrée en formation complété Eric / Thomas"
-              ], procedures: "Prérequis : entretien initial — Positionnement : quizz d'entrée en formation",
-              actions: ["Maintenir la conformité — Systématiser l'évaluation finale"],
-              notes: "Conforme lors de l'audit de surveillance. Traitement des non-conformités le 09/12/2024 : le plan d'actions transmis sous 1 mois démontre que l'organisme prévoit des actions pertinentes pour répondre à la non-conformité mineure dans un délai de 6 mois. ENEART - Plan d'action correctives pour traiter les non-conformités mineures (NCm).docx.pdf. NCm traitée 09/12/2024.", references: ["RNQ V9 2024 – Indicateur 8"],
-              preparation_procedures: "Le bénéficiaire réalise un questionnaire de positionnement en amont de la formation afin d'adapter les contenus à son niveau et à ses besoins. La formation est ensuite dispensée selon les objectifs pédagogiques définis. À l'issue, une évaluation finale (quiz et/ou questionnaire) permet de mesurer l'atteinte des objectifs. L'ensemble des données (positionnement, suivi, évaluation) est tracé et conservé dans notre outil de gestion.",
-              preparation_preuves: [
-                "Outil de gestion — Suivi évaluation bénéficiaire (ind8)"
-              ],
+              preuves_fournies: ["Programme Recyclage SST avec prérequis : avoir le certificat de formation initial SST (vérifié en amont pour chaque stagiaire)", "Autoévaluation en début de formation via QR code transmis dans les convocations (pour toutes les formations)", "Dossier formation « Équipier de 1ère intervention » (3h, FC Nantes, 4 apprenants)"],
+              procedures: "Audit août 2024 — CONFORME (C:1 / PF:0 / NCmin:0 / NCmaj:0)\nVérification des prérequis réalisée avant inscription. En l'absence de prérequis, cela est bien mentionné.",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME. Constats auditrice : La vérification des prérequis est réalisée avant inscription. Dans le cas d'absence de prérequis cela est bien mentionné.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             }
           ]
@@ -1745,21 +1696,12 @@
                 "Règlement intérieur",
                 "Convention de formation signée"
               ],
-              preuves_fournies: [
-                "Vu : Règlement intérieur",
-                "Vu : Livret d'accueil",
-                "Vu : CGV",
-                "Preuve de diffusion : site internet, mail"
-              ], procedures: "Diffusion via site internet et mail",
-              actions: ["Maintenir la conformité — Mettre à jour le livret d'accueil stagiaire"],
-              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 9"],
-              preparation_procedures: "Transmission du règlement intérieur, du livret d'accueil et des CGV aux bénéficiaires. Diffusion via le site internet eneart.fr et par mail avant le démarrage de la formation.",
-              preparation_preuves: [
-                "Règlement intérieur à jour [https://eneart.fr/reglement-interieur/]",
-                "Livret d'accueil stagiaire [https://drive.google.com/drive/folders/1Mz191uWBpFJrjo6lqSXC6v56vnHhalN4?usp=drive_link]",
-                "Conditions générales de vente [https://eneart.fr/conditions-generales-de-vente/]",
-                "Mail d'inscription envoyé aux apprenants"
-              ],
+              preuves_fournies: ["Convocation stagiaire avec QR code donnant accès à : émargement, questionnaire d'évaluation, règlement intérieur, convention de formation, programme", "Éléments du dossier formation « Équipier de 1ère intervention » (3h, FC Nantes, 9 juillet 2024) — organisation, contenus, horaires, moyens pédagogiques", "Règlement intérieur conforme aux exigences du Code du travail"],
+              procedures: "Audit août 2024 — CONFORME (C:1 / PF:0 / NCmin:0 / NCmaj:0)\nApplicable pour les prestations réalisées en sous-traitance.",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME. Constats auditrice : Les documents consultés reprennent bien les éléments relatifs au déroulement de la formation (détails d'organisation, contenus, horaires, moyens pédagogiques...). Le règlement intérieur est conforme aux exigences du code du travail.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -1778,26 +1720,12 @@
                 "Fiches de suivi individuel",
                 "Compte-rendus d'entretiens de suivi"
               ],
-              preuves_fournies: [
-                "Adaptation de la prestation, accompagnement, suivi :",
-                "Questionnaire initial",
-                "Questionnaire de recueil des besoins spécifiques",
-                "Process de recueil des besoins",
-                "Fichier Accompagnement individuel Eric / Mélanie / Thomas",
-                "Scénario pédagogique DSPM",
-                "Programme de formation : découpage des modules + adaptation sur la durée",
-                "Questionnaire d'évaluation à chaud et à froid / Eric / Thomas",
-                "Questionnaire d'évaluation à froid / Mélanie"
-              ], procedures: "Questionnaires, accompagnement individuel, scénario pédagogique, évaluations à chaud et à froid",
-              actions: ["Maintenir la conformité — Continuer les entretiens de suivi individuels"],
-              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 10"],
-              preparation_procedures: "Recueil des besoins spécifiques par questionnaire initial, accompagnement individuel par formateur dédié, scénario pédagogique adapté, et évaluations à chaud et à froid pour mesurer la satisfaction et la progression.",
-              preparation_preuves: [
-                "Fiche apprenant — Analyse des besoins du bénéficiaire",
-                "Questionnaire d'évaluation à chaud bénéficiaire — Logic Pro [https://airtable.com/app0QkkgsImb8jweW/pagIdHmkXDYk63Esq/rec0cXOieohs6s0wo?home=pagTH1dpiWH2FSRNW]",
-                "Questionnaire d'évaluation à froid bénéficiaire — Logic Pro [https://airtable.com/app0QkkgsImb8jweW/pagIdHmkXDYk63Esq/rec0cXOieohs6s0wo?home=pagz8cfyjV9RGzcb5]",
-                "Déroulés pédagogiques [https://drive.google.com/drive/folders/1Y8yI_haa7uYJRNpgf60JoWzSWduldWy_]"
-              ],
+              preuves_fournies: ["Synopsis de formation définissant les outils et l'accompagnement prévu des apprenants (systématique pour chaque formation, basé sur documents INRS)", "Éléments formation « Équipier de 1ère intervention » (3h, FC Nantes, 4 apprenants) — contenus et modalités"],
+              procedures: "Audit août 2024 — CONFORME (C:1 / PF:0 / NCmin:0 / NCmaj:0)\nContenu défini dans le synopsis, conforme aux documents INRS, reprenant objectifs, contenu et méthodes/moyens pédagogiques pour chaque formation.",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME. Constats auditrice : Les outils et supports sont disponibles pour toutes les formations proposées.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -1816,18 +1744,12 @@
                 "Attestations de fin de formation",
                 "Bilans de compétences si applicable"
               ],
-              preuves_fournies: [
-                "Vu : Quizz d'évaluation finale de l'atteinte des objectifs complété Eric / Thomas",
-                "Vu : Questionnaire d'évaluation à froid de la satisfaction et de l'atteinte des objectifs : complété par Mélanie"
-              ], procedures: "Quizz d'évaluation finale + questionnaire d'évaluation à froid",
-              actions: ["Maintenir la conformité — Systématiser l'évaluation finale et les attestations"],
-              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 11"],
-              preparation_procedures: "Évaluation de l'atteinte des objectifs par quizz d'évaluation finale en fin de formation, complété par un questionnaire d'évaluation à froid mesurant la satisfaction et le transfert des compétences.",
-              preparation_preuves: [
-                "Quiz d'évaluation finale",
-                "Questionnaire d'évaluation à chaud bénéficiaire — Logic Pro [https://airtable.com/app0QkkgsImb8jweW/pagIdHmkXDYk63Esq/rec0cXOieohs6s0wo?home=pagTH1dpiWH2FSRNW]",
-                "Questionnaire d'évaluation à froid bénéficiaire — Logic Pro [https://airtable.com/app0QkkgsImb8jweW/pagIdHmkXDYk63Esq/rec0cXOieohs6s0wo?home=pagz8cfyjV9RGzcb5]"
-              ],
+              preuves_fournies: ["Évaluation en fin de formation via QR code transmis sur la convocation (toutes les formations)", "Autoévaluation en début ET fin de formation permettant de mesurer l'atteinte des objectifs", "Éléments formation « Équipier de 1ère intervention » (3h, FC Nantes, 4 apprenants) — contenus et modalités d'évaluation"],
+              procedures: "Audit août 2024 — CONFORME (C:1 / PF:0 / NCmin:0 / NCmaj:0)\nAutoévaluation transmise en début et en fin de formation, complétée par une évaluation du formateur.",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME. Constats auditrice : Les éléments consultés permettent de mesurer l'atteinte des objectifs définis en amont de la formation, via un même questionnaire d'autoévaluation transmis en début et en fin de formation, complété par une évaluation du formateur.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -1846,16 +1768,12 @@
                 "Procédure de gestion des absences",
                 "Compte-rendus d'entretiens de remobilisation"
               ],
-              preuves_fournies: [
-                "Vu : Procédure de gestion en cas de décrochage"
-              ], procedures: "Procédure de gestion en cas de décrochage",
-              actions: ["Maintenir la conformité — Procédure de gestion des absences en place"],
-              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu. La formation la plus longue dure 105 heures. 0 abandon à ce jour.", references: ["RNQ V9 2024 – Indicateur 12"],
-              preparation_procedures: "Suivi de l'engagement via une procédure formalisée de gestion en cas de décrochage (voir Registre qualité — section 6). Formation la plus longue : 105 heures. À ce jour, aucun abandon n'a été constaté.",
-              notes_nouvel_audit: "À ce jour, aucun abandon n'a été constaté sur l'ensemble des formations dispensées. La procédure de gestion du décrochage est formalisée et disponible dans le registre qualité.",
-              preparation_preuves: [
-                "Procédure en cas de décrochage [#reg-decrochage]"
-              ],
+              preuves_fournies: ["Formation Habilitation électrique 3 jours : seule formation >2 jours — aucun abandon enregistré. En cas d'absence (raison professionnelle/maladie), journée replanifiée sur autre session (formation obligatoire)", "PRG3 — Procédure de réalisation avec § prévention et gestion des ruptures décrivant les mesures d'implication et actions le cas échéant"],
+              procedures: "Audit août 2024 — CONFORME (C:1 / PF:0 / NCmin:0 / NCmaj:0)\nCet indicateur s'applique aux formations d'une durée supérieure à 2 jours.",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME. Constats auditrice : L'ensemble des moyens, modalités, d'information, de suivi, d'évaluation permettent de favoriser l'engagement de l'apprenant tout au long de la formation et d'anticiper les difficultés et éventuelles ruptures de parcours.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -1874,17 +1792,12 @@
                 "Compte-rendus de réunions de coordination",
                 "Planning de coordination"
               ],
-              preuves_fournies: [
-                "BPF 2023"
-              ], procedures: "Non applicable",
-              actions: ["Confirmer la non-applicabilité à chaque audit"],
-              notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation en alternance.",
-              references: ["RNQ V9 2024 – Indicateur 13"],
-              preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation en alternance (BPF 2024).",
-              preparation_preuves: [
-                "BPF 2024"
-              ],
-              notes_nouvel_audit: "Le BPF 2025 est en cours de finalisation ; toutefois, il est précisé qu'aucune action de formation en alternance n'a été dispensée au cours de la période.",
+              preuves_fournies: [],
+              procedures: "Audit août 2024 — SANS OBJET : FORMAJADE ne dispense pas de formation par apprentissage.",
+              actions: [],
+              notes: "Non audité — Sans objet. Périmètre FORMAJADE : AF uniquement.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -1903,17 +1816,12 @@
                 "Compte-rendus d'entretiens avec l'apprenti",
                 "Bilan d'insertion"
               ],
-              preuves_fournies: [
-                "BPF 2023"
-              ], procedures: "Non applicable",
-              actions: ["Confirmer la non-applicabilité à chaque audit"],
-              notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation en alternance.",
-              references: ["RNQ V9 2024 – Indicateur 14"],
-              preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation en alternance (BPF 2024).",
-              preparation_preuves: [
-                "BPF 2024"
-              ],
-              notes_nouvel_audit: "Le BPF 2025 est en cours de finalisation ; toutefois, il est précisé qu'aucune action de formation en alternance n'a été dispensée au cours de la période.",
+              preuves_fournies: [],
+              procedures: "Audit août 2024 — SANS OBJET : FORMAJADE ne dispense pas de formation par apprentissage.",
+              actions: [],
+              notes: "Non audité — Sans objet. Périmètre FORMAJADE : AF uniquement.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -1932,17 +1840,12 @@
                 "Règlement intérieur apprentissage",
                 "Preuve de remise des documents"
               ],
-              preuves_fournies: [
-                "BPF 2023"
-              ], procedures: "Non applicable",
-              actions: ["Confirmer la non-applicabilité à chaque audit"],
-              notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation en alternance.",
-              references: ["RNQ V9 2024 – Indicateur 15"],
-              preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation en alternance (BPF 2024).",
-              preparation_preuves: [
-                "BPF 2024"
-              ],
-              notes_nouvel_audit: "Le BPF 2025 est en cours de finalisation ; toutefois, il est précisé qu'aucune action de formation en alternance n'a été dispensée au cours de la période.",
+              preuves_fournies: [],
+              procedures: "Audit août 2024 — SANS OBJET : FORMAJADE ne dispense pas de formation par apprentissage.",
+              actions: [],
+              notes: "Non audité — Sans objet. Périmètre FORMAJADE : AF uniquement.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -1961,17 +1864,12 @@
                 "Dossiers de candidature",
                 "Échanges avec le certificateur"
               ],
-              preuves_fournies: [
-                "BPF 2023"
-              ], procedures: "Non applicable",
-              actions: ["Confirmer la non-applicabilité à chaque audit"],
-              notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation conduisant à une certification professionnelle.",
-              references: ["RNQ V9 2024 – Indicateur 16"],
-              preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation conduisant à une certification professionnelle (BPF 2024).",
-              preparation_preuves: [
-                "BPF 2024"
-              ],
-              notes_nouvel_audit: "Le BPF 2025 est en cours de finalisation ; toutefois, il est précisé qu'aucune action de formation conduisant à une certification professionnelle n'a été dispensée au cours de la période.",
+              preuves_fournies: [],
+              procedures: "Audit août 2024 — SANS OBJET : FORMAJADE ne dispense pas de formations conduisant à une certification professionnelle.",
+              actions: [],
+              notes: "Non audité — Sans objet. Périmètre FORMAJADE : AF uniquement.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             }
           ]
@@ -1998,23 +1896,12 @@
                 "Inventaire des équipements",
                 "Descriptif des locaux / plateaux techniques"
               ],
-              preuves_fournies: [
-                "Moyen humain : CV Formateurs Henri Pierre / Vivien / Ugo",
-                "Biographie formateurs",
-                "Moyens techniques & Environnement :",
-                "Vu : Abonnement Zoom facture décembre",
-                "Vu : Abonnement annuel Google Workspace facture du 31/10/2024",
-                "Vu : Abonnement Edusign",
-                "Vu : Facture plateforme LMS Teach Easy du 28/11"
-              ], procedures: "CV et biographies formateurs. Moyens techniques : Zoom, Google Workspace, Edusign, LMS Teach Easy.",
-              actions: ["Maintenir la conformité — Tenir à jour la liste des formateurs et experts intervenants"],
-              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 17"],
-              preparation_procedures: "Mobilisation de formateurs qualifiés (CV et biographies vérifiés). Moyens techniques : visioconférence Zoom, suite collaborative Google Workspace, signature électronique Edusign, plateforme LMS Teach Easy.",
-              preparation_preuves: [
-                "CV formateur",
-                "Évaluation formateur — Logic Pro",
-                "Factures et abonnements outils techniques [https://drive.google.com/drive/folders/1UFGPW14Ogg9CDvrq2pVNrlAZhrHUQ7gI?usp=drive_link]"
-              ],
+              preuves_fournies: ["Organigramme Formajade à jour mentionnant l'organisation", "Liste des formateurs dans Argalis", "Formations dispensées dans les locaux du client (convention mentionnant article 15-2 : capacité d'accueil et matériel) ou exceptionnellement locaux Formajade/casino de St Brévin", "Convention formation Équipier 1ère intervention — FC Nantes, 9 juillet 2024", "Document unique, Registre de sécurité, Registre du personnel disponibles", "Double sauvegarde des données sur disque dur et serveur externe"],
+              procedures: "Audit août 2024 — CONFORME (C:1 / PF:0 / NCmin:0 / NCmaj:0)\nTous les éléments liés à la mise à disposition des moyens humains, techniques, et à l'environnement de la formation sont maîtrisés.",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME. Constats auditrice : Tous les éléments liés à la mise à disposition des moyens humains, techniques, et à l'environnement de la formation sont maîtrisés.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -2033,17 +1920,12 @@
                 "Compte-rendus de réunions d'équipe",
                 "Procédure de coordination des intervenants"
               ],
-              preuves_fournies: [
-                "Vu : Organigramme fonctionnel et nominatif",
-                "Vu : Tableau de bord de coordination des intervenants"
-              ], procedures: "Organigramme fonctionnel et tableau de bord de coordination",
-              actions: ["Maintenir la conformité — Continuer les réunions d'équipe régulières"],
-              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 18"],
-              preparation_procedures: "Coordination des intervenants via un organigramme fonctionnel et nominatif, appuyé d'un tableau de bord de coordination assurant le suivi des missions et responsabilités.",
-              preparation_preuves: [
-                "Organigramme ENEART [#organigramme]",
-                "Tableau de bord intervenant"
-              ],
+              preuves_fournies: ["Organigramme Formajade mentionnant l'organisation", "Liste des formateurs dans Argalis avec thématiques renseignées par formateur (affectation mission uniquement si formateur habilité)", "Planning de formation par formateur dans Argalis", "Contrat de sous-traitance Ludovic Papin (mission Autorisation de conduite) — recommandation R83, attestation validité 10 ans (sept. 2021)"],
+              procedures: "Audit août 2024 — CONFORME (C:1 / PF:0 / NCmin:0 / NCmaj:0)\nTous les éléments attendus vis-à-vis de la mobilisation et de la coordination des intervenants ont pu être consultés.",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME. Constats auditrice : Tous les éléments attendus vis-à-vis de la mobilisation et de la coordination des intervenants ont pu être consultés.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -2062,26 +1944,19 @@
                 "Bibliographie / ressources numériques",
                 "Plateforme LMS si applicable"
               ],
-              preuves_fournies: [
-                "Plateforme interactif PREZI",
-                "Accès Google drive : contenus / Eric / Thomas / Melanie",
-                "Supports cours",
-                "Exercices vidéos",
-                "Livret d'accueil : contact intervenant pour assistance technique"
-              ], procedures: "Plateforme PREZI, Google Drive, supports cours, exercices vidéos, livret d'accueil",
-              actions: ["Maintenir la conformité — Tenir à jour les ressources pédagogiques disponibles"],
-              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu. L'organisme démontre que pour la mise en œuvre d'une action de formation en tout ou en partie à distance une assistance technique et pédagogique est réalisée et appropriée pour accompagner le bénéficiaire dans le déroulement de son parcours (article D. 6313-3-1 du code du travail).", references: ["RNQ V9 2024 – Indicateur 19"],
-              preparation_procedures: "Dès validation du dossier d'inscription, un dossier Google Drive personnel est créé pour chaque stagiaire. Ce dossier contient l'ensemble des documents pédagogiques (supports de cours, exercices vidéos) ainsi que le livret d'accueil. Le lien d'accès est transmis par mail à chaque stagiaire.",
-              preparation_preuves: [
-                "Dossier apprenant Google Drive"
-              ],
+              preuves_fournies: ["Remis systématiquement en fin de formation : attestation de présence, support stagiaire, flyer technique, ressources complémentaires (si nécessaire)", "Supports remis aux stagiaires formation « Équipier de 1ère intervention » (3h, FC Nantes, 9 juillet 2024)"],
+              procedures: "Audit août 2024 — CONFORME (C:1 / PF:0 / NCmin:0 / NCmaj:0)\nUn support de formation est remis à chaque formation, le formateur s'assure en cours de formation de l'appropriation par l'apprenant.",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME. Constats auditrice : Un support de formation est remis à chaque formation, le formateur s'assure en cours de formation de l'appropriation par l'apprenant.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
             {
               id: "i20", numero: "20",
               titre: "Personnels dédiés à l'appui et à l'accompagnement des bénéficiaires",
-              statut: "conforme",
+              statut: "non_applicable",
               objectif: "Le prestataire dispose de personnels dédiés à l'appui et à l'accompagnement des bénéficiaires.",
               exigences: [
                 "Référent pédagogique identifié",
@@ -2093,19 +1968,12 @@
                 "Désignation du référent handicap",
                 "Coordonnées des référents communiquées aux apprenants"
               ],
-              preuves_fournies: [
-                "Référent pédagogique : Jérôme DUPOUY (jerome.dupouy@eneart.app)",
-                "Référent handicap : Jérôme DUPOUY — Page dédiée eneart.fr/accessibilite-handicap/ (mise à jour 29/11/2024)",
-                "Coordonnées disponibles sur le site et communiquées aux apprenants"
-              ], procedures: "Référent pédagogique et référent handicap : Jérôme DUPOUY. Contact : jerome.dupouy@eneart.app / +33(0)762 700 588",
-              actions: ["Maintenir la conformité — Référents pédagogique et handicap désignés et accessibles"],
-              notes: "Conforme lors de l'audit de surveillance 2024.", references: ["RNQ V9 2024 – Indicateur 20"],
-              preparation_procedures: "Référent pédagogique et référent handicap : Jérôme DUPOUY. Coordonnées disponibles sur le site web eneart.fr et sur les documents d'accueil transmis aux apprenants.",
-              preparation_preuves: [
-                "Référent pédagogique — Jérôme DUPOUY",
-                "Référent handicap — Jérôme DUPOUY",
-                "Responsable administrative — Aliénor"
-              ],
+              preuves_fournies: [],
+              procedures: "Audit août 2024 — SANS OBJET : Indicateur spécifique CFA, non applicable pour FORMAJADE.",
+              actions: [],
+              notes: "Non audité — Sans objet. Périmètre FORMAJADE : AF uniquement.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             }
           ]
@@ -2132,23 +2000,12 @@
                 "Plan de développement des compétences",
                 "Entretiens professionnels réalisés"
               ],
-              preuves_fournies: [
-                "Compétences requises :",
-                "Vu : Charte éthique formateurs signé : engagement de la maîtrise des compétences requises",
-                "Vu : Contrat de mission formateurs / Eric / Thomas / Mélanie",
-                "Maîtrise des compétences :",
-                "CV formateurs Jérôme, Vivien, Ugo, Henri Pierre"
-              ], procedures: "Charte éthique formateurs, contrats de mission, CV formateurs",
-              actions: ["Maintenir la conformité — Tenir à jour les CV et qualifications des formateurs"],
-              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 21"],
-              preparation_procedures: "Vérification des compétences via une charte éthique signée engageant la maîtrise des compétences requises, contrats de mission formalisant les attendus, et CV des formateurs tenus à jour.",
-              preparation_preuves: [
-                "CV formateur",
-                "Contrat formateur",
-                "Charte éthique formateur",
-                "Procédure de gestion RH [#reg-rh]",
-                "Maîtrise des sous-traitants [#reg-soustraitants]"
-              ],
+              preuves_fournies: ["PRG3 — Procédure RH sélection nouveau formateur (prérequis : diplômes et habilitations, entretien dirigeant + responsable pédagogique)", "PRG4 — Procédure RH validation des compétences dans Argalis avant affectation, entretien professionnel tous les 2 ans", "Alertes Argalis pour formations à date de validité", "Éléments recrutement Alexis Reboux (janv. 2024) — exigences vérifiées : expérience significative incendie et Gestes et Postures", "Compte rendu entretien professionnel M. Robion (6 mai 2024)"],
+              procedures: "Audit août 2024 — CONFORME (C:1 / PF:0 / NCmin:0 / NCmaj:0)\nDétermination : PRG3. Maîtrise/mobilisation : PRG4 + Argalis. Évaluation : retours questionnaires stagiaires, échanges clients, entretien professionnel.",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME. Constats auditrice : Les éléments consultés permettent de s'assurer de l'identification et du suivi des compétences des intervenants internes et externes, vis-à-vis des prestations assurées.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -2167,21 +2024,12 @@
                 "Compte-rendus d'entretiens professionnels",
                 "Bilan annuel des formations suivies"
               ],
-              preuves_fournies: [
-                "Formations suivies :",
-                "Formation droit d'auteur / Jérôme",
-                "Formation \"Producteur à succès\" / Ugo (formateur)",
-                "Formation prévue :",
-                "Comptabilité / 1er trimestre 2025 / Jérôme"
-              ], procedures: "Formations suivies et prévues pour le développement des compétences des personnels",
-              actions: ["Maintenir la conformité — Continuer les entretiens professionnels et formations des formateurs"],
-              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 22"],
-              preparation_procedures: "L'ensemble des formateurs ENEART sont sous-traitants et se sont engagés, via la charte d'engagement qualité, à maintenir et développer les compétences requises sur les thématiques qu'ils encadrent. En complément, Aliénor Hennequin a suivi la formation \"Concevoir, animer et évaluer une action de formation\", et Jérôme DUPOUY s'est auto-formé sur \"La conception universelle pour l'apprentissage\" (Agefiph).",
-              preparation_preuves: [
-                "Charte éthique formateur",
-                "Attestation — Aliénor Hennequin : Concevoir, animer et évaluer une action de formation [documents/Attestation_Aliénor HENNEQUIN - Concevoir et animer une formation.pdf]",
-                "Attestation — Jérôme DUPOUY : La conception universelle (Agefiph) [documents/Attestation-Autoformation.pdf]"
-              ],
+              preuves_fournies: ["Besoins en formation identifiés lors des entretiens professionnels ou via les rappels Argalis (formations périodiques)", "Toutes les formations suivies enregistrées dans Argalis avec alertes pour dates de validité", "Formation habilitation électrique mars 2022 — David Robion", "Formation AGEPHIP « Référent handicap » — David Robion, 12 octobre 2023"],
+              procedures: "Audit août 2024 — CONFORME (C:1 / PF:0 / NCmin:0 / NCmaj:0)\nLes besoins en formation sont identifiés lors des entretiens professionnels ou via les rappels Argalis vis-à-vis des formations périodiques.",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME. Constats auditrice : Les éléments consultés permettent de s'assurer du suivi des compétences des salariés, vis-à-vis des prestations assurées.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             }
           ]
@@ -2208,21 +2056,12 @@
                 "Abonnements à des sources officielles (Légifrance, DREETS…)",
                 "Compte-rendus de diffusion interne"
               ],
-              preuves_fournies: [
-                "Veille : Digiforma / AFDAS / LEGIFRANCE / Pole emploi / Centreinfo / Formalert / ICPF",
-                "Exploitation : Mise à jour Tableau de suivi veille formation",
-                "Exploitation : Actualisation checklist Qualiopi",
-                "Communication en interne : Google Drive accessible au personnel interne"
-              ], procedures: "Veille via Digiforma, AFDAS, LEGIFRANCE, Pole emploi, Centreinfo, Formalert, ICPF. Communication interne via Google Drive.",
-              actions: ["Maintenir la conformité — Tenir à jour le tableau de veille réglementaire"],
-              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 23"],
-              preparation_procedures: "Veille légale et réglementaire organisée via Digiforma, AFDAS, LEGIFRANCE, Pôle emploi, Centreinfo, Formalert, ICPF. Exploitation par mise à jour du tableau de suivi et de la checklist Qualiopi. Diffusion interne via Google Drive.",
-              preparation_preuves: [
-                "Tableau de suivi de veille",
-                "Fiches sources — Drive veille [https://drive.google.com/drive/folders/1Q3isoTCX2m03LWoZ-DazCKvZHusuo09S?usp=drive_link]",
-                "Mail de rappel veille aux intervenants [documents/Rappel%20%E2%80%93%20dossier%20de%20veille%20partag%C3%A9%20%C3%A0%20consulter%20r%C3%A9guli%C3%A8rement.pdf]",
-                "Procédure de veille [#reg-veille]"
-              ],
+              preuves_fournies: ["M. Robion en charge des missions de veille légales et réglementaires", "PRG8 — Procédure Réalisation de la veille avec sources identifiées : OPCO, Centre info, Gref de Bretagne", "Tableau de suivi de la veille I23 I24 I25", "Exemples d'exploitation : Décret 23/05/2023 (obligation affichage certificat Qualiopi) ; V9 du Guide de lecture Qualiopi", "Informations diffusées aux formateurs et administratifs (Guide données techniques INRS)"],
+              procedures: "Audit août 2024 — CONFORME (C:1 / PF:0 / NCmin:0 / NCmaj:0)\nLes éléments consultés permettent de s'assurer de la mise en place d'une veille légale et réglementaire, celle-ci est exploitée et diffusée aux acteurs concernés.",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME. Constats auditrice : Les éléments consultés permettent de s'assurer de la mise en place d'une veille légale et réglementaire, celle-ci est exploitée et diffusée aux acteurs concernés.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -2241,26 +2080,12 @@
                 "Rapports sectoriels consultés",
                 "Exemples d'adaptation des formations suite à la veille"
               ],
-              preuves_fournies: [
-                "Veille :",
-                "Vu : Abonnement Instagram Page : Cnm / Sppf / scpp / sacem / adami / spedidam",
-                "Vu : Compte Youtube",
-                "Vu : Comcom.fr",
-                "Impacts/exploitation :",
-                "Vu : Actualisation des taux d'intermittence",
-                "Partage d'information aux publics",
-                "Lancement de nouvelles formations \"structurer et administrer son activité artistique\" prévu en 2025",
-                "Suivi formation \"Producteur à succès\" / Ugo"
-              ], procedures: "Veille sectorielle via Instagram, Youtube, Comcom.fr. Exploitation : actualisation des taux, nouvelles formations.",
-              actions: ["Maintenir la conformité — Continuer la veille sectorielle et documenter les adaptations"],
-              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 24"],
-              preparation_procedures: "Veille sectorielle via réseaux sociaux (Instagram : CNM, SPPF, SCPP, SACEM, ADAMI, SPEDIDAM), YouTube et sites spécialisés. Exploitation : actualisation des taux d'intermittence, création de nouvelles formations, partage d'information aux publics.",
-              preparation_preuves: [
-                "Tableau de suivi de veille",
-                "Fiches sources — Drive veille [https://drive.google.com/drive/folders/1Q3isoTCX2m03LWoZ-DazCKvZHusuo09S?usp=drive_link]",
-                "Mail de rappel veille aux intervenants [documents/Rappel%20%E2%80%93%20dossier%20de%20veille%20partag%C3%A9%20%C3%A0%20consulter%20r%C3%A9guli%C3%A8rement.pdf]",
-                "Procédure de veille [#reg-veille]"
-              ],
+              preuves_fournies: ["MM. Robion et Morvan en charge de la veille sur les évolutions compétences/métiers/emplois", "PRG7 — Procédure Réalisation de la veille — sources : INRS, CARSAT, ANACT", "Tableau de suivi de la veille I23 I24 I25", "Exemples d'exploitation : utilisation réalité augmentée pour formations incendie ; étude mise en place escape game pour formations secouristes"],
+              procedures: "Audit août 2024 — CONFORME (C:1 / PF:0 / NCmin:0 / NCmaj:0)\nLes éléments consultés permettent de s'assurer de la mise en place d'une veille sur les évolutions de compétences, des métiers et des emplois dans les secteurs d'intervention, celle-ci est exploitée et diffusée.",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME. Constats auditrice : Les éléments consultés permettent de s'assurer de la mise en place d'une veille sur les évolutions de compétences, des métiers et des emplois dans les secteurs d'intervention, celle-ci est exploitée et diffusée aux acteurs concernés.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -2279,28 +2104,12 @@
                 "Exemples d'innovations intégrées",
                 "Participations à des événements professionnels"
               ],
-              preuves_fournies: [
-                "Veille :",
-                "Vu : Digiforma",
-                "Vu : Formalert",
-                "Vu : EDusign",
-                "Vu : Webinar Edusign 23/03/2023 / Jérôme",
-                "Vu : Chatgpt",
-                "Impacts/exploitation :",
-                "Lancement Vidéos e-learning prévu",
-                "Adoption du logiciel Edusign",
-                "Présentation de chatgpt aux artistes et proposition d'écriture de scénarios",
-                "Prévision d'intégration de module IA"
-              ], procedures: "Veille via Digiforma, Formalert, Edusign, ChatGPT. Exploitation : vidéos e-learning, Edusign, intégration IA.",
-              actions: ["Maintenir la conformité — Continuer la veille pédagogique et technologique"],
-              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 25"],
-              preparation_procedures: "Veille pédagogique et technologique via Digiforma, Formalert, Edusign et ChatGPT. Exploitation : lancement de vidéos e-learning, adoption d'Edusign pour la signature électronique, intégration de modules IA dans les formations.",
-              preparation_preuves: [
-                "Tableau de suivi de veille",
-                "Fiches sources — Drive veille [https://drive.google.com/drive/folders/1Q3isoTCX2m03LWoZ-DazCKvZHusuo09S?usp=drive_link]",
-                "Mail de rappel veille aux intervenants [documents/Rappel%20%E2%80%93%20dossier%20de%20veille%20partag%C3%A9%20%C3%A0%20consulter%20r%C3%A9guli%C3%A8rement.pdf]",
-                "Procédure de veille [#reg-veille]"
-              ],
+              preuves_fournies: ["MM. Robion et Morvan en charge de la veille innovations pédagogiques et technologiques", "PRG7 — Procédure Réalisation de la veille — sources : INRS, CARSAT, ANACT", "Tableau de suivi de la veille I23 I24 I25", "Exemples d'exploitation : Veille INRS janv. 2024 (modification référentiel SST, reformulation de certains gestes) ; Veille INRS 01/07/24 (mise à jour vidéos formations SST)"],
+              procedures: "Audit août 2024 — CONFORME (C:1 / PF:0 / NCmin:0 / NCmaj:0)\nLes éléments consultés permettent de s'assurer de la mise en place d'une veille sur les innovations pédagogiques et technologiques, celle-ci est exploitée et diffusée aux acteurs concernés.",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME. Constats auditrice : Les éléments consultés permettent de s'assurer de la mise en place d'une veille sur les innovations pédagogiques et technologiques, celle-ci est exploitée et diffusée aux acteurs concernés.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -2319,22 +2128,12 @@
                 "Formation du référent handicap",
                 "Conventions avec des partenaires handicap (AGEFIPH, Cap Emploi…)"
               ],
-              preuves_fournies: [
-                "Vu : Liste des réseaux et partenaires : AGEFIPH / AGEFOS PME / OPCALIA / France ACOUPHENE / CAP EMPLOI",
-                "Process de gestion des PSH",
-                "Guide d'accessibilité pour les formations en visioconférence envoyé aux formateurs",
-                "Process recueil des informations PSH",
-                "Process répertoire des aménagements possibles"
-              ], procedures: "Réseaux partenaires handicap, process de gestion PSH, guide d'accessibilité visioconférence.",
-              actions: ["Maintenir la conformité — Référent handicap formé et page accessibilité à jour"],
-              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 26"],
-              preparation_procedures: "Réseau de partenaires handicap identifié (AGEFIPH Occitanie, Cap Emploi 31, MDPH 31…). Prise de contact avec l'AGEFIPH ayant découlé sur une auto-formation de Jérôme DUPOUY sur \"La conception universelle pour l'apprentissage\". Politique handicap formalisée dans le registre qualité.",
-              preparation_preuves: [
-                "Politique handicap ENEART [#reg-handicap]",
-                "Preuve de contact AGEFIPH",
-                "Attestation — Jérôme DUPOUY : La conception universelle (Agefiph) [documents/Attestation-Autoformation.pdf]",
-                "Drive handicap ENEART [https://drive.google.com/drive/folders/1dZMRM8xEnWrMMeKkwwI-0ydHvSMvFe69?usp=drive_link]"
-              ],
+              preuves_fournies: ["M. Robion identifié comme interlocuteur pour tout question relative au handicap", "Structures partenaires identifiées dans le RMQ — Procédure gestion des ressources (adresses et contacts structures en charge du handicap)", "Document ressources Agefiph disponible", "Attestation formation AGEPHIP « Référent handicap » — David Robion, 12 octobre 2023"],
+              procedures: "Audit août 2024 — CONFORME (C:1 / PF:0 / NCmin:0 / NCmaj:0)\nApplicable pour les prestations réalisées en sous-traitance. Les éléments consultés permettent de répondre aux exigences du référentiel vis-à-vis de la mobilisation d'expert et outils lors de l'accueil de public en situation de handicap.",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME. Constats auditrice : Les éléments consultés permettent de répondre aux exigences du référentiel vis-à-vis de la mobilisation d'expert et outils lors de l'accueil de public en situation de handicap.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -2355,19 +2154,13 @@
                 "Conventions de sous-traitance",
                 "Évaluations des sous-traitants"
               ],
-              preuves_fournies: [
-                "Vu : Charte d'engagement qualité de respect de la conformité du référentiel signé par les formateurs : Henri Pierre B / Vivien / Ugo",
-                "Vu : Charte éthique de respect de la mise à jour des compétences et de prise en compte du règlement intérieur signés par les formateurs : Pierre / Vivien / Ugo"
-              ], procedures: "Chartes d'engagement qualité et éthique signées par les formateurs",
-              actions: ["Maintenir la conformité — Vérifier régulièrement la conformité des sous-traitants"],
-              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.",
-              references: ["RNQ V9 2024 – Indicateur 27"],
-              preparation_procedures: "Conformité des sous-traitants assurée par la signature de chartes d'engagement qualité (respect du référentiel) et de chartes éthiques (mise à jour des compétences, respect du règlement intérieur) par chaque formateur intervenant.",
-              preparation_preuves: [
-                "Charte éthique formateur",
-                "Contrat formateur",
-                "Maîtrise des sous-traitants [#reg-soustraitants]"
-              ],
+              preuves_fournies: ["RMQ avec PRG4 — Procédure Ressources RH", "Note formateurs V7 (juillet 2024) rappelant toutes les dispositions Qualiopi à respecter", "Contrat de sous-traitance Ludovic Papin — mission 18 juillet (formation Autorisation de conduite) — certifié Qualiopi depuis février 2024 (attestation I.Cert consultée)", "Outils pédagogiques et administratifs Formajade appliqués par le sous-traitant"],
+              procedures: "Audit août 2024 — CONFORME (C:1 / PF:0 / NCmin:0 / NCmaj:0)\nLes dispositions et les exigences de l'organisme vis-à-vis du référentiel Qualiopi sont définies dans le contrat. L'engagement des formateurs est formalisé via la signature de celui-ci.",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME. Constats auditrice : Les dispositions et les exigences de l'organisme vis-à-vis du référentiel Qualiopi sont définies dans le contrat. L'engagement des formateurs est formalisé via la signature de celui-ci.",
+              references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -2386,17 +2179,12 @@
                 "Désignation de l'accompagnateur",
                 "Grilles d'évaluation en situation de travail"
               ],
-              preuves_fournies: [
-                "BPF 2023"
-              ], procedures: "Non applicable",
-              actions: ["Confirmer la non-applicabilité à chaque audit"],
-              notes: "Non applicable. L'organisme démontre que les prestations dispensées ne comprennent pas de période de formation en situation de travail.",
-              references: ["RNQ V9 2024 – Indicateur 28"],
-              preparation_procedures: "Non applicable — L'organisme ne met pas en œuvre de formation en situation de travail (BPF 2024).",
-              preparation_preuves: [
-                "BPF 2024"
-              ],
-              notes_nouvel_audit: "Le BPF 2025 est en cours de finalisation ; toutefois, il est précisé qu'aucune prestation comprenant une période de formation en situation de travail n'a été dispensée au cours de la période.",
+              preuves_fournies: [],
+              procedures: "Audit août 2024 — SANS OBJET : FORMAJADE ne dispense pas de formation en situation de travail (FEST).",
+              actions: [],
+              notes: "Non audité — Sans objet. Périmètre FORMAJADE : AF uniquement.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -2415,17 +2203,12 @@
                 "Participations à des forums / salons",
                 "Compte-rendus de participation à des instances"
               ],
-              preuves_fournies: [
-                "BPF 2023"
-              ], procedures: "Non applicable",
-              actions: ["Confirmer la non-applicabilité à chaque audit"],
-              notes: "Non applicable. L'organisme démontre qu'il ne dispense pas de formation en alternance.",
-              references: ["RNQ V9 2024 – Indicateur 29"],
-              preparation_procedures: "Non applicable — L'organisme ne dispense pas de formation en alternance (BPF 2024).",
-              preparation_preuves: [
-                "BPF 2024"
-              ],
-              notes_nouvel_audit: "Le BPF 2025 est en cours de finalisation ; toutefois, il est précisé qu'aucune action de formation en alternance n'a été dispensée au cours de la période.",
+              preuves_fournies: [],
+              procedures: "Audit août 2024 — SANS OBJET : FORMAJADE ne dispense pas de formation par apprentissage.",
+              actions: [],
+              notes: "Non audité — Sans objet. Périmètre FORMAJADE : AF uniquement.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             }
           ]
@@ -2452,27 +2235,12 @@
                 "Questionnaires employeurs / financeurs",
                 "Résultats des enquêtes de satisfaction"
               ],
-              preuves_fournies: [
-                "Bénéficiaires :",
-                "Mail d'envoi Questionnaire d'évaluation : complété / Eric / Thomas",
-                "Mail d'envoi questionnaire à Froid et mail de relance / Mélanie",
-                "Équipe pédagogique :",
-                "Mail d'envoi Questionnaire Bilan formation : complété par tous les formateurs",
-                "Financeurs :",
-                "Mail recueil satisfaction AFDAS"
-              ], procedures: "Recueil auprès des bénéficiaires, équipe pédagogique et financeurs",
-              actions: ["Maintenir la conformité — Continuer le recueil auprès des bénéficiaires, équipe pédagogique et financeurs"],
-              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu. Les parties prenantes identifiées sont : Bénéficiaires, Équipe pédagogique, financeurs. L'organisme n'a pas contractualisé avec les entreprises.", references: ["RNQ V9 2024 – Indicateur 30"],
-              preparation_procedures: "Trois parties prenantes identifiées font l'objet d'un recueil systématique :\n\n• Bénéficiaires — Questionnaires à chaud et à froid envoyés via le CRM Airtable/Make. Deux relances automatisées sont déclenchées en complément de l'envoi initial. Aliénor HENNEQUIN assure un suivi humain en parallèle. La complétion est consultable et pilotable directement dans Airtable.\n\n• Équipe pédagogique — Questionnaire bilan formateur après chaque formation.\n\n• Financeurs — L'AFDAS, financeur unique, reçoit un Google Form par email. Le process est différencié des apprenants et géré indépendamment.\n\nNote : ENEART ne contractualise pas directement avec les entreprises.",
-              preparation_preuves: [
-                "Questionnaire d'évaluation à chaud bénéficiaire — Logic Pro [https://airtable.com/app0QkkgsImb8jweW/pagIdHmkXDYk63Esq/rec0cXOieohs6s0wo?home=pagTH1dpiWH2FSRNW]",
-                "Questionnaire d'évaluation à froid bénéficiaire — Logic Pro [https://airtable.com/app0QkkgsImb8jweW/pagIdHmkXDYk63Esq/rec0cXOieohs6s0wo?home=pagz8cfyjV9RGzcb5]",
-                "Bilan formateur",
-                "Google Form satisfaction AFDAS",
-                "Réponses AFDAS",
-                "Mail d'envoi AFDAS",
-                "Relance AFDAS"
-              ],
+              preuves_fournies: ["RMQ Formajade — dispositif de collecte satisfaction parties prenantes", "Bénéficiaires : questionnaire satisfaction en fin de formation via QR code (notation 1-5, champ libre expression)", "Formateurs (salariés et sous-traitants) : questionnaire en fin de formation + entretiens individuels", "Entreprises/Financeurs : questionnaire transmis avec facture + relance si nécessaire (ex. Ambulances Nazairienne 27/02/24 — 2 relances tracées dans Argalis)", "Financeurs OPCO : questionnaire déposé sur portail OPCO", "Dossier FC Nantes — Équipier 1ère intervention, 9 juillet 2024 : évaluation satisfaction formateur Alexis Reboux"],
+              procedures: "Audit août 2024 — CONFORME (C:1 / PF:0 / NCmin:0 / NCmaj:0)\nApplicable pour les prestations réalisées en sous-traitance. Le recueil des appréciations est en place pour toutes les parties prenantes, tous les outils mentionnent bien un champ de libre expression.",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME. Constats auditrice : Le recueil des appréciations est en place pour toutes les parties prenantes ci-dessous, tous les outils utilisés mentionnent bien un champ de libre expression. Une relance est prévue le cas échéant pour l'ensemble de ces outils.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -2491,17 +2259,12 @@
                 "Registre des réclamations",
                 "Exemples de réclamations traitées"
               ],
-              preuves_fournies: [
-                "Vu : Circuit réclamation, aléas, difficultés dans Annexe Règlement intérieur",
-                "Vu : Page traitement des aléas, difficultés et réclamations sur le site internet"
-              ], procedures: "Circuit réclamation en annexe du règlement intérieur + page dédiée sur le site internet",
-              actions: ["Maintenir la conformité — Tenir à jour le circuit de réclamation"],
-              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 31"],
-              preparation_procedures: "Procédure de traitement des réclamations, aléas et difficultés intégrée en annexe du règlement intérieur, complétée par une page dédiée sur le site internet eneart.fr.",
-              preparation_preuves: [
-                "Procédure réclamations, difficultés et aléas [#reg-reclamations]",
-                "Suivi des aléas, réclamations et difficultés"
-              ],
+              preuves_fournies: ["Enregistrement systématique dans Argalis en cas de réclamation ou non-conformité constatée — 3 enregistrements depuis sept. 2023 :", "1. Évolution norme NC18510 juin 2023 — rupture livret formation / événement clôturé avec livret actualisé", "2. Refus formateur par client (opinion politique exprimée) — actions menées avec formateur concerné, solutions trouvées avec client", "3. Problème bouteille gaz vide en cours de formation incendie — formation repositionnée, action préventive mise en place", "Compte rendu réunion qualité 19/08/24 (période janv.-août 2024) — suivi et analyse des dysfonctionnements et réclamations"],
+              procedures: "Audit août 2024 — CONFORME (C:1 / PF:0 / NCmin:0 / NCmaj:0)\nL'outil mis en place permet de répondre aux éléments attendus par cet indicateur vis-à-vis du traitement des aléas, réclamations et dysfonctionnements.",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME. Constats auditrice : L'outil mis en place, permet de répondre aux éléments attendus par cet indicateur vis-à-vis du traitement des aléas, réclamations et dysfonctionnement.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             },
 
@@ -2520,19 +2283,12 @@
                 "Plan d'amélioration continue",
                 "Compte-rendus de revue de direction"
               ],
-              preuves_fournies: [
-                "Vu : Questionnaire centralisé sur tableau",
-                "Vu : Prévision Modules Bonus sur teach easy",
-                "Vu : Tableau automatisé de suivi des formateurs",
-                "Vu : Intégration questionnaire ludique / formations"
-              ], procedures: "Questionnaire centralisé, modules bonus, tableau de suivi, questionnaire ludique",
-              actions: ["Maintenir la conformité — Continuer la démarche d'amélioration continue"],
-              notes: "Conforme lors de l'audit de surveillance. L'organisme démontre sa conformité à l'exigence et au niveau attendu.", references: ["RNQ V9 2024 – Indicateur 32"],
-              preparation_procedures: "Démarche d'amélioration continue : centralisation des retours via questionnaire, analyse des résultats, mise en œuvre d'actions correctives (modules bonus Teach Easy, tableau automatisé de suivi des formateurs, intégration de questionnaires ludiques).",
-              preparation_preuves: [
-                "Procédure réclamations, difficultés et aléas [#reg-reclamations]",
-                "Plan d'action et suivi amélioration continue"
-              ],
+              preuves_fournies: ["Réunions qualité régulières (Direction + Responsable pédagogique) avec consultant externe si besoin — ODJ : analyse indicateurs, suivi retours de parcours, veille et actions associées", "Compte rendu réunion qualité 19/08/24 (janv.-août 2024) — améliorations identifiées et mises en œuvre :", "• Visibilité des plannings pour formateurs et clients (Argalis)", "• Mise en place d'un escape game (formations secouristes)", "• Utilisation de la réalité augmentée (formations incendie)", "• Utilisation de l'IA pour générer les quizz d'évaluation des compétences"],
+              procedures: "Audit août 2024 — CONFORME + POINT FORT N°1 (C:1 / PF:1 / NCmin:0 / NCmaj:0)\n⭐ POINT FORT : La recherche et la mise en œuvre d'actions d'amélioration sur les différents sujets consultés lors de cet audit sont notés comme point fort — aspects administratifs via Argalis, aspects pédagogiques via la réalité augmentée, aspects innovation via l'utilisation de l'IA pour la construction des quizz d'évaluation des compétences.",
+              actions: [],
+              notes: "Résultat audit renouvellement 22-23/08/2024 : CONFORME + POINT FORT. Commentaire général auditrice : « L'organisme répond à l'ensemble des exigences du référentiel Qualiopi. » Appréciation : A — Confiance dans la capacité à délivrer des prestations.", references: [],
+              preparation_procedures: "",
+              preparation_preuves: [],
               pieces_jointes: []
             }
           ]
@@ -2828,70 +2584,9 @@
               <a href="documents/Programme_Post-production&Mixage_avancé_Pro_Tools_70h.pdf" target="_blank" rel="noopener" class="btn-action pdf">
                 <i class="fas fa-file-pdf"></i> PDF
               </a>
-              <a href="https://eneart.fr/formation/formation-pro-tools-niveau-1/" target="_blank" rel="noopener" class="btn-action web">
+              <a href="#" target="_blank" rel="noopener" class="btn-action web">
                 <i class="fas fa-globe"></i> WEB
               </a>
-            </div>
-          </div>`;
-        }
-        if (/^Outil de gestion — Suivi évaluation bénéficiaire \(ind8\)$/i.test(pt)) {
-          return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
-            <div class="proof-info">
-              <i class="fas fa-chart-bar" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
-              <span>${pt}</span>
-            </div>
-            <a href="https://airtable.com/app0QkkgsImb8jweW/pag5zorBSic66k9Tv?7XALt=sfsek3VB8loOYknUh" target="_blank" rel="noopener">
-              <img src="images/Ind8.png" alt="Outil de gestion — Suivi évaluation bénéficiaire" style="width:100%;max-width:680px;border-radius:10px;border:1px solid var(--c-border);box-shadow:0 2px 12px rgba(0,0,0,.10);cursor:pointer;">
-            </a>
-          </div>`;
-        }
-        if (/^Responsable administrative — Aliénor$/i.test(pt)) {
-          return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
-            <div style="display:flex;align-items:center;gap:16px;background:var(--c-secondary);border-radius:12px;padding:16px 20px;width:100%;box-sizing:border-box;">
-              <img src="images/Alienor.png" alt="Aliénor Hennequin" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--c-border);flex-shrink:0;">
-              <div style="flex:1;">
-                <div style="font-size:14px;font-weight:800;color:var(--c-text);margin-bottom:2px;">Aliénor Hennequin</div>
-                <div style="font-size:12px;color:var(--c-text-muted);margin-bottom:8px;">Responsable administrative et support</div>
-                <a href="mailto:formation@eneart.app" style="font-size:12px;color:var(--c-primary);text-decoration:none;">✉️ formation@eneart.app</a>
-                <div style="font-size:11px;color:var(--c-text-muted);margin-top:6px;">Coordonnées disponibles sur le site web et sur les documents d'accueil.</div>
-              </div>
-            </div>
-          </div>`;
-        }
-        if (/^Référent pédagogique — Jérôme DUPOUY$/i.test(pt)) {
-          return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
-            <div style="display:flex;align-items:center;gap:16px;background:var(--c-secondary);border-radius:12px;padding:16px 20px;width:100%;box-sizing:border-box;">
-              <img src="images/Jerome.png" alt="Jérôme DUPOUY" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--c-border);flex-shrink:0;">
-              <div style="flex:1;">
-                <div style="font-size:14px;font-weight:800;color:var(--c-text);margin-bottom:2px;">Jérôme DUPOUY</div>
-                <div style="font-size:12px;color:var(--c-text-muted);margin-bottom:8px;">Référent pédagogique</div>
-                <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                  <a href="tel:+33762700588" style="font-size:12px;color:var(--c-primary);text-decoration:none;">📞 +33 (0)7 62 70 05 88</a>
-                  <span style="color:var(--c-border);">·</span>
-                  <a href="mailto:jerome.dupouy@eneart.app" style="font-size:12px;color:var(--c-primary);text-decoration:none;">✉️ jerome.dupouy@eneart.app</a>
-                </div>
-                <div style="font-size:11px;color:var(--c-text-muted);margin-top:6px;">Coordonnées disponibles sur le site web et sur les documents d'accueil.</div>
-              </div>
-            </div>
-          </div>`;
-        }
-        if (/^Référent handicap — Jérôme DUPOUY$/i.test(pt)) {
-          return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
-            <div style="display:flex;align-items:center;gap:16px;background:var(--c-secondary);border-radius:12px;padding:16px 20px;width:100%;box-sizing:border-box;">
-              <img src="images/Jerome.png" alt="Jérôme DUPOUY" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--c-border);flex-shrink:0;">
-              <div style="flex:1;">
-                <div style="font-size:14px;font-weight:800;color:var(--c-text);margin-bottom:2px;">Jérôme DUPOUY</div>
-                <div style="font-size:12px;color:var(--c-text-muted);margin-bottom:8px;">Référent handicap</div>
-                <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                  <a href="tel:+33762700588" style="font-size:12px;color:var(--c-primary);text-decoration:none;">📞 +33 (0)7 62 70 05 88</a>
-                  <span style="color:var(--c-border);">·</span>
-                  <a href="mailto:jerome.dupouy@eneart.app" style="font-size:12px;color:var(--c-primary);text-decoration:none;">✉️ jerome.dupouy@eneart.app</a>
-                </div>
-                <div style="font-size:11px;color:var(--c-text-muted);margin-top:6px;">
-                  Coordonnées disponibles sur le site web et sur les documents d'accueil.
-                  <a href="#" onclick="event.preventDefault();goToSection('reg-handicap')" style="color:var(--c-primary);font-weight:600;margin-left:4px;">Voir la politique handicap →</a>
-                </div>
-              </div>
             </div>
           </div>`;
         }
@@ -2912,7 +2607,7 @@
               <i class="fas fa-chart-bar" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
               <span>${pt}</span>
             </div>
-            <a href="https://airtable.com/app0QkkgsImb8jweW/pagI8MXqWLG3dp9km?x1Mwi=sfskVTGWvFYantnT2" target="_blank" rel="noopener">
+            <a href="#" target="_blank" rel="noopener">
               <img src="images/Tableau-de-bord-intervenant.png" alt="Tableau de bord intervenant" style="width:100%;max-width:680px;border-radius:10px;border:1px solid var(--c-border);box-shadow:0 2px 12px rgba(0,0,0,.10);cursor:pointer;">
             </a>
           </div>`;
@@ -2965,7 +2660,7 @@
               <i class="fas fa-file-contract" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
               <span>${pt}</span>
             </div>
-            <a href="https://airtable.com/app0QkkgsImb8jweW/pagVjidVAcgji8MOQ/rec2pXbOwWTgwC9Q9?x1Mwi=sfskVTGWvFYantnT2&home=pagI8MXqWLG3dp9km" target="_blank" rel="noopener">
+            <a href="#" target="_blank" rel="noopener">
               <img src="images/Contrat-formateur.png" alt="Contrat formateur" style="width:100%;max-width:680px;border-radius:10px;border:1px solid var(--c-border);box-shadow:0 2px 12px rgba(0,0,0,.10);cursor:pointer;">
             </a>
           </div>`;
@@ -2976,122 +2671,12 @@
               <i class="fas fa-handshake" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
               <span>${pt}</span>
             </div>
-            <a href="https://airtable.com/app0QkkgsImb8jweW/pagVjidVAcgji8MOQ/rec2pXbOwWTgwC9Q9?x1Mwi=sfskVTGWvFYantnT2&home=pagI8MXqWLG3dp9km" target="_blank" rel="noopener">
+            <a href="#" target="_blank" rel="noopener">
               <img src="images/Charte-ethique.png" alt="Charte éthique formateur" style="width:100%;max-width:680px;border-radius:10px;border:1px solid var(--c-border);box-shadow:0 2px 12px rgba(0,0,0,.10);cursor:pointer;">
             </a>
           </div>`;
         }
-        if (/^CV formateur$/i.test(pt)) {
-          return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
-            <div class="proof-info">
-              <i class="fas fa-user" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
-              <span>${pt}</span>
-            </div>
-            <a href="https://airtable.com/app0QkkgsImb8jweW/pagVjidVAcgji8MOQ/recCUJZqV7qalRPJL?x1Mwi=sfskVTGWvFYantnT2&home=pagI8MXqWLG3dp9km" target="_blank" rel="noopener">
-              <img src="images/CV-formateur.png" alt="CV formateur" style="width:100%;max-width:680px;border-radius:10px;border:1px solid var(--c-border);box-shadow:0 2px 12px rgba(0,0,0,.10);cursor:pointer;">
-            </a>
-          </div>`;
-        }
-        if (/^Évaluation formateur — Logic Pro$/i.test(pt)) {
-          return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
-            <div class="proof-info">
-              <i class="fas fa-star" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
-              <span>${pt}</span>
-            </div>
-            <a href="https://airtable.com/app0QkkgsImb8jweW/pagVjidVAcgji8MOQ/recCUJZqV7qalRPJL?x1Mwi=sfskVTGWvFYantnT2&home=pagI8MXqWLG3dp9km" target="_blank" rel="noopener">
-              <img src="images/Evaluation-formateur.png" alt="Évaluation formateur" style="width:100%;max-width:680px;border-radius:10px;border:1px solid var(--c-border);box-shadow:0 2px 12px rgba(0,0,0,.10);cursor:pointer;">
-            </a>
-          </div>`;
-        }
-        if (/^Google Form satisfaction AFDAS$/i.test(pt)) {
-          return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
-            <div class="proof-info">
-              <i class="fas fa-file-alt" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
-              <span>${pt}</span>
-            </div>
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfRZ-YYOhgb9uekLGtZ90caVfzwXZYeb6y8WHL7lNniApHcrw/viewform" target="_blank" rel="noopener">
-              <img src="images/Google form afdas.png" alt="Google Form satisfaction AFDAS" style="width:100%;max-width:680px;border-radius:10px;border:1px solid var(--c-border);box-shadow:0 2px 12px rgba(0,0,0,.10);cursor:pointer;">
-            </a>
-          </div>`;
-        }
-        if (/^Réponses AFDAS$/i.test(pt)) {
-          return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
-            <div class="proof-info">
-              <i class="fas fa-table" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
-              <span>${pt}</span>
-            </div>
-            <a href="https://docs.google.com/spreadsheets/d/1ZJPgm4Dy9MuuyXGuckcELl-k8E0GQO6omokC0VnPMpI/edit?resourcekey=&gid=102820649#gid=102820649" target="_blank" rel="noopener">
-              <img src="images/Réponse AFDAS.png" alt="Réponses AFDAS" style="width:100%;max-width:680px;border-radius:10px;border:1px solid var(--c-border);box-shadow:0 2px 12px rgba(0,0,0,.10);cursor:pointer;">
-            </a>
-          </div>`;
-        }
-        if (/^Mail d'envoi AFDAS$/i.test(pt)) {
-          return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
-            <div class="proof-info">
-              <i class="fas fa-envelope" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
-              <span>${pt}</span>
-            </div>
-            <img src="images/Mail AFDAS.png" alt="Mail d'envoi AFDAS" style="width:100%;max-width:680px;border-radius:10px;border:1px solid var(--c-border);box-shadow:0 2px 12px rgba(0,0,0,.10);">
-          </div>`;
-        }
-        if (/^Relance AFDAS$/i.test(pt)) {
-          return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
-            <div class="proof-info">
-              <i class="fas fa-redo" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
-              <span>${pt}</span>
-            </div>
-            <img src="images/Relance AFDAS.png" alt="Relance AFDAS" style="width:100%;max-width:680px;border-radius:10px;border:1px solid var(--c-border);box-shadow:0 2px 12px rgba(0,0,0,.10);">
-          </div>`;
-        }
-        if (/^Bilan formateur$/i.test(pt)) {
-          return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
-            <div class="proof-info">
-              <i class="fas fa-chalkboard-teacher" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
-              <span>${pt}</span>
-            </div>
-            <a href="https://airtable.com/app0QkkgsImb8jweW/pagcEXKNVFp35jIW2" target="_blank" rel="noopener">
-              <img src="images/bilan-formateur.png" alt="Bilan formateur" style="width:100%;max-width:680px;border-radius:10px;border:1px solid var(--c-border);box-shadow:0 2px 12px rgba(0,0,0,.10);cursor:pointer;">
-            </a>
-          </div>`;
-        }
-        if (/^Quiz d'évaluation finale$/i.test(pt)) {
-          return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
-            <div class="proof-info">
-              <i class="fas fa-clipboard-check" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
-              <span>${pt}</span>
-            </div>
-            <a href="https://airtable.com/app0QkkgsImb8jweW/pagmcCKeZoRDJCQ2b/recCl0ZfptShgXUsM?7XALt=sfsek3VB8loOYknUh&home=pag5zorBSic66k9Tv" target="_blank" rel="noopener">
-              <img src="images/Quiz fin formation.png" alt="Quiz d'évaluation finale" style="width:100%;max-width:680px;border-radius:10px;border:1px solid var(--c-border);box-shadow:0 2px 12px rgba(0,0,0,.10);cursor:pointer;">
-            </a>
-          </div>`;
-        }
-        if (/^Fiche apprenant — Analyse des besoins du bénéficiaire$/i.test(pt)) {
-          return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
-            <div class="proof-info">
-              <i class="fas fa-clipboard-list" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
-              <span>${pt}</span>
-            </div>
-            <a href="https://airtable.com/app0QkkgsImb8jweW/pagHbWoyCdBEV4WZO/reczsI9EJMbV7yfO7?52ao7=sfsQkpjXtixYEhpAt&home=pagSKhklwWTpIh5Vp" target="_blank" rel="noopener">
-              <img src="images/Analyse des besoin du beneficiare.png" alt="Fiche apprenant — Analyse des besoins du bénéficiaire" style="width:100%;max-width:680px;border-radius:10px;border:1px solid var(--c-border);box-shadow:0 2px 12px rgba(0,0,0,.10);cursor:pointer;">
-            </a>
-          </div>`;
-        }
-        if (/^Indicateurs de résultats en ligne$/i.test(pt)) {
-          return `<div class="proof-action-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
-            <div class="proof-info">
-              <i class="fas fa-chart-bar" style="font-size:16px;color:var(--c-primary);width:20px;text-align:center;flex-shrink:0;"></i>
-              <span>${pt}</span>
-            </div>
-            <a href="images/Indicateur de resultat en ligne.png" target="_blank" rel="noopener">
-              <img src="images/Indicateur de resultat en ligne.png" alt="Indicateurs de résultats" class="proof-img-large">
-            </a>
-            <div class="proof-actions" style="margin-top: 4px;">
-              <a href="https://eneart.fr/formation/formation-pro-tools-niveau-1/" target="_blank" rel="noopener" class="btn-action web">
-                <i class="fas fa-globe"></i> Voir en ligne sur eneart.fr
-              </a>
-            </div>
-          </div>`;
-        }
+        // [Renderers spécifiques client à ajouter ici]
         // Pattern "Texte [https://...]" → carte avec bouton lien
         const linkMatch = pt.match(/^(.+?)\s+\[(\bhttps?:\/\/[^\]]+|#[^\]]+|documents\/[^\]]+)\]$/);
         if (linkMatch) {
@@ -3459,7 +3044,7 @@
 <section id="of">
   <div class="section-title"><div class="section-icon">${SVG.school}</div>Présentation de l'organisme</div>
   <div class="card" style="text-align: center;">
-    <img src="https://raw.githubusercontent.com/juliensanterre-argalis/media/fe57f3a3729a68824fc4e892fd4f7cbc7d62caec/eneart.png" alt="Logo ENEART" style="max-height: 80px; margin-bottom: 20px;">
+    <!-- [LOGO_CLIENT] -->
     <div class="card-subtitle">Identité et coordonnées</div>
     <div class="info-grid" style="text-align: left;">
       <div class="info-item"><div class="label">SIRET</div><div class="value">${d.of.siret}</div></div>
@@ -3489,8 +3074,8 @@
       <div class="kpi-card"><div class="kpi-value">${d.kpi.taux_satisfaction}</div><div class="kpi-label">Taux de satisfaction</div></div>
       <div class="kpi-card"><div class="kpi-value">${d.kpi.taux_reussite}</div><div class="kpi-label">Taux de réussite</div></div>
       <div class="kpi-card"><div class="kpi-value">${d.kpi.abandon}</div><div class="kpi-label">Abandon</div></div>
-      <div class="kpi-card" style="cursor:pointer" onclick="window.open('https://fr.trustpilot.com/review/eneart.fr', '_blank')">
-        <div class="kpi-value">4,3★</div>
+      <div class="kpi-card">
+        <div class="kpi-value">—</div>
         <div class="kpi-label">Note Trustpilot / 5</div>
       </div>
     </div>
@@ -3503,134 +3088,18 @@
   
   <div class="card" style="background:var(--c-surface); padding:32px; border:1px solid var(--c-border)">
     <div style="display: flex; justify-content: flex-end; margin-bottom: -16px;">
-      <a href="documents/Organigramme Eneart Learning 2026.pdf" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; color: var(--c-primary); font-size: 13px; font-weight: 600; text-decoration: none; opacity: 0.6; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'" title="Télécharger l'organigramme (PDF)">
+      <a href="documents/[ORGANIGRAMME].pdf" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; color: var(--c-primary); font-size: 13px; font-weight: 600; text-decoration: none; opacity: 0.6; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'" title="Télécharger l'organigramme (PDF)">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
         Télécharger
       </a>
     </div>
     <div style="text-align:center; margin-bottom:32px">
-      <div style="font-size:20px; font-weight:800; color:var(--c-primary); margin-bottom:4px">ORGANIGRAMME ENEART LEARNING 2025/2026</div>
-      <div style="font-size:13px; color:var(--c-text-muted);">(Mise à jour le 05/03/2026)</div>
+      <div style="font-size:20px; font-weight:800; color:var(--c-primary); margin-bottom:4px">ORGANIGRAMME [NOM_ORGANISME]</div>
+      <div style="font-size:13px; color:var(--c-text-muted);">(Mise à jour le [DATE])</div>
     </div>
-
-    <!-- Direction & Admin (Vertical layout) -->
-    <div style="display:flex; flex-direction:column; align-items:center; gap:20px; margin-bottom:40px; position:relative">
-      
-      <!-- Direction -->
-      <div style="background:var(--c-primary); color:white; padding:16px 24px; border-radius:var(--r-md); text-align:center; min-width:280px; box-shadow:var(--shadow-soft); z-index:2">
-        <div style="font-weight:800; font-size:16px; margin-bottom:4px">Jérôme DUPOUY</div>
-        <div style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; opacity:0.9; margin-bottom:8px">Gérant, responsable pédagogique et formateur</div>
-        <div style="font-size:11px; opacity:0.8; font-style:italic">(Marketing, Communication, et music industrie)</div>
-      </div>
-
-      <!-- Ligne de liaison verticale -->
-      <div style="width:2px; height:20px; background:var(--c-primary-light); z-index:1"></div>
-
-      <!-- Administration & Conseil -->
-      <div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap; width:100%; z-index:2">
-        <!-- Assistante -->
-        <div style="background:var(--c-secondary); border:1px solid var(--c-primary-light); color:var(--c-primary-dark); padding:12px 20px; border-radius:var(--r-md); text-align:center; min-width:260px; flex:1; max-width:320px">
-          <div style="font-weight:700; font-size:14px; margin-bottom:2px">Alienor HENNEQUIN</div>
-          <div style="font-size:11px; opacity:0.8; font-weight:500">Assistante administrative et pédagogique (Sous-traitante)</div>
-        </div>
-
-        <!-- Lucas SAFARU -->
-        <div style="background:var(--c-secondary); border:1px solid var(--c-primary-light); color:var(--c-primary-dark); padding:12px 20px; border-radius:var(--r-md); text-align:center; min-width:260px; flex:1; max-width:320px">
-          <div style="font-weight:700; font-size:14px; margin-bottom:2px">Lucas SAFARU</div>
-          <div style="font-size:11px; opacity:0.8; font-weight:500; margin-bottom:4px">Conseiller formation</div>
-          <div style="font-size:10px; opacity:0.7; line-height:1.4">Vérifie prérequis / financement / matériel technique / orientations de la formation</div>
-        </div>
-
-        <!-- Martin SCHIFFMANN -->
-        <div style="background:var(--c-secondary); border:1px solid var(--c-primary-light); color:var(--c-primary-dark); padding:12px 20px; border-radius:var(--r-md); text-align:center; min-width:260px; flex:1; max-width:320px">
-          <div style="font-weight:700; font-size:14px; margin-bottom:2px">Martin SCHIFFMANN</div>
-          <div style="font-size:11px; opacity:0.8; font-weight:500; margin-bottom:4px">Conseiller formation</div>
-          <div style="font-size:10px; opacity:0.7; line-height:1.4">Vérifie prérequis / financement / matériel technique / orientations de la formation</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Titre Pôles Formations -->
-    <div style="text-align:center; font-family:var(--font-head); font-weight:700; font-size:16px; color:var(--c-primary); margin-bottom:24px; border-bottom:2px solid var(--c-secondary); padding-bottom:12px">
-      PÔLES DE FORMATIONS
-    </div>
-
-    <!-- 4 Pôles de formation (Grid layout) -->
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:20px; align-items:start">
-      
-      <!-- Pôle Industrie Musicale -->
-      <div style="border:1px solid var(--c-border); border-radius:var(--r-md); overflow:hidden; background:#fff">
-        <div style="background:var(--c-primary-light); color:var(--c-primary); padding:12px; text-align:center; border-bottom:1px solid var(--c-border); min-height:100px; display:flex; flex-direction:column; justify-content:center">
-          <div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px">FORMATIONS INDUSTRIE MUSICALE</div>
-          <div style="font-size:10px; opacity:0.8; font-style:italic">(Développement de projets musicaux, Vente de concerts, Communication, Administration du spectacle vivant)</div>
-        </div>
-        <ul style="list-style:none; padding:12px; display:flex; flex-direction:column; gap:8px">
-          <li style="font-size:12px"><strong style="color:var(--c-primary)">Eric LEPOTTIER</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Régulier</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-primary)">Ugo FREZAL</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Régulier</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-primary)">Florian MARTINEZ</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Régulier</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-primary)">Laurent GALICHON</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Régulier</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-primary)">Badrane MRANI</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formatrice Sous-traitante · Régulière</span></li>
-          <li style="font-size:11px; margin-top:4px; padding-top:8px; border-top:1px dashed var(--c-border)"></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Vladimir TORRES</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Nicolas MILJEU</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Ian BUDINEK</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
-        </ul>
-      </div>
-
-      <!-- Pôle MAO -->
-      <div style="border:1px solid var(--c-border); border-radius:var(--r-md); overflow:hidden; background:#fff">
-        <div style="background:var(--c-primary-light); color:var(--c-primary); padding:12px; text-align:center; border-bottom:1px solid var(--c-border); min-height:100px; display:flex; flex-direction:column; justify-content:center">
-          <div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px">FORMATIONS MUSIQUE ASSISTEE PAR ORDINATEUR (MAO)</div>
-          <div style="font-size:10px; opacity:0.8; font-style:italic">(Logiciels Logic Pro, Studio One, Ableton Live, Cubase Pro, ProTools)</div>
-        </div>
-        <ul style="list-style:none; padding:12px; display:flex; flex-direction:column; gap:8px">
-          <li style="font-size:12px"><strong style="color:var(--c-primary)">Clément BOUYER</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Régulier</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-primary)">Quentin ESCHRICH</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Régulier</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-primary)">Yann MARCHADOUR</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Régulier</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-primary)">Adrien GRAVINA</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Régulier</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-primary)">Lucas SAFARU</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Régulier</span></li>
-          <li style="font-size:11px; margin-top:4px; padding-top:8px; border-top:1px dashed var(--c-border)"></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Henri-Pierre BARNET</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Pierre-André FOY</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Loucas BIDARD</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Martin ETIENNE</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Martin DOMAS</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
-        </ul>
-      </div>
-
-      <!-- Pôle Pratiques Artistiques -->
-      <div style="border:1px solid var(--c-border); border-radius:var(--r-md); overflow:hidden; background:#fff">
-        <div style="background:var(--c-primary-light); color:var(--c-primary); padding:12px; text-align:center; border-bottom:1px solid var(--c-border); min-height:100px; display:flex; flex-direction:column; justify-content:center">
-          <div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px">FORMATIONS PRATIQUES ARTISTIQUES</div>
-          <div style="font-size:10px; opacity:0.8; font-style:italic">(Ecriture de texte, Formations Chant, Formation Basse)</div>
-        </div>
-        <ul style="list-style:none; padding:12px; display:flex; flex-direction:column; gap:8px">
-          <li style="font-size:12px"><strong style="color:var(--c-primary)">Nicolas JOINT</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Régulier</span></li>
-          <li style="font-size:11px; margin-top:4px; padding-top:8px; border-top:1px dashed var(--c-border)"></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Romain LESCOULES</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Gael DICECCA</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Rémi MASSOL</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Sylvain ANTES</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
-        </ul>
-      </div>
-
-      <!-- Pôle Montage Vidéo -->
-      <div style="border:1px solid var(--c-border); border-radius:var(--r-md); overflow:hidden; background:#fff">
-        <div style="background:var(--c-primary-light); color:var(--c-primary); padding:12px; text-align:center; border-bottom:1px solid var(--c-border); min-height:100px; display:flex; flex-direction:column; justify-content:center">
-          <div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px">FORMATIONS MONTAGE ET ÉTALONNAGE VIDEO</div>
-          <div style="font-size:10px; opacity:0.8; font-style:italic">(Logiciels DaVinci Resolve, Adobe Premiere Pro)</div>
-        </div>
-        <ul style="list-style:none; padding:12px; display:flex; flex-direction:column; gap:8px">
-          <li style="font-size:12px"><strong style="color:var(--c-primary)">Frédéric TORT</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Régulier</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-primary)">Cédric GLEYAL</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Régulier</span></li>
-          <li style="font-size:11px; margin-top:4px; padding-top:8px; border-top:1px dashed var(--c-border)"></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Chritian ROMERO</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Cynthia BITAR</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formatrice Sous-traitante · Occasionnelle</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Vivien HOARAU</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
-          <li style="font-size:12px"><strong style="color:var(--c-text)">Valentin BECOUZE</strong><br><span style="color:var(--c-text-muted); font-size:10px">Formateur Sous-traitant · Occasionnel</span></li>
-        </ul>
-      </div>
-
+    <!-- [À COMPLÉTER : insérer ici l'organigramme du client] -->
+    <div style="padding:40px; text-align:center; color:var(--c-text-muted); font-style:italic; border:2px dashed var(--c-border); border-radius:var(--r-md);">
+      [Organigramme à compléter pour le client]
     </div>
   </div>
 </section>
@@ -3643,7 +3112,7 @@
   <div class="card" style="border-left:4px solid var(--c-primary);background:var(--c-secondary); margin-bottom: 24px;">
     <div class="card-title" style="font-size:18px">POLITIQUE QUALITÉ</div>
     <p style="font-size:13px;line-height:1.8;color:var(--c-text);margin-top:12px">
-      Le principe de la démarche qualité engagée par ENEART doit permettre :
+      Le principe de la démarche qualité engagée par l'organisme doit permettre :
     </p>
     <ul style="font-size:13px;line-height:1.8;color:var(--c-text);margin-top:4px;padding-left:20px">
       <li>Un apprentissage plus personnalisé et une réponse plus efficace pour tous les apprenants,</li>
@@ -3655,11 +3124,11 @@
 
     <div class="card-title" style="font-size:18px; margin-top:24px">AMÉLIORATION CONTINUE</div>
     <p style="font-size:13px;line-height:1.8;color:var(--c-text);margin-top:12px">
-      La politique de management de la qualité mise en place par ENEART repose sur les principes d’une démarche d’amélioration continue.
+      La politique de management de la qualité mise en place par l’organisme repose sur les principes d’une démarche d’amélioration continue.
       A ce titre, l’amélioration continue est organisé autour du Plan Do Chek Act.
     </p>
     <p style="font-size:13px;line-height:1.8;color:var(--c-text);margin-top:8px">
-      Cette démarche d’amélioration continue s’appuie sur la prise en compte les situations existantes, pour cela, ENEART organise la collecte des données suivantes :
+      Cette démarche d’amélioration continue s’appuie sur la prise en compte les situations existantes, pour cela, l'organisme organise la collecte des données suivantes :
     </p>
     <ul style="font-size:13px;line-height:1.8;color:var(--c-text);margin-top:4px;padding-left:20px">
       <li>Observation des situations de l’entreprise grâce à la réalisation d’audit interne</li>
@@ -3681,99 +3150,9 @@
       Les indicateurs suivants feront par ailleurs l’objet d’une communication sur le site internet :
     </p>
 
-    <!-- KPI Dashboard for Logic Pro -->
-    <div style="margin-top:24px; background:white; border-radius:var(--r-md); padding:24px; border:1px solid var(--c-border);">
-      <p style="font-size:13px; font-weight:600; color:var(--c-text); margin-bottom:16px;">
-        Sur l'année 2025, voici les indicateurs de résultats de la formation <span style="font-weight:800; color:var(--c-primary);">Composer et mixer avec Logic Pro</span> :
-      </p>
-
-      <!-- 4 KPI Cards -->
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-bottom:24px;">
-        <!-- Card 1 -->
-        <div style="background:#fff; border-radius:12px; padding:20px 16px; text-align:center; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.02);">
-          <div style="font-size:36px; font-weight:900; color:#5046E5; line-height:1; margin-bottom:12px;">100%</div>
-          <div style="font-size:11px; font-weight:600; color:var(--c-text); line-height:1.5;">
-            des stagiaires pensent avoir atteint les objectifs pédagogiques fixés en amont de la formation.
-          </div>
-        </div>
-        <!-- Card 2 -->
-        <div style="background:#fff; border-radius:12px; padding:20px 16px; text-align:center; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.02);">
-          <div style="font-size:36px; font-weight:900; color:#5046E5; line-height:1; margin-bottom:12px;">100%</div>
-          <div style="font-size:11px; font-weight:600; color:var(--c-text); line-height:1.5;">
-            des stagiaires pensent pouvoir réutiliser les éléments abordés durant cette formation.
-          </div>
-        </div>
-        <!-- Card 3 -->
-        <div style="background:#fff; border-radius:12px; padding:20px 16px; text-align:center; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.02);">
-          <div style="font-size:36px; font-weight:900; color:#5046E5; line-height:1; margin-bottom:12px;">100%</div>
-          <div style="font-size:11px; font-weight:600; color:var(--c-text); line-height:1.5;">
-            des stagiaires recommanderaient cette formation à une personne exerçant le même métier.
-          </div>
-        </div>
-        <!-- Card 4 -->
-        <div style="background:#fff; border-radius:12px; padding:20px 16px; text-align:center; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.02);">
-          <div style="font-size:36px; font-weight:900; color:#5046E5; line-height:1; margin-bottom:12px;">5/5</div>
-          <div style="font-size:11px; font-weight:600; color:var(--c-text); line-height:1.5;">
-            note de qualité donnée à cette formation par les stagiaires qui y ont participé.
-          </div>
-        </div>
-      </div>
-
-      <!-- Comparative Data Table -->
-      <div style="overflow-x:auto;">
-        <table style="width:100%; border-collapse:collapse; text-align:left; font-size:12px;">
-          <thead>
-            <tr style="background-color:#E5E7EB;">
-              <th style="padding:12px 16px; font-weight:800; font-family:var(--font-head); text-transform:uppercase; border-radius:6px 0 0 6px; color:#374151;">INDICATEURS DE SATISFACTION</th>
-              <th style="padding:12px 16px; font-weight:800; font-family:var(--font-head); width:100px; text-align:center; color:#374151;">2024</th>
-              <th style="padding:12px 16px; font-weight:800; font-family:var(--font-head); width:100px; text-align:center; border-radius:0 6px 6px 0; color:#374151;">2025</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr style="border-bottom:1px solid #E5E7EB;">
-              <td style="padding:16px; font-weight:500; color:var(--c-text);">Objectifs pédagogiques atteints</td>
-              <td style="padding:16px; text-align:center; color:var(--c-text-muted);">90%</td>
-              <td style="padding:16px; text-align:center; font-weight:600; color:var(--c-text);">100%</td>
-            </tr>
-            <tr style="border-bottom:1px solid #E5E7EB;">
-              <td style="padding:16px; font-weight:500; color:var(--c-text);">Réutilisation des acquis</td>
-              <td style="padding:16px; text-align:center; color:var(--c-text-muted);">85%</td>
-              <td style="padding:16px; text-align:center; font-weight:600; color:var(--c-text);">100%</td>
-            </tr>
-            <tr style="border-bottom:1px solid #E5E7EB;">
-              <td style="padding:16px; font-weight:500; color:var(--c-text);">Taux de recommandation</td>
-              <td style="padding:16px; text-align:center; color:var(--c-text-muted);">95%</td>
-              <td style="padding:16px; text-align:center; font-weight:600; color:var(--c-text);">100%</td>
-            </tr>
-            <tr>
-              <td style="padding:16px; font-weight:700; color:#5046E5;">Note de qualité globale</td>
-              <td style="padding:16px; text-align:center; font-weight:700; color:#5046E5;">4,8/5</td>
-              <td style="padding:16px; text-align:center; font-weight:700; color:#5046E5;">5/5</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- Satisfaction globale OF 2025 -->
-    <div style="margin-top:28px;">
-      <p style="font-size:13px; font-weight:600; color:var(--c-text); margin-bottom:16px;">
-        Satisfaction globale de l'OF — <span style="font-weight:800; color:var(--c-primary);">Toutes formations confondues 2025</span>
-      </p>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:16px;">
-        <div style="background:#fff; border-radius:12px; padding:20px 16px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.05); border:1px solid rgba(0,0,0,0.02);">
-          <div style="font-size:36px; font-weight:900; color:#5046E5; line-height:1; margin-bottom:12px;">4,92/5</div>
-          <div style="font-size:11px; font-weight:600; color:var(--c-text); line-height:1.5;">Note de qualité globale de la formation</div>
-        </div>
-        <div style="background:#fff; border-radius:12px; padding:20px 16px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.05); border:1px solid rgba(0,0,0,0.02);">
-          <div style="font-size:36px; font-weight:900; color:#5046E5; line-height:1; margin-bottom:12px;">4,96/5</div>
-          <div style="font-size:11px; font-weight:600; color:var(--c-text); line-height:1.5;">Rythme et progression pédagogique satisfaisants</div>
-        </div>
-        <div style="background:#fff; border-radius:12px; padding:20px 16px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.05); border:1px solid rgba(0,0,0,0.02);">
-          <div style="font-size:36px; font-weight:900; color:#5046E5; line-height:1; margin-bottom:12px;">5/5</div>
-          <div style="font-size:11px; font-weight:600; color:var(--c-text); line-height:1.5;">Taux de recommandation à un pair</div>
-        </div>
-      </div>
+    <!-- [À COMPLÉTER : Insérer ici les indicateurs de résultats du client] -->
+    <div style="margin-top:24px; background:white; border-radius:var(--r-md); padding:24px; border:2px dashed var(--c-border); text-align:center; color:var(--c-text-muted); font-style:italic;">
+      [Indicateurs de résultats à compléter pour le client — ex. taux de satisfaction, taux de réussite, taux de recommandation]
     </div>
   </div>
 
@@ -3785,7 +3164,7 @@
       <div style="font-size:16px;font-weight:800;color:var(--c-primary); margin-bottom: 16px;">Procédure de TRAITEMENT DES RÉCLAMATIONS, DIFFICULTÉS ET ALÉAS</div>
       
       <p style="font-size:13px;line-height:1.8;color:var(--c-text); margin-bottom: 12px;">
-        La démarche d’amélioration continue mise en place au sein d’ENEART s’appuie sur la prise en compte les situations existantes, pour cela, ENEART assure la prise en compte et le traitement des réclamations, difficultés et aléas rencontrés auprès des différentes parties prenantes.
+        La démarche d’amélioration continue mise en place au sein de l’organisme s’appuie sur la prise en compte les situations existantes, pour cela, l’organisme assure la prise en compte et le traitement des réclamations, difficultés et aléas rencontrés auprès des différentes parties prenantes.
       </p>
       <p style="font-size:13px;line-height:1.8;color:var(--c-text); margin-bottom: 32px;">
         Les étapes suivantes seront notamment mises en œuvre :
@@ -3923,7 +3302,7 @@
             Qualification et intégration du<br>formateur
           </div>
           <div style="position:absolute; right:-50px; font-size:10px; color:#333; display:flex; align-items:center; gap:8px; line-height:1.2; width:120px; text-align:left;">
-            <span style="font-size:16px;">--▶</span> Enregistrement du<br>profil sur ENEART
+            <span style="font-size:16px;">--▶</span> Enregistrement du<br>profil sur le logiciel
           </div>
         </div>
 
@@ -4103,7 +3482,7 @@
       <div style="margin-bottom:32px;">
         <h3 style="font-size:14px; font-weight:800; color:var(--c-primary); margin-bottom:12px;">1. RESSOURCES INTERNES</h3>
         <p style="font-size:13px; color:var(--c-text); line-height:1.6; margin-bottom:12px;">
-          Un référent handicap nommé en interne : <strong>Jérôme DUPOUY</strong>
+          Un référent handicap nommé en interne : <strong>[NOM_RÉFÉRENT_HANDICAP]</strong>
         </p>
         <p style="font-size:13px; color:var(--c-text); line-height:1.6; margin-bottom:8px;">Missions :</p>
         <ul style="font-size:13px; color:var(--c-text); line-height:1.6; margin-left:20px; list-style-type:'-   ';">
@@ -4121,7 +3500,7 @@
         <h3 style="font-size:14px; font-weight:800; color:var(--c-primary); margin-bottom:12px;">2. RESSOURCES EXTERNES</h3>
         <p style="font-size:13px; color:var(--c-text); line-height:1.6; margin-bottom:20px;">
           Les différentes ressources font l'objet d'une planification par le service administratif.<br>
-          Chaque ressource est enregistrée sur le logiciel ENEART (en stock ou en planning).<br>
+          Chaque ressource est enregistrée sur le logiciel de gestion (en stock ou en planning).<br>
           L'affectation de la ressource est réalisée sur la session.
         </p>
 
@@ -4210,7 +3589,7 @@
       <div style="text-align:center; margin-bottom:32px;">
         <h3 style="font-size:18px; font-weight:800; color:#000; line-height:1.4;">
           La Direction Technique et Pédagogique<br>
-          d'ENEART
+          de l'organisme
         </h3>
       </div>
       
@@ -4236,24 +3615,24 @@
           <div style="position:absolute; left:0; top:40%; bottom:20%; width:0; border-left:3px dotted #5046E5;"></div>
           <div style="position:absolute; right:0; top:20%; bottom:40%; width:0; border-right:3px dotted #5046E5;"></div>
 
-          <!-- Jerome Profile -->
+          <!-- Profil Responsable pédagogique -->
           <div style="display:flex; align-items:center; gap:16px; text-align:right;">
             <div>
-              <div style="font-size:13px; font-weight:600; color:#333;">Jérôme DUPOUY</div>
+              <div style="font-size:13px; font-weight:600; color:#333;">[NOM_RESPONSABLE]</div>
               <div style="font-size:12px; color:var(--c-text-muted); line-height:1.4;">
-                Gérant, Responsable<br>pédagogique, suivi Qualiopi,
+                [Fonction], suivi Qualiopi
               </div>
             </div>
-            <img src="images/Jerome.png" alt="Jérôme DUPOUY" style="width:120px; height:120px; border-radius:50%; object-fit:cover; border:3px solid #5046E5; box-shadow:var(--shadow-soft);">
+            <div style="width:120px; height:120px; border-radius:50%; background:var(--c-border); border:3px solid #5046E5; display:flex; align-items:center; justify-content:center; color:var(--c-text-muted); font-size:11px; text-align:center;">[Photo]</div>
           </div>
 
-          <!-- Alienor Profile -->
+          <!-- Profil référent qualité -->
           <div style="display:flex; align-items:center; gap:16px; text-align:left;">
-            <img src="images/Alienor.png" alt="Alienor HENNEQUIN" style="width:120px; height:120px; border-radius:50%; object-fit:cover; border:3px solid #5046E5; box-shadow:var(--shadow-soft);">
+            <div style="width:120px; height:120px; border-radius:50%; background:var(--c-border); border:3px solid #5046E5; display:flex; align-items:center; justify-content:center; color:var(--c-text-muted); font-size:11px; text-align:center;">[Photo]</div>
             <div>
-              <div style="font-size:13px; font-weight:600; color:#333;">Alienor HENNEQUIN</div>
+              <div style="font-size:13px; font-weight:600; color:#333;">[NOM_RÉFÉRENT_QUALITÉ]</div>
               <div style="font-size:12px; color:var(--c-text-muted); line-height:1.4;">
-                Assistante pédagogique et<br>administrative. Suivi Qualité
+                [Fonction]. Suivi Qualité
               </div>
             </div>
           </div>
@@ -4262,7 +3641,7 @@
 
       <!-- Introduction to the 4 columns -->
       <p style="font-size:13px; color:var(--c-text); line-height:1.6; margin-bottom:24px;">
-        Afin d'assurer une adaptation des prestations et la prise en compte des exigences en matière de Santé et Sécurité au Travail, une veille est mise en place au sein d'<strong>ENEART</strong>.<br>
+        Afin d'assurer une adaptation des prestations et la prise en compte des exigences en matière de Santé et Sécurité au Travail, une veille est mise en place au sein de l'organisme.<br>
         La veille est assurée par différents canaux tels que les abonnements aux alertes, aux revues, aux newsletter et par différentes ressources sont également consultées spontanément.
       </p>
 
@@ -4354,7 +3733,7 @@
           <div style="background-color:#F4F4F4; font-weight:700; padding:6px 2px;">Ressources</div>
           <div style="background-color:#FFF; border:1px solid #EEE; padding:6px 2px;">Innovation-pedagogique.fr</div>
           <div style="background-color:#F4F4F4; padding:6px 2px; line-height:1.2;">Digital-learning-academy.com</div>
-          <div style="background-color:#FFF; border:1px solid #EEE; padding:6px 2px;">ENEART.fr</div>
+          <div style="background-color:#FFF; border:1px solid #EEE; padding:6px 2px;">[SITE_WEB]</div>
           <div style="background-color:#F4F4F4; padding:6px 2px;">Centre-inffo.fr</div>
           <div style="background-color:#FFF; border:1px solid #EEE; padding:6px 2px;">Caissedesdepots.fr</div>
           <div style="background-color:#F4F4F4; padding:6px 2px;">Gref-bretagne.com</div>
@@ -4367,8 +3746,8 @@
       <div style="background-color:#F9FAFB; padding:32px 24px; border-radius:8px; display:flex; flex-direction:column; gap:24px;">
         <h3 style="font-size:16px; font-weight:800; color:#000;">Processus d'enregistrement et de mise en œuvre :</h3>
         <p style="font-size:13px; color:var(--c-text); line-height:1.6;">
-          Les exigences applicables aux produits, activités et services d'<strong>ENEART</strong> sont identifiées par le Service Technique et Pédagogique. Les référents enregistrent l'ensemble des données liées aux veilles, identifient parmi ces dernières les nouvelles 
-          <span style="border-bottom:2px dashed #EF4444;">règlementations</span> ou préconisations applicables aux activités d'<strong>ENEART</strong>.<br><br>
+          Les exigences applicables aux produits, activités et services de l'organisme sont identifiées par le Service Technique et Pédagogique. Les référents enregistrent l'ensemble des données liées aux veilles, identifient parmi ces dernières les nouvelles
+          <span style="border-bottom:2px dashed #EF4444;">règlementations</span> ou préconisations applicables aux activités de l'organisme.<br><br>
           Les données sont recensées sous forme d'inventaire et centralisées dans un dossier commun partagé (Base QSE). Elles font ensuite l'objet d'une analyse approfondie permettant d'identifier les différentes actions et travaux à mettre en place.<br><br>
           Une communication est ensuite envoyée aux interlocuteurs et acteurs concernés.
         </p>
@@ -4423,7 +3802,7 @@
     <!-- Chap 6: Décrochage -->
     <div id="reg-decrochage" class="card" style="border-top:3px solid var(--c-primary); padding:32px;">
       <div style="font-size:16px;font-weight:800;color:var(--c-primary); margin-bottom:8px;">PROCÉDURE EN CAS DE DÉCROCHAGE</div>
-      <p style="font-size:12px;color:var(--c-text-muted);margin-bottom:24px;">Date d'application : 1er janvier 2024 — Responsable : Jérôme DUPOUY, Responsable Pédagogique</p>
+      <p style="font-size:12px;color:var(--c-text-muted);margin-bottom:24px;">Date d'application : [DATE] — Responsable : [NOM_RESPONSABLE], Responsable Pédagogique</p>
 
       <!-- Objectif -->
       <div style="margin-bottom:24px;">
@@ -4536,7 +3915,7 @@
 
       <!-- Archivage -->
       <div style="font-size:13px;color:var(--c-text-muted);line-height:1.6;border-top:1px solid var(--c-border);padding-top:16px;">
-        <strong style="color:var(--c-text);">Archivage et traçabilité :</strong> toutes les communications et actions (emails, comptes rendus) sont archivées dans le dossier du stagiaire. Procédure sous la supervision de <strong>Jérôme DUPOUY</strong>, Responsable pédagogique et Référent handicap.
+        <strong style="color:var(--c-text);">Archivage et traçabilité :</strong> toutes les communications et actions (emails, comptes rendus) sont archivées dans le dossier du stagiaire. Procédure sous la supervision de <strong>[NOM_RESPONSABLE]</strong>, Responsable pédagogique et Référent handicap.
       </div>
     </div>
 
@@ -4548,7 +3927,7 @@
   <div class="section-title"><div class="section-icon">${SVG.search}</div>Résultat du précédent audit</div>
   <div class="card">
     <div style="display: flex; justify-content: flex-end; margin-bottom: 20px; margin-top: -4px;">
-      <a href="documents/rapport-audit.pdf" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; color: var(--c-primary); font-size: 13px; font-weight: 600; text-decoration: none; opacity: 0.6; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'" title="Télécharger le rapport d'audit">
+      <a href="documents/0%20-%20FORMAJADE%20-%20RAPPORT%20D'AUDIT%20RNCQ%200007-08-2024_1.pdf" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; color: var(--c-primary); font-size: 13px; font-weight: 600; text-decoration: none; opacity: 0.6; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'" title="Télécharger le rapport d'audit RNCQ-0007-08-2024_1">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
         Télécharger
       </a>
@@ -4611,9 +3990,9 @@
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
       <div>
         <div style="font-size:18px;font-weight:800;color:var(--c-text);">Audit de renouvellement Qualiopi</div>
-        <div style="font-size:13px;color:var(--c-text-muted);margin-top:4px;">Certification ICPF — Jeudi 19 & Vendredi 20 mars 2026</div>
+        <div style="font-size:13px;color:var(--c-text-muted);margin-top:4px;">Certification ICPF — Date à planifier</div>
       </div>
-      <a href="documents/plan_audit_renouvellement_qualiopi%20ENEART%20SASU.pdf" target="_blank" rel="noopener" class="btn-action pdf" style="font-size:12px;">
+      <a href="documents/plan_audit_renouvellement_qualiopi.pdf" target="_blank" rel="noopener" class="btn-action pdf" style="font-size:12px;">
         <i class="fas fa-file-pdf"></i> Télécharger le plan complet
       </a>
     </div>
@@ -4621,7 +4000,7 @@
     <!-- JOUR 1 -->
     <div style="margin-bottom:32px;">
       <div style="background:var(--c-primary);color:#fff;text-align:center;padding:12px;font-weight:800;font-size:14px;letter-spacing:1px;border-radius:8px 8px 0 0;">
-        JEUDI 19 MARS 2026
+        JOUR 1 — DATE À PLANIFIER
       </div>
       <div style="overflow-x:auto;border:1px solid var(--c-border);border-top:none;border-radius:0 0 8px 8px;">
         <table style="width:100%;border-collapse:collapse;font-size:13px;">
@@ -4635,7 +4014,7 @@
           </thead>
           <tbody>
             <tr style="border-bottom:1px solid var(--c-border);">
-              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">13h30 – 14h00</td>
+              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">À planifier</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);">
                 Réunion d'ouverture<br>
                 <span style="color:var(--c-text-muted);font-size:12px;">Éléments administratifs relatifs à l'activité de l'organisme</span><br>
@@ -4651,35 +4030,35 @@
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;">Représentant de la direction<br>Référent qualité</td>
             </tr>
             <tr style="border-bottom:1px solid var(--c-border);background:#fafafa;">
-              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">14h00 – 14h30</td>
+              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">À planifier</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);">Vérification de la mise en œuvre des actions correctives pour lever les non-conformités mineures de l'audit de surveillance</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;"><span style="background:var(--c-primary-light);color:var(--c-primary);padding:2px 8px;border-radius:12px;font-weight:700;">Indicateur 8</span></td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;">Référent qualité</td>
             </tr>
             <tr style="border-bottom:1px solid var(--c-border);">
-              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">14h30 – 15h20</td>
+              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">À planifier</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);">Les conditions d'information du public sur les prestations proposées, les délais pour y accéder et les résultats obtenus</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;"><strong>Critère 1</strong><br>Indicateurs communs : 1 et 2<br>Indicateur spécifique OF, CFA et VAE : 3</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;">Référent qualité</td>
             </tr>
             <tr style="border-bottom:1px solid var(--c-border);background:#fafafa;">
-              <td style="padding:12px 14px;font-weight:700;color:var(--c-text-muted);vertical-align:top;white-space:nowrap;font-style:italic;">15h20 – 15h30</td>
+              <td style="padding:12px 14px;font-weight:700;color:var(--c-text-muted);vertical-align:top;white-space:nowrap;font-style:italic;">À planifier</td>
               <td colspan="3" style="padding:12px 14px;color:var(--c-text-muted);font-style:italic;">Pause pour transmission des éléments de preuve</td>
             </tr>
             <tr style="border-bottom:1px solid var(--c-border);">
-              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">15h30 – 16h30</td>
+              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">À planifier</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);">L'identification précise des objectifs des prestations proposées et l'adaptation de ces prestations aux publics bénéficiaires lors de la conception des prestations</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;"><strong>Critère 2</strong><br>Indicateurs communs : 4, 5 et 6<br>Indicateurs spécifiques OF et CFA : 7</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;">Référent qualité</td>
             </tr>
             <tr style="border-bottom:1px solid var(--c-border);background:#fafafa;">
-              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">16h30 – 16h50</td>
+              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">À planifier</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);">L'adaptation aux publics bénéficiaires des prestations et des modalités d'accueil, d'accompagnement, de suivi et d'évaluation mises en œuvre</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;"><strong>Critère 3 (début)</strong><br>Indicateurs communs : 9</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;">Référent qualité</td>
             </tr>
             <tr>
-              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">16h50 – 17h00</td>
+              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">À planifier</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);">Réunion de clôture</td>
               <td style="padding:12px 14px;vertical-align:top;"></td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;">Représentant de la direction<br>Référent qualité</td>
@@ -4692,7 +4071,7 @@
     <!-- JOUR 2 -->
     <div>
       <div style="background:var(--c-primary);color:#fff;text-align:center;padding:12px;font-weight:800;font-size:14px;letter-spacing:1px;border-radius:8px 8px 0 0;">
-        VENDREDI 20 MARS 2026
+        JOUR 2 — DATE À PLANIFIER
       </div>
       <div style="overflow-x:auto;border:1px solid var(--c-border);border-top:none;border-radius:0 0 8px 8px;">
         <table style="width:100%;border-collapse:collapse;font-size:13px;">
@@ -4706,59 +4085,59 @@
           </thead>
           <tbody>
             <tr style="border-bottom:1px solid var(--c-border);">
-              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">9h00 – 9h10</td>
+              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">À planifier</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);">Ouverture 2ᵉ jour d'audit</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;">Reprise de l'audit et rappel des objectifs de l'audit</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;">Représentant de la direction<br>Référent qualité</td>
             </tr>
             <tr style="border-bottom:1px solid var(--c-border);background:#fafafa;">
-              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">9h10 – 10h20</td>
+              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">À planifier</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);">L'adaptation aux publics bénéficiaires des prestations et des modalités d'accueil, d'accompagnement, de suivi et d'évaluation mises en œuvre</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;"><strong>Critère 3 (suite et fin)</strong><br>Indicateurs communs : 10, 11 et 12<br>Indicateur spécifique OF et CFA : 13<br>Indicateur spécifique OF CFA et VAE : 16</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;">Référent qualité</td>
             </tr>
             <tr style="border-bottom:1px solid var(--c-border);">
-              <td style="padding:12px 14px;font-weight:700;color:var(--c-text-muted);vertical-align:top;white-space:nowrap;font-style:italic;">10h20 – 10h30</td>
+              <td style="padding:12px 14px;font-weight:700;color:var(--c-text-muted);vertical-align:top;white-space:nowrap;font-style:italic;">À planifier</td>
               <td colspan="3" style="padding:12px 14px;color:var(--c-text-muted);font-style:italic;">Pause pour transmission des éléments de preuve</td>
             </tr>
             <tr style="border-bottom:1px solid var(--c-border);background:#fafafa;">
-              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">10h30 – 11h40</td>
+              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">À planifier</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);">L'adéquation des moyens pédagogiques, techniques et d'encadrement aux prestations mises en œuvre</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;"><strong>Critère 4</strong><br>Indicateurs communs : 17, 18 et 19</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;">Référent qualité</td>
             </tr>
             <tr style="border-bottom:1px solid var(--c-border);">
-              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">11h40 – 12h30</td>
+              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">À planifier</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);">La qualification et le développement des connaissances et compétences des personnels chargés de mettre en œuvre les prestations</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;"><strong>Critère 5</strong><br>Indicateurs communs : 21 et 22</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;">Référent qualité</td>
             </tr>
             <tr style="border-bottom:1px solid var(--c-border);background:#fafafa;">
-              <td style="padding:12px 14px;font-weight:700;color:var(--c-text-muted);vertical-align:top;white-space:nowrap;font-style:italic;">12h30 – 13h30</td>
+              <td style="padding:12px 14px;font-weight:700;color:var(--c-text-muted);vertical-align:top;white-space:nowrap;font-style:italic;">À planifier</td>
               <td colspan="3" style="padding:12px 14px;color:var(--c-text-muted);font-style:italic;">Pause déjeuner</td>
             </tr>
             <tr style="border-bottom:1px solid var(--c-border);">
-              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">13h30 – 15h00</td>
+              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">À planifier</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);">L'inscription et l'investissement du prestataire dans son environnement professionnel</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;"><strong>Critère 6</strong><br>Indicateurs communs : 23, 24, 25, 26 et 27<br>Indicateur spécifique OF et CFA : 28</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;">Référent qualité</td>
             </tr>
             <tr style="border-bottom:1px solid var(--c-border);background:#fafafa;">
-              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">15h00 – 16h00</td>
+              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">À planifier</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);">Le recueil et la prise en compte des appréciations et des réclamations formulées par les parties prenantes aux prestations délivrées</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;"><strong>Critère 7</strong><br>Indicateurs communs : 30, 31 et 32</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;">Référent qualité</td>
             </tr>
             <tr style="border-bottom:1px solid var(--c-border);">
-              <td style="padding:12px 14px;font-weight:700;color:var(--c-text-muted);vertical-align:top;white-space:nowrap;font-style:italic;">16h00 – 16h10</td>
+              <td style="padding:12px 14px;font-weight:700;color:var(--c-text-muted);vertical-align:top;white-space:nowrap;font-style:italic;">À planifier</td>
               <td colspan="3" style="padding:12px 14px;color:var(--c-text-muted);font-style:italic;">Pause pour transmission des éléments de preuve</td>
             </tr>
             <tr style="border-bottom:1px solid var(--c-border);background:#fafafa;">
-              <td style="padding:12px 14px;font-weight:700;color:var(--c-text-muted);vertical-align:top;white-space:nowrap;font-style:italic;">16h10 – 16h30</td>
+              <td style="padding:12px 14px;font-weight:700;color:var(--c-text-muted);vertical-align:top;white-space:nowrap;font-style:italic;">À planifier</td>
               <td colspan="3" style="padding:12px 14px;color:var(--c-text-muted);font-style:italic;">Préparation de la réunion de clôture — Auditrice seule</td>
             </tr>
             <tr>
-              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">16h30 – 17h00</td>
+              <td style="padding:12px 14px;font-weight:700;color:var(--c-primary);vertical-align:top;white-space:nowrap;">À planifier</td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);">Réunion de clôture</td>
               <td style="padding:12px 14px;vertical-align:top;"></td>
               <td style="padding:12px 14px;vertical-align:top;color:var(--c-text);font-size:12px;">Représentant de la direction<br>Référent qualité</td>
@@ -4818,17 +4197,17 @@ ${buildIndNavBar()}
   </div>
   <div class="nav-group" id="group-${c.id}">`;
         const AUDIT_SLOTS = {
-          i1:'14h30–15h20 J1', i2:'14h30–15h20 J1', i3:'14h30–15h20 J1',
-          i4:'15h30–16h30 J1', i5:'15h30–16h30 J1', i6:'15h30–16h30 J1', i7:'15h30–16h30 J1',
-          i8:'14h00–14h30 J1',
-          i9:'16h30–16h50 J1',
-          i10:'9h10–10h20 J2', i11:'9h10–10h20 J2', i12:'9h10–10h20 J2',
-          i13:'9h10–10h20 J2', i14:'9h10–10h20 J2', i15:'9h10–10h20 J2', i16:'9h10–10h20 J2',
-          i17:'10h30–11h40 J2', i18:'10h30–11h40 J2', i19:'10h30–11h40 J2', i20:'10h30–11h40 J2',
-          i21:'11h40–12h30 J2', i22:'11h40–12h30 J2',
-          i23:'13h30–15h00 J2', i24:'13h30–15h00 J2', i25:'13h30–15h00 J2',
-          i26:'13h30–15h00 J2', i27:'13h30–15h00 J2', i28:'13h30–15h00 J2', i29:'13h30–15h00 J2',
-          i30:'15h00–16h00 J2', i31:'15h00–16h00 J2', i32:'15h00–16h00 J2',
+          i1:'À planifier', i2:'À planifier', i3:'À planifier',
+          i4:'À planifier', i5:'À planifier', i6:'À planifier', i7:'À planifier',
+          i8:'À planifier',
+          i9:'À planifier',
+          i10:'À planifier', i11:'À planifier', i12:'À planifier',
+          i13:'À planifier', i14:'À planifier', i15:'À planifier', i16:'À planifier',
+          i17:'À planifier', i18:'À planifier', i19:'À planifier', i20:'À planifier',
+          i21:'À planifier', i22:'À planifier',
+          i23:'À planifier', i24:'À planifier', i25:'À planifier',
+          i26:'À planifier', i27:'À planifier', i28:'À planifier', i29:'À planifier',
+          i30:'À planifier', i31:'À planifier', i32:'À planifier',
         };
         c.indicateurs.forEach(ind => {
           const todoFlag = ind.todo ? `<span title="À retravailler" style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;background:#f97316;border-radius:50%;color:#fff;font-size:9px;font-weight:800;margin-left:4px;flex-shrink:0;">!</span>` : '';
